@@ -45,8 +45,8 @@ Use UUID primary keys and foreign keys. Add `school_id` where it makes school sc
 - [x] Inspect the project directory.
 - [x] Propose a simple architecture, minimum tables, role boundaries, and phases.
 - [x] Create initial planning and setup documentation.
-- [ ] Build the project foundation (recommended next step).
+- [x] Build the project foundation: React/Vite scaffold, safe environment-file conventions, and starter page.
 
 ## Next step
 
-Create the Vite React scaffold, add `.gitignore` entries for `.env` and `.env.local`, and add a placeholder-only `.env.example`. Then verify the local app starts before configuring Supabase. No Supabase keys are needed for that step.
+Next, start the app locally and review the starter page. Then add the Supabase schema and local connection setup in a later phase. No Supabase keys were needed for the frontend scaffold.
