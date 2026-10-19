@@ -38,7 +38,7 @@ Use UUID primary keys and foreign keys. Add `school_id` where it makes school sc
 3. **Teacher workflow:** Add teacher sign-in, class/student list, activity library, and assignment controls with teacher-scoped RLS.
 4. **Student practice:** Build a simple reading/vocabulary activity, browser audio support, points/stickers, and attempt tracking.
 5. **Administrator reporting:** Add school-scoped dashboard for teachers/classes and progress comparisons, protected by admin RLS policies.
-6. **Polish and deploy:** Check responsive, child-friendly screens and accessibility; document setup; configure and publish the frontend on GitHub Pages.
+6. **Polish and deploy:** Check responsive, child-friendly screens and accessibility; document setup; publish the frontend on GitHub Pages from `main` / `docs` without GitHub Actions.
 
 ## Current status
 
@@ -47,7 +47,9 @@ Use UUID primary keys and foreign keys. Add `school_id` where it makes school sc
 - [x] Create initial planning and setup documentation.
 - [x] Build the project foundation: React/Vite scaffold, safe environment-file conventions, and starter page.
 - [ ] Configure the Supabase frontend client and local environment variables (in progress).
+- [x] Prepare GitHub Pages publishing from `main` / `docs` with the repository base path; no Actions workflow is used.
+- [ ] Select `main` / `docs` in GitHub Settings → Pages and verify the published URL.
 
 ## Next step
 
-Next, add the Supabase project URL and publishable anon key to `.env.local`, then connect the client to the app. Do not add a service-role key to frontend code. Database tables and authentication are not implemented yet.
+Next, push the Pages-ready build, select `main` / `docs` in GitHub Settings → Pages, and verify the site URL there. Continue database and authentication work separately; never put a service-role key in frontend code.

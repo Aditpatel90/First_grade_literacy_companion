@@ -31,4 +31,12 @@ Do not put passwords, API secrets, or Supabase service-role keys in source files
 
 ## Project status
 
-Planning is complete. The next step is to create the Vite React foundation and safe environment-file conventions; Supabase credentials are not needed yet.
+The React/Vite foundation and Supabase client configuration are in place. GitHub Pages build output is prepared; publishing remains pending the repository Pages setting.
+
+## GitHub Pages deployment
+
+This project is configured for branch-based GitHub Pages publishing without GitHub Actions. Vite builds the site into `docs/` and uses the repository path `/i400VibeFa26/aditpate_first-grade-literacy-vibe/` for generated asset URLs.
+
+To publish an update, run `npm run build`, commit the generated `docs/` files to `main`, and push `main`. In the repository, open **Settings → Pages** and choose **Deploy from a branch**, branch **main**, folder **/docs**, then save.
+
+GitHub Enterprise Server's default Pages hostname depends on the instance's Pages configuration. Check the site address shown under **Settings → Pages** after publishing.
