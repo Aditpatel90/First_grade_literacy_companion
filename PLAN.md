@@ -34,7 +34,7 @@ Use UUID primary keys and foreign keys. Add `school_id` where it makes school sc
 ## Development phases
 
 1. **Project foundation:** Create Vite React app, Git ignore rules for `.env` and `.env.local`, safe `.env.example`, README, and basic layout.
-2. **Supabase foundation:** Create schema and seed fictional demo data; connect local app with Supabase Auth and environment variables.
+2. **Supabase foundation (in progress):** Configure the frontend Supabase client and local environment variables; next create the schema and seed fictional demo data. Authentication is a later task within this phase.
 3. **Teacher workflow:** Add teacher sign-in, class/student list, activity library, and assignment controls with teacher-scoped RLS.
 4. **Student practice:** Build a simple reading/vocabulary activity, browser audio support, points/stickers, and attempt tracking.
 5. **Administrator reporting:** Add school-scoped dashboard for teachers/classes and progress comparisons, protected by admin RLS policies.
@@ -46,7 +46,8 @@ Use UUID primary keys and foreign keys. Add `school_id` where it makes school sc
 - [x] Propose a simple architecture, minimum tables, role boundaries, and phases.
 - [x] Create initial planning and setup documentation.
 - [x] Build the project foundation: React/Vite scaffold, safe environment-file conventions, and starter page.
+- [ ] Configure the Supabase frontend client and local environment variables (in progress).
 
 ## Next step
 
-Next, start the app locally and review the starter page. Then add the Supabase schema and local connection setup in a later phase. No Supabase keys were needed for the frontend scaffold.
+Next, add the Supabase project URL and publishable anon key to `.env.local`, then connect the client to the app. Do not add a service-role key to frontend code. Database tables and authentication are not implemented yet.
