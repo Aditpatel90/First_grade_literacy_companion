@@ -22,7 +22,15 @@ function AppHeader({ session, role, onSignOut, signingOut }) {
   );
 }
 
-function LoginPanel({ onSubmit, loading, error }) {
+function LoginPanel({ onSubmit, onSignUp, loading, error, notice }) {
+  const [mode, setMode] = useState('login');
+  const isSignUp = mode === 'signup';
+
+  function submit(event) {
+    if (isSignUp) onSignUp(event);
+    else onSubmit(event);
+  }
+
   return (
     <section className="login-layout" aria-labelledby="login-heading">
       <div className="login-intro">
@@ -33,21 +41,119 @@ function LoginPanel({ onSubmit, loading, error }) {
         </p>
         <div className="login-illustration" aria-hidden="true">📚 <span>✦</span></div>
       </div>
-      <form className="login-card" onSubmit={onSubmit}>
+      <form className="login-card" onSubmit={submit}>
         <span className="form-icon" aria-hidden="true">👋</span>
-        <p className="eyebrow">STAFF SIGN IN</p>
-        <h2>Welcome back!</h2>
+        <p className="eyebrow">{isSignUp ? 'TEACHER ACCOUNT' : 'STAFF SIGN IN'}</p>
+        <h2>{isSignUp ? 'Join your classroom!' : 'Welcome back!'}</h2>
         <label className="field-label" htmlFor="email">Email address</label>
-        <input id="email" name="email" type="email" autoComplete="username" required />
+        <input id="email" name="email" type="email" autoComplete="email" required />
         <label className="field-label" htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required />
+        <input id="password" name="password" type="password" autoComplete={isSignUp ? 'new-password' : 'current-password'} minLength="6" required />
         {error && <p className="form-message error-message" role="alert">{error}</p>}
+        {notice && <p className="form-message success-message" role="status">{notice}</p>}
         <button className="start-button full-width" type="submit" disabled={loading}>
-          {loading ? 'Signing in…' : 'Sign in'}
+          {loading ? (isSignUp ? 'Creating account…' : 'Signing in…') : (isSignUp ? 'Create teacher account' : 'Sign in')}
         </button>
-        <p className="form-hint">Teacher and school admin accounts are created by a school administrator.</p>
+        <p className="form-hint">
+          {isSignUp
+            ? 'New accounts are created with the teacher role at the demo school.'
+            : 'School admin accounts are created by a school administrator.'}
+        </p>
+        <button
+          className="text-button"
+          type="button"
+          onClick={() => setMode(isSignUp ? 'login' : 'signup')}
+          disabled={loading}
+        >
+          {isSignUp ? 'Already have an account? Sign in' : 'Need an account? Create account'}
+        </button>
       </form>
     </section>
+  );
+}
+
+function SiteAssistant() {
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState('');
+  const [question, setQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function askAssistant(event) {
+    event.preventDefault();
+    const trimmedMessage = message.trim();
+    if (!trimmedMessage || loading) return;
+
+    setQuestion(trimmedMessage);
+    setMessage('');
+    setAnswer('');
+    setError('');
+    setLoading(true);
+
+    try {
+      const { data, error: functionError } = await supabase.functions.invoke('site-assistant', {
+        body: { message: trimmedMessage },
+      });
+      if (functionError || typeof data?.answer !== 'string') {
+        throw new Error('Assistant request failed');
+      }
+      setAnswer(data.answer);
+    } catch {
+      setError('I couldn’t get an answer just now. Please try again in a moment.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <button
+        className="assistant-launcher"
+        type="button"
+        aria-expanded={open}
+        aria-controls="site-assistant-panel"
+        onClick={() => setOpen((isOpen) => !isOpen)}
+      >
+        <span aria-hidden="true">💬</span> Need help?
+      </button>
+      {open && (
+        <section className="assistant-panel" id="site-assistant-panel" aria-label="Site Assistant">
+          <header className="assistant-header">
+            <div>
+              <p className="eyebrow">LITTLE BOOK CLUB</p>
+              <h2>Site Assistant</h2>
+            </div>
+            <button className="assistant-close" type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>
+              ×
+            </button>
+          </header>
+          <div className="assistant-content" aria-live="polite" aria-busy={loading}>
+            <p className="assistant-welcome">Ask me how to use the First Grade Literacy Companion.</p>
+            {question && <p className="assistant-question"><strong>You asked</strong><br />{question}</p>}
+            {loading && <p className="assistant-loading" role="status">Thinking…</p>}
+            {answer && <p className="assistant-answer"><strong>Site Assistant</strong><br />{answer}</p>}
+            {error && <p className="form-message error-message" role="alert">{error}</p>}
+          </div>
+          <form className="assistant-form" onSubmit={askAssistant}>
+            <label className="sr-only" htmlFor="assistant-message">Your question</label>
+            <textarea
+              id="assistant-message"
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              maxLength={500}
+              placeholder="Type a question…"
+              rows={2}
+              required
+              disabled={loading}
+            />
+            <button className="small-button" type="submit" disabled={loading || !message.trim()}>
+              {loading ? 'Asking…' : 'Ask'}
+            </button>
+          </form>
+        </section>
+      )}
+    </>
   );
 }
 
@@ -117,6 +223,7 @@ function App() {
   const [booting, setBooting] = useState(true);
   const [profileError, setProfileError] = useState('');
   const [loginError, setLoginError] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [actionError, setActionError] = useState('');
@@ -272,11 +379,33 @@ function App() {
     const form = new FormData(event.currentTarget);
     setLoginLoading(true);
     setLoginError('');
+    setAuthNotice('');
     const { error } = await supabase.auth.signInWithPassword({
       email: String(form.get('email')).trim(),
       password: String(form.get('password')),
     });
     if (error) setLoginError('Sign-in failed. Check your email and password, then try again.');
+    setLoginLoading(false);
+  }
+
+  async function handleSignUp(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setLoginLoading(true);
+    setLoginError('');
+    setAuthNotice('');
+    const { data, error } = await supabase.auth.signUp({
+      email: String(form.get('email')).trim(),
+      password: String(form.get('password')),
+    });
+    if (error) {
+      setLoginError(error.message || 'We could not create your account. Please try again.');
+    } else if (data.session) {
+      setAuthNotice('Your teacher account was created. You are now signed in.');
+    } else {
+      setAuthNotice('Your teacher account was created. Check your email for a confirmation link, then sign in.');
+      event.currentTarget.reset();
+    }
     setLoginLoading(false);
   }
 
@@ -374,7 +503,7 @@ function App() {
     return (
       <main className="page-shell">
         <AppHeader />
-        <LoginPanel onSubmit={handleLogin} loading={loginLoading} error={loginError || profileError} />
+        <LoginPanel onSubmit={handleLogin} onSignUp={handleSignUp} loading={loginLoading} error={loginError || profileError} notice={authNotice} />
         <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
       </main>
     );
@@ -390,6 +519,7 @@ function App() {
           <p>{profileError || 'This account needs a school role before it can open a dashboard.'}</p>
           <p className="form-hint">A trusted administrator must assign the teacher or admin role in Supabase.</p>
         </section>
+        <SiteAssistant />
       </main>
     );
   }
@@ -541,6 +671,7 @@ function App() {
       )}
 
       <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
+      <SiteAssistant />
     </main>
   );
 }

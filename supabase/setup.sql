@@ -409,12 +409,52 @@ insert into public.schools (name, slug)
 values ('Demo School', 'demo-school')
 on conflict (slug) do nothing;
 
--- Account setup (trusted admin only):
--- 1. Create the teacher and school-admin Auth users in Dashboard > Authentication > Users.
---    Do not add public sign-up UI to the app.
--- 2. Replace the sample emails below with those users' emails, uncomment the
---    statements, and run them in SQL Editor to assign their profiles.
--- 3. Create a teacher class in the app. Never assign a role from browser input.
+-- Every Auth signup gets a teacher profile for the demo school. The role is
+-- fixed here in the database; signup metadata and browser input are ignored.
+create or replace function private.create_teacher_profile_for_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  demo_school_id uuid;
+begin
+  select id into demo_school_id
+  from public.schools
+  where slug = 'demo-school';
+
+  if demo_school_id is null then
+    raise exception 'Demo School must exist before creating an account';
+  end if;
+
+  insert into public.profiles (id, school_id, display_name, role)
+  values (
+    new.id,
+    demo_school_id,
+    coalesce(nullif(split_part(coalesce(new.email, ''), '@', 1), ''), 'Teacher'),
+    'teacher'
+  );
+  return new;
+end;
+$$;
+
+revoke all on function private.create_teacher_profile_for_new_user() from public, anon, authenticated;
+grant execute on function private.create_teacher_profile_for_new_user() to supabase_auth_admin;
+grant usage on schema private to supabase_auth_admin;
+
+drop trigger if exists on_auth_user_created_teacher_profile on auth.users;
+create trigger on_auth_user_created_teacher_profile
+  after insert on auth.users
+  for each row execute function private.create_teacher_profile_for_new_user();
+
+-- Account setup:
+-- 1. Teacher accounts may be created from the app's sign-up form. The trigger
+--    above assigns every new Auth user to Demo School with the teacher role.
+-- 2. Create school-admin accounts in Dashboard > Authentication > Users only.
+--    Then assign their profile with the trusted SQL example below. Never add
+--    an admin role field to the frontend.
+-- 3. Create a teacher class in the app. Use fictional student names only.
 --
 -- insert into public.profiles (id, school_id, display_name, role)
 -- select u.id, s.id, 'Demo Teacher', 'teacher'

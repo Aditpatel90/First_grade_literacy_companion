@@ -11,7 +11,7 @@ Build a small, child-friendly literacy practice app for first-grade students, wi
 - **Authorization:** Store each staff member's role and school membership in a profile table. Enforce access in Supabase Row Level Security (RLS), not only in the UI.
 - **Student access:** First version has no student accounts. Teachers launch activities for demo/student records from their class view.
 - **Audio:** Begin with browser text-to-speech for selected vocabulary words; this avoids managing audio files in the first version.
-- **Deployment:** Build the frontend for GitHub Pages after the app works locally. Keep Supabase configuration in local environment variables and configure deployment values through the hosting workflow when needed.
+- **Deployment:** Build the frontend for GitHub Pages into `docs/` and publish from the `main` branch without GitHub Actions. Keep Supabase configuration in local environment variables.
 
 ## Minimum data model
 
@@ -29,27 +29,36 @@ Use UUID primary keys and foreign keys. Add `school_id` where it makes school sc
 
 - **Teacher:** Can view and manage classes they own, their class's student records, assignments, and attempts. RLS should verify the authenticated profile is the class's `teacher_id` (and the school matches).
 - **School administrator:** Can view teacher profiles, classes, assignments, and progress for their own school to compare classes. RLS should scope every read by the admin's `school_id`. The initial version does not need admin write access to teacher-owned class content.
-- **Both roles:** Can read their own profile. Users must not be able to grant themselves the admin role; admin provisioning should be handled through trusted setup, not a public signup form.
+- **Both roles:** Can read their own profile. Users must not be able to grant themselves the admin role; admin provisioning is handled through trusted setup, not a public role-selection form.
 
 ## Development phases
 
-1. **Project foundation:** Create Vite React app, Git ignore rules for `.env` and `.env.local`, safe `.env.example`, README, and basic layout.
-2. **Supabase foundation (in progress):** Configure the frontend Supabase client and local environment variables; next create the schema and seed fictional demo data. Authentication is a later task within this phase.
-3. **Teacher workflow:** Add teacher sign-in, class/student list, activity library, and assignment controls with teacher-scoped RLS.
-4. **Student practice:** Build a simple reading/vocabulary activity, browser audio support, points/stickers, and attempt tracking.
-5. **Administrator reporting:** Add school-scoped dashboard for teachers/classes and progress comparisons, protected by admin RLS policies.
-6. **Polish and deploy:** Check responsive, child-friendly screens and accessibility; document setup; publish the frontend on GitHub Pages from `main` / `docs` without GitHub Actions.
+1. **Project foundation:** React/Vite scaffold, safe environment-file conventions, README, and layout — complete.
+2. **Supabase foundation:** Schema, RLS, frontend client, teacher/admin authentication, dashboards, and teacher signup/profile-trigger code are implemented. Signup trigger application and testing remain.
+3. **Teacher workflow:** Demo classes, fictional students, and literacy score entry are implemented. Activity assignment work may remain.
+4. **Student practice:** Reading/vocabulary activities, browser audio support, points/stickers, and attempt tracking remain.
+5. **Administrator reporting:** School-scoped teacher/class progress dashboard is implemented; final live access checks remain.
+6. **AI site assistant:** Signed-in UI, `site-assistant` Edge Function, REALLMS connection, and prompt guardrails are implemented, deployed, and reported working.
+7. **Polish and deploy:** GitHub Pages uses `main` / `docs`; the current build is rebuilt and pushed with this submission. Final live verification remains.
 
-## Current status
+## Completed Tasks on This Submission
 
-- [x] Inspect the project directory.
-- [x] Propose a simple architecture, minimum tables, role boundaries, and phases.
-- [x] Create initial planning and setup documentation.
-- [x] Build the project foundation: React/Vite scaffold, safe environment-file conventions, and starter page.
-- [ ] Configure the Supabase frontend client and local environment variables (in progress).
-- [x] Prepare GitHub Pages publishing from `main` / `docs` with the repository base path; no Actions workflow is used.
-- [ ] Select `main` / `docs` in GitHub Settings → Pages and verify the published URL.
+- [x] Verified the existing Teacher and School Admin authentication flows and role-specific access.
+- [x] Added a **Create account** option using Supabase Auth `signUp`.
+- [x] Added database trigger code to create each new profile in Demo School with the fixed `teacher` role. The SQL is present; applying and testing it in Supabase remains.
+- [x] Kept admin role creation out of frontend signup; profile RLS still blocks client profile inserts and updates.
+- [x] Added the signed-in-only Site Assistant panel using `supabase.functions.invoke`.
+- [x] Created and deployed the `site-assistant` Edge Function, connected it to IU REALLMS using Edge Function secrets, and added the site-only prompt guardrails. The assistant and guardrails were reported working.
+- [x] Added safe provider status/error diagnostics without logging prompts, credentials, keys, or response bodies.
+- [x] Verified `npm run build` succeeds and rebuilt the GitHub Pages `docs` output for this push.
+- [x] Kept `.env.local`, `.vscode/`, and secret/service-role credentials out of the Git changes. The frontend uses only the configured public Supabase client key.
 
-## Next step
+## Remaining Tasks
 
-Next, push the Pages-ready build, select `main` / `docs` in GitHub Settings → Pages, and verify the site URL there. Continue database and authentication work separately; never put a service-role key in frontend code.
+- [ ] Apply the signup trigger SQL to the existing Supabase database and test signup.
+- [ ] Verify a new signup receives a profile with `teacher` role and Demo School membership.
+- [ ] Finish the teacher activity assignment workflow if it is required for the submission.
+- [ ] Build student reading/vocabulary practice activities, browser audio support, rewards, and attempt tracking.
+- [ ] Complete the unit economics calculation.
+- [ ] Verify the final GitHub Pages deployment, including signup and the Site Assistant.
+- [ ] Record the final video walkthrough.

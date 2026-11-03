@@ -31,7 +31,7 @@ Do not put passwords, API secrets, or Supabase service-role keys in source files
 
 ## Demo account and database setup
 
-Run [supabase/setup.sql](supabase/setup.sql) in the Supabase SQL Editor. Then create one teacher and one school-admin account in **Authentication → Users** and follow the commented profile-provisioning examples at the bottom of that SQL file. The app has sign-in only; there is no public sign-up or role-selection form. A trusted administrator assigns the role in Supabase.
+Run [supabase/setup.sql](supabase/setup.sql) in the Supabase SQL Editor. Teacher accounts can then be created through **Create account** on the sign-in screen; a database trigger assigns each new account to Demo School with the teacher role. The app never accepts a role choice. Create school-admin accounts only in **Authentication → Users**, then follow the trusted profile-provisioning SQL example at the bottom of the setup file.
 
 The teacher dashboard can create demo classes and students and record literacy scores. The admin dashboard is read-only and shows students and scores in the admin's school. Use fictional student names only.
 
