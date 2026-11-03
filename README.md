@@ -25,9 +25,15 @@ See [PLAN.md](PLAN.md) for the proposed architecture, data tables, permission bo
 
 ## Local setup
 
-The app scaffold and Supabase connection are not set up yet. The planned setup will use a local `.env.local` file, which must not be committed. A future `.env.example` will contain placeholder names only—never real credentials.
+Install dependencies with `npm install` and start the app with `npm run dev`. The Supabase client reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from `.env.local`, which must not be committed. `.env.example` contains placeholder variable names only.
 
 Do not put passwords, API secrets, or Supabase service-role keys in source files or Git. Frontend code must use only values intended to be public; access to data must be enforced with Supabase RLS policies.
+
+## Demo account and database setup
+
+Run [supabase/setup.sql](supabase/setup.sql) in the Supabase SQL Editor. Then create one teacher and one school-admin account in **Authentication → Users** and follow the commented profile-provisioning examples at the bottom of that SQL file. The app has sign-in only; there is no public sign-up or role-selection form. A trusted administrator assigns the role in Supabase.
+
+The teacher dashboard can create demo classes and students and record literacy scores. The admin dashboard is read-only and shows students and scores in the admin's school. Use fictional student names only.
 
 ## Project status
 
