@@ -17,7 +17,7 @@ Reading Quest worlds:
 - Adventure Island — Sentence Building
 - Final Challenge — mixed literacy skills
 
-The student route has the Reading Quest map shell and four tested five-question Whispering Forest trails. Trail and world progression restores from the existing activity-attempt records; no new progress tables were added. Word Ocean and the other worlds still have no activities.
+The student route has four tested five-question Whispering Forest trails and four tested five-question Word Ocean rounds. Progress restores from the existing activity-attempt records; no new progress tables were added. Space Spelling is a preview after Ocean Challenge, but it and the later worlds have no activities yet.
 
 ## Current implementation inspected
 
@@ -30,7 +30,7 @@ The student route has the Reading Quest map shell and four tested five-question 
 - `activity_attempts` already links a student, activity, recorder, correct count, question count, duration, and completion time. The current practice quiz writes attempts, but the current demo score form can also create attempts without an activity.
 - `activities` has `activity_type` and target vocabulary but no explicit literacy-skill field.
 - Existing RLS scopes classes to their teacher or school admin, students to their teacher's classes or school admin, and attempts to the student's teacher or school admin. It has no student-self policies.
-- The teacher-launched vocabulary quiz remains a simple prototype. Student login opens Reading Quest; Whispering Forest has four deployed and tested sequential phonics trails, while the other worlds still have no question banks.
+- The teacher-launched vocabulary quiz remains a simple prototype. Student login opens Reading Quest; Whispering Forest and Word Ocean each have four deployed and tested sequential rounds. Space Spelling is a preview only; the later worlds still have no question banks.
 - `PLAN.md` previously described the two-role model and no-student-login plan; this revision replaces that direction.
 
 ## Proposed schema
@@ -159,16 +159,16 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [x] Build four five-question Whispering Forest trails: Beginning Sounds, Rhyming Words, Ending Sounds, and a mixed Forest Challenge.
 - [x] Unlock each trail after completing the previous trail; mark the Forest complete and unlock Word Ocean only after the Forest Challenge is completed.
 - [x] Keep each new round's questions one at a time with large choices, progress, text-to-speech, immediate feedback, and a results screen with stars.
-- [ ] Register the four rounds in the existing `activities` table with `supabase/migrations/20261109030000_whispering_forest_levels.sql`.
+- [x] Register the four rounds in the existing `activities` table with `supabase/migrations/20261109030000_whispering_forest_levels.sql`.
 - [x] Extend the authenticated `whispering-forest-attempt` Edge Function to validate each trail's five answers and save to the existing `activity_attempts` table.
 - [x] Load saved attempts for all four activity IDs to restore stars, completed trails, Forest completion, badge, and the next-world unlock.
 - [x] Apply the original activity migration, deploy the original result-saving function, and test the first round, answer feedback, stars, Supabase save, map return, restored progress, Forest completion, and Word Ocean unlock as `player1` (user-confirmed).
 - [x] Apply the four-level activity migration, deploy the updated result-saving function, and test every round, saved progress restoration, sequential unlocks, Forest completion, and Word Ocean unlock as `player1` (user-confirmed).
 - [x] Verify the saved activity appears in the Teacher and Principal progress views (user-confirmed).
-- [ ] Build the remaining five worlds with skill-aligned activities.
+- [ ] Build the remaining four worlds with skill-aligned activities; Space Spelling is currently a preview only.
 - [ ] Expand reward and avatar persistence beyond the first Forest completion.
 - [x] Validate the Forest answer choices server-side before recording its attempt and awarding stars.
-- [ ] Add text-to-speech to later activities and adaptive difficulty with child-safe content.
+- [ ] Add adaptive difficulty with child-safe content to future activities.
 - [ ] Extend trusted, server-validated attempt and reward handling to later game activities.
 - [ ] Test with fictional student data and all three role views.
 
@@ -180,6 +180,16 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [x] Test the four-round sequence in Supabase as `player1` after applying the migration and deploying the updated Edge Function (user-confirmed).
 - [x] Verify that re-login restores each completed trail and that only the completed Forest Challenge unlocks Word Ocean (user-confirmed).
 - [x] Confirm the saved activity is visible in Teacher and Principal dashboards (user-confirmed).
+
+#### Word Ocean — four-level progression (complete)
+
+- [x] Build four five-question rounds: Sight Word Splash, Meaning Reef, Context Clues Cove, and Ocean Challenge.
+- [x] Use the same one-question-at-a-time flow, read-aloud, feedback, stars, results, and saved-attempt progression as Whispering Forest.
+- [x] Unlock Word Ocean after Forest Challenge, unlock each Ocean level in order, and unlock the Space Spelling preview only after Ocean Challenge.
+- [x] Validate each Ocean answer on the server through the existing `whispering-forest-attempt` Edge Function; do not trust client-submitted scores.
+- [x] Restore Forest and Ocean progress from the existing `activity_attempts` records without adding tables.
+- [x] Apply `supabase/migrations/20261109040000_word_ocean_activities.sql`, deploy the updated `whispering-forest-attempt` function, and test each round and unlock in Supabase as `player1` (user-confirmed).
+- [x] Confirm re-login restores Ocean progression and Teacher/Principal dashboards show the saved Ocean attempts (user-confirmed).
 
 ### Phase 6 — Deployment and final verification
 

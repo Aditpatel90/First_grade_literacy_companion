@@ -27,6 +27,22 @@ const activities: Record<string, { answerChoices: string[][]; correctAnswers: st
     answerChoices: [["B", "D", "S"], ["Lake", "Cat", "Cup"], ["SH", "F", "T"], ["Car", "Dog", "Fish"], ["F", "M", "P"]],
     correctAnswers: ["B", "Lake", "SH", "Car", "F"],
   },
+  "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41801": {
+    answerChoices: [["like", "swim", "yellow"], ["in", "jump", "blue"], ["under", "run", "funny"], ["has", "small", "ate"], ["the", "jump", "soft"]],
+    correctAnswers: ["like", "in", "under", "has", "the"],
+  },
+  "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41802": {
+    answerChoices: [["Happy", "Angry", "Sleepy"], ["Scared", "Proud", "Thirsty"], ["Heavy", "Noisy", "Sweet"], ["Slippery", "Sunny", "Loud"], ["Kind", "Late", "Noisy"]],
+    correctAnswers: ["Happy", "Scared", "Heavy", "Slippery", "Kind"],
+  },
+  "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41803": {
+    answerChoices: [["Small", "Fast", "Loud"], ["Easy to break", "Very cold", "Full of water"], ["A little cold", "Very bright", "Wet"], ["Moved quickly", "Ate lunch", "Went to sleep"], ["Very tired", "Very happy", "Very hungry"]],
+    correctAnswers: ["Small", "Easy to break", "A little cold", "Moved quickly", "Very tired"],
+  },
+  "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41804": {
+    answerChoices: [["are", "is", "was"], ["Kind", "Sleepy", "Noisy"], ["Very hot", "Very cold", "Very salty"], ["in", "on", "under"], ["Very big", "Very quiet", "Very soft"]],
+    correctAnswers: ["are", "Kind", "Very hot", "in", "Very big"],
+  },
 };
 
 function isAllowedOrigin(origin: string): boolean {
@@ -180,7 +196,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     .eq("id", activityId)
     .maybeSingle();
   if (activityError || !activity) {
-    return jsonResponse({ error: "Whispering Forest is not ready to save results yet." }, 503, origin);
+    return jsonResponse({ error: "This Reading Quest activity is not ready to save results yet." }, 503, origin);
   }
 
   const correctCount = answers.reduce(

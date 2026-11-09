@@ -203,6 +203,71 @@ const whisperingForestLevels = [
   },
 ];
 const whisperingForestActivityIds = whisperingForestLevels.map((level) => level.id);
+const wordOceanLevels = [
+  {
+    id: '4b0aa1d2-91c3-4e76-8a2d-0c7e92c41801',
+    name: 'Level 1: Sight Word Splash',
+    skill: 'Choose a word that fits the sentence',
+    icon: '💦',
+    unlockHint: 'Start here!',
+    instructions: 'Read the sentence and tap the word that makes it sound right.',
+    questions: [
+      { display: 'I ___ my book.', prompt: 'Choose the word that completes the sentence.', choices: ['like', 'swim', 'yellow'], answer: 'like', speechText: 'I blank my book. Choose the word that completes the sentence. Like, swim, or yellow?' },
+      { display: 'We can play ___ the park.', prompt: 'Choose the word that completes the sentence.', choices: ['in', 'jump', 'blue'], answer: 'in', speechText: 'We can play blank the park. Choose the word that completes the sentence. In, jump, or blue?' },
+      { display: 'The cat is ___ the bed.', prompt: 'Choose the word that completes the sentence.', choices: ['under', 'run', 'funny'], answer: 'under', speechText: 'The cat is blank the bed. Choose the word that completes the sentence. Under, run, or funny?' },
+      { display: 'She ___ a red hat.', prompt: 'Choose the word that completes the sentence.', choices: ['has', 'small', 'ate'], answer: 'has', speechText: 'She blank a red hat. Choose the word that completes the sentence. Has, small, or ate?' },
+      { display: 'I see ___ sun.', prompt: 'Choose the word that completes the sentence.', choices: ['the', 'jump', 'soft'], answer: 'the', speechText: 'I see blank sun. Choose the word that completes the sentence. The, jump, or soft?' },
+    ],
+  },
+  {
+    id: '4b0aa1d2-91c3-4e76-8a2d-0c7e92c41802',
+    name: 'Level 2: Meaning Reef',
+    skill: 'Use a situation to understand a word',
+    icon: '🪸',
+    unlockHint: 'Finish Level 1 to open',
+    instructions: 'Read what happened. Use the clues to choose an answer.',
+    questions: [
+      { display: 'Maya got a new book and smiled all day.', prompt: 'How does Maya probably feel?', choices: ['Happy', 'Angry', 'Sleepy'], answer: 'Happy', speechText: 'Maya got a new book and smiled all day. How does Maya probably feel? Happy, angry, or sleepy?' },
+      { display: 'The puppy hid by Mom when thunder boomed.', prompt: 'How might the puppy feel?', choices: ['Scared', 'Proud', 'Thirsty'], answer: 'Scared', speechText: 'The puppy hid by Mom when thunder boomed. How might the puppy feel? Scared, proud, or thirsty?' },
+      { display: 'Nia lifted the box with both hands, then rested.', prompt: 'What was the box probably like?', choices: ['Heavy', 'Noisy', 'Sweet'], answer: 'Heavy', speechText: 'Nia lifted the box with both hands, then rested. What was the box probably like? Heavy, noisy, or sweet?' },
+      { display: 'Snow covered the path. Mia walked slowly so she would not slip.', prompt: 'What was the path probably like?', choices: ['Slippery', 'Sunny', 'Loud'], answer: 'Slippery', speechText: 'Snow covered the path. Mia walked slowly so she would not slip. What was the path probably like? Slippery, sunny, or loud?' },
+      { display: 'Ben shared his crayons with a classmate who had none.', prompt: 'What was Ben being?', choices: ['Kind', 'Late', 'Noisy'], answer: 'Kind', speechText: 'Ben shared his crayons with a classmate who had none. What was Ben being? Kind, late, or noisy?' },
+    ],
+  },
+  {
+    id: '4b0aa1d2-91c3-4e76-8a2d-0c7e92c41803',
+    name: 'Level 3: Context Clues Cove',
+    skill: 'Use sentence clues to figure out a word',
+    icon: '🐚',
+    unlockHint: 'Finish Level 2 to open',
+    instructions: 'Look for clues in each short sentence to solve the word.',
+    questions: [
+      { display: 'The tiny ant crawled across the leaf.', prompt: 'What does tiny mean?', choices: ['Small', 'Fast', 'Loud'], answer: 'Small', speechText: 'The tiny ant crawled across the leaf. What does tiny mean? Small, fast, or loud?' },
+      { display: 'The glass was fragile, so Dad carried it carefully.', prompt: 'What does fragile mean?', choices: ['Easy to break', 'Very cold', 'Full of water'], answer: 'Easy to break', speechText: 'The glass was fragile, so Dad carried it carefully. What does fragile mean? Easy to break, very cold, or full of water?' },
+      { display: 'It was chilly outside, so Mia zipped her coat.', prompt: 'What does chilly mean?', choices: ['A little cold', 'Very bright', 'Wet'], answer: 'A little cold', speechText: 'It was chilly outside, so Mia zipped her coat. What does chilly mean? A little cold, very bright, or wet?' },
+      { display: 'The rabbit dashed into its hole.', prompt: 'What does dashed mean?', choices: ['Moved quickly', 'Ate lunch', 'Went to sleep'], answer: 'Moved quickly', speechText: 'The rabbit dashed into its hole. What does dashed mean? Moved quickly, ate lunch, or went to sleep?' },
+      { display: 'After the long hike, the hikers were exhausted and sat down.', prompt: 'What does exhausted mean?', choices: ['Very tired', 'Very happy', 'Very hungry'], answer: 'Very tired', speechText: 'After the long hike, the hikers were exhausted and sat down. What does exhausted mean? Very tired, very happy, or very hungry?' },
+    ],
+  },
+  {
+    id: '4b0aa1d2-91c3-4e76-8a2d-0c7e92c41804',
+    name: 'Ocean Challenge',
+    skill: 'Mix your word skills',
+    icon: '🐬',
+    unlockHint: 'Finish Level 3 to open',
+    instructions: 'Use sight words and sentence clues to explore the ocean!',
+    questions: [
+      { display: 'They ___ going to the beach.', prompt: 'Choose the word that completes the sentence.', choices: ['are', 'is', 'was'], answer: 'are', speechText: 'They blank going to the beach. Choose the word that completes the sentence. Are, is, or was?' },
+      { display: 'Ari shared his snack with a friend who forgot lunch.', prompt: 'What was Ari being?', choices: ['Kind', 'Sleepy', 'Noisy'], answer: 'Kind', speechText: 'Ari shared his snack with a friend who forgot lunch. What was Ari being? Kind, sleepy, or noisy?' },
+      { display: 'The soup was steaming, so Ben waited for it to cool.', prompt: 'What does steaming mean?', choices: ['Very hot', 'Very cold', 'Very salty'], answer: 'Very hot', speechText: 'The soup was steaming, so Ben waited for it to cool. What does steaming mean? Very hot, very cold, or very salty?' },
+      { display: 'We put the shells ___ a bucket.', prompt: 'Choose the word that completes the sentence.', choices: ['in', 'on', 'under'], answer: 'in', speechText: 'We put the shells blank a bucket. Choose the word that completes the sentence. In, on, or under?' },
+      { display: 'The enormous whale looked huge beside the little boat.', prompt: 'What does enormous mean?', choices: ['Very big', 'Very quiet', 'Very soft'], answer: 'Very big', speechText: 'The enormous whale looked huge beside the little boat. What does enormous mean? Very big, very quiet, or very soft?' },
+    ],
+  },
+];
+const wordOceanActivityIds = wordOceanLevels.map((level) => level.id);
+const readingQuestActivityIds = [...whisperingForestActivityIds, ...wordOceanActivityIds];
+const allReadingQuestLevels = [...whisperingForestLevels, ...wordOceanLevels];
 function createQuestAttemptId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
@@ -214,10 +279,15 @@ function createQuestAttemptId() {
 function questProgressFromAttempts(attempts) {
   const completedLevelIds = [...new Set(attempts.map((attempt) => attempt.activity_id))];
   const forestComplete = completedLevelIds.includes(whisperingForestLevels[3].id);
+  const oceanComplete = completedLevelIds.includes(wordOceanLevels[3].id);
+  const hasForestAttempts = attempts.some((attempt) => whisperingForestActivityIds.includes(attempt.activity_id));
   return {
-    completedWorldIds: forestComplete ? ['whispering-forest'] : [],
+    completedWorldIds: [
+      ...(forestComplete ? ['whispering-forest'] : []),
+      ...(oceanComplete ? ['word-ocean'] : []),
+    ],
     totalStars: attempts.reduce((total, attempt) => total + attempt.correct_count, 0),
-    badges: completedLevelIds.length
+    badges: hasForestAttempts
       ? [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }]
       : [],
     attemptIds: attempts.map((attempt) => attempt.id),
@@ -225,18 +295,18 @@ function questProgressFromAttempts(attempts) {
   };
 }
 
-function WhisperingForestHub({ completedLevelIds, onBack, onSelectLevel }) {
+function QuestWorldHub({ world, levels, completedLevelIds, onBack, onSelectLevel }) {
   return (
-    <section className="forest-level forest-hub" aria-labelledby="forest-hub-heading">
+    <section className={`forest-level forest-hub quest-theme-${world.theme}`} aria-labelledby="forest-hub-heading">
       <button className="quest-back-button" type="button" onClick={onBack}>← Back to the map</button>
       <div className="forest-level-heading">
-        <span className="forest-level-icon" aria-hidden="true">🌲</span>
-        <div><p className="eyebrow">PHONICS ADVENTURE</p><h2 id="forest-hub-heading">Whispering Forest</h2></div>
+        <span className="forest-level-icon" aria-hidden="true">{world.icon}</span>
+        <div><p className="eyebrow">{world.skill.toUpperCase()} ADVENTURE</p><h2 id="forest-hub-heading">{world.name}</h2></div>
       </div>
       <p className="forest-instructions">Choose a trail. Finish each one to discover the next!</p>
       <ol className="forest-level-route">
-        {whisperingForestLevels.map((level, index) => {
-          const isUnlocked = index === 0 || completedLevelIds.includes(whisperingForestLevels[index - 1].id);
+        {levels.map((level, index) => {
+          const isUnlocked = index === 0 || completedLevelIds.includes(levels[index - 1].id);
           const isComplete = completedLevelIds.includes(level.id);
           return (
             <li key={level.id}>
@@ -259,7 +329,7 @@ function WhisperingForestHub({ completedLevelIds, onBack, onSelectLevel }) {
   );
 }
 
-function WhisperingForestLevel({ level, onBack, onSaveAttempt }) {
+function ReadingQuestRound({ world, levels, level, onBack, onSaveAttempt }) {
   const questions = level.questions;
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState(() => Array(questions.length).fill(null));
@@ -287,7 +357,7 @@ function WhisperingForestLevel({ level, onBack, onSaveAttempt }) {
     setSelectedChoice(choice);
     setAnswers((current) => current.map((answer, index) => index === questionIndex ? choice : answer));
     setFeedback(choice === question.answer
-      ? 'Great listening! You got it! ⭐'
+      ? world.theme === 'ocean' ? 'Great thinking! You got it! ⭐' : 'Great listening! You got it! ⭐'
       : `Good try! The answer is ${question.answer}. You can keep going!`);
   }
 
@@ -331,15 +401,15 @@ function WhisperingForestLevel({ level, onBack, onSaveAttempt }) {
 
   if (result) {
     return (
-      <section className="forest-level forest-results" aria-labelledby="forest-results-heading">
-        <button className="quest-back-button" type="button" onClick={onBack}>← Back to Forest trails</button>
+      <section className={`forest-level forest-results quest-theme-${world.theme}`} aria-labelledby="quest-round-results-heading">
+        <button className="quest-back-button" type="button" onClick={onBack}>← Back to {world.name} trails</button>
         <span className="forest-result-art" aria-hidden="true">{result.correctCount === questions.length ? '🏆' : '🌟'}</span>
         <p className="eyebrow">TRAIL COMPLETE</p>
-        <h2 id="forest-results-heading">You did it, reader!</h2>
+        <h2 id="quest-round-results-heading">You did it, reader!</h2>
         <p className="forest-results-score">{result.correctCount} out of {questions.length} correct</p>
         <p className="forest-results-stars">⭐ {result.starsEarned} {result.starsEarned === 1 ? 'star' : 'stars'} earned</p>
         {result.saved ? (
-          <p className="forest-save-status" role="status">Your {level.name} adventure is saved! {level.id === whisperingForestLevels[3].id ? 'Whispering Forest is complete!' : 'A new trail is ready when you are!'}</p>
+          <p className="forest-save-status" role="status">Your {level.name} adventure is saved! {level.id === levels[levels.length - 1].id ? `${world.name} is complete!` : 'A new trail is ready when you are!'}</p>
         ) : (
           <div className="forest-save-error" role="alert">
             <p>{saveError || 'Your score could not be saved yet.'}</p>
@@ -348,19 +418,19 @@ function WhisperingForestLevel({ level, onBack, onSaveAttempt }) {
             </button>
           </div>
         )}
-        <button className="start-button forest-map-return" type="button" onClick={onBack}>Return to Forest trails</button>
+        <button className="start-button forest-map-return" type="button" onClick={onBack}>Return to {world.name} trails</button>
       </section>
     );
   }
 
   return (
-    <section className="forest-level" aria-labelledby="forest-level-heading">
-      <button className="quest-back-button" type="button" onClick={onBack}>← Back to Forest trails</button>
+    <section className={`forest-level quest-level-game quest-theme-${world.theme}`} aria-labelledby="quest-round-heading">
+      <button className="quest-back-button" type="button" onClick={onBack}>← Back to {world.name} trails</button>
       <div className="forest-level-heading">
         <span className="forest-level-icon" aria-hidden="true">{level.icon}</span>
-        <div><p className="eyebrow">WHISPERING FOREST · PHONICS</p><h2 id="forest-level-heading">{level.name}</h2></div>
+        <div><p className="eyebrow">{world.name.toUpperCase()} · {world.skill.toUpperCase()}</p><h2 id="quest-round-heading">{level.name}</h2></div>
       </div>
-      <p className="forest-instructions">Listen to the word, think about its sounds, and tap your answer.</p>
+      <p className="forest-instructions">{level.instructions || 'Listen to the word, think about its sounds, and tap your answer.'}</p>
       <div className="forest-progress-row"><span>Question {questionIndex + 1} of {questions.length}</span><span>⭐ {localCorrectCount}</span></div>
       <div className="forest-progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}><span style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} /></div>
       <div className="forest-question-card">
@@ -392,15 +462,18 @@ function WhisperingForestLevel({ level, onBack, onSaveAttempt }) {
   );
 }
 
-function ReadingQuestHome({ profile, student, className, forestAttempts, onSaveAttempt, onSignOut, signingOut }) {
-  const [attempts, setAttempts] = useState(forestAttempts);
+function ReadingQuestHome({ profile, student, className, questAttempts, onSaveAttempt, onSignOut, signingOut }) {
+  const [attempts, setAttempts] = useState(questAttempts);
   const progress = questProgressFromAttempts(attempts);
   const [selectedWorldId, setSelectedWorldId] = useState(null);
   const [selectedLevelId, setSelectedLevelId] = useState(null);
   const selectedWorld = readingQuestWorlds.find((world) => world.id === selectedWorldId) ?? null;
-  const selectedLevel = whisperingForestLevels.find((level) => level.id === selectedLevelId) ?? null;
+  const selectedWorldLevels = selectedWorldId === 'whispering-forest'
+    ? whisperingForestLevels
+    : selectedWorldId === 'word-ocean' ? wordOceanLevels : [];
+  const selectedLevel = allReadingQuestLevels.find((level) => level.id === selectedLevelId) ?? null;
 
-  async function saveForestAttempt(payload) {
+  async function saveQuestAttempt(payload) {
     const response = await onSaveAttempt(payload);
     if (response?.error) return response;
     setAttempts((current) => current.some((attempt) => attempt.id === response.attempt_id)
@@ -426,15 +499,19 @@ function ReadingQuestHome({ profile, student, className, forestAttempts, onSaveA
           <div className="quest-star-total" aria-label={`${progress.totalStars} stars`}><span aria-hidden="true">⭐</span><strong>{progress.totalStars}</strong><small>stars</small></div>
         </section>
 
-        {selectedWorld?.id === 'whispering-forest' ? selectedLevel ? (
-          <WhisperingForestLevel
+        {selectedWorldLevels.length ? selectedLevel ? (
+          <ReadingQuestRound
             key={selectedLevel.id}
+            world={selectedWorld}
+            levels={selectedWorldLevels}
             level={selectedLevel}
             onBack={() => setSelectedLevelId(null)}
-            onSaveAttempt={saveForestAttempt}
+            onSaveAttempt={saveQuestAttempt}
           />
         ) : (
-          <WhisperingForestHub
+          <QuestWorldHub
+            world={selectedWorld}
+            levels={selectedWorldLevels}
             completedLevelIds={progress.completedLevelIds}
             onBack={() => setSelectedWorldId(null)}
             onSelectLevel={setSelectedLevelId}
@@ -1108,18 +1185,18 @@ function App() {
             setBooting(false);
             return;
           }
-          const { data: forestAttempts, error: forestAttemptsError } = await supabase
+          const { data: questAttempts, error: questAttemptsError } = await supabase
             .from('activity_attempts')
             .select('id, activity_id, correct_count, question_count, completed_at')
             .eq('student_id', student.id)
             .eq('school_id', student.school_id)
-            .in('activity_id', whisperingForestActivityIds)
+            .in('activity_id', readingQuestActivityIds)
             .order('completed_at', { ascending: false });
           if (!active) return;
           nextStudentHome = {
             student,
             className: classroom.name,
-            forestAttempts: forestAttemptsError ? [] : forestAttempts ?? [],
+            questAttempts: questAttemptsError ? [] : questAttempts ?? [],
           };
         }
         setProfileError('');
@@ -1489,7 +1566,7 @@ function App() {
       return {
         error: status === 401
           ? 'Your sign-in expired. Please sign out and sign in again.'
-          : 'We could not save this round yet. Please try again.',
+          : 'We could not save this Reading Quest round yet. Please try again.',
       };
     }
     return data;
@@ -1582,7 +1659,7 @@ function App() {
         profile={profile}
         student={studentHome.student}
         className={studentHome.className}
-        forestAttempts={studentHome.forestAttempts}
+        questAttempts={studentHome.questAttempts}
         onSaveAttempt={handleSaveForestAttempt}
         onSignOut={handleSignOut}
         signingOut={signingOut}
