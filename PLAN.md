@@ -118,17 +118,31 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [x] Show the student their display name, username, and class with a “Reading Quest coming next” message.
 - [ ] Verify cross-student and cross-school RLS denial cases separately.
 
-### Phase 3 — Role-aware navigation and reporting
+### Phase 3 — Role-aware navigation and reporting (in progress)
 
 - [x] Add separate Student, Teacher, and Principal login entry points. Student uses username + PIN; staff retain email + password; portal role checks run before the staff dashboard is shown. Public Create Account appears only under Teacher.
 - [x] Add a basic student home showing the linked student's name, username, class, and “Reading Quest coming next.” No Reading Quest worlds were added.
 - [x] Add an additive migration for a student to read only their own class row, needed to show the class name.
 - [x] Deploy `student-login` with gateway JWT verification disabled and apply the student class-read migration; the user confirmed all three login portals work.
 - [ ] Build teacher class → student navigation while preserving teacher ownership.
-- [ ] Build admin teacher → class → student drill-down constrained to the admin's school.
+- [x] Build the Principal teacher → class → student → progress drilldown using existing school-scoped teacher profiles, classes, students, and attempts.
+- [x] Show student name, class, latest score, recorded attempt history, and an overall accuracy average when attempts exist.
+- [x] User tested the Principal → Teacher → Class → Student flow and confirmed the Principal remains limited to their own school. Existing same-school RLS policies remain the database security boundary; no new tables or policy changes were needed.
 - [ ] Add the `activities.skill` taxonomy and skill-level attempt summaries.
 - [x] Test profile loading and role routing for the three login portals and wrong-portal protection.
-- [ ] Test cross-role RLS boundaries and historical attempt handling.
+- [ ] Test cross-school RLS denial and historical attempt edge cases with separate accounts.
+
+#### Principal dashboard drilldown (completed)
+
+- [x] Principal sees school teachers, opens a teacher's classes, opens a class's students, and opens each student's progress details.
+- [x] Student details reuse existing records for latest score, past attempts, and overall average.
+- [x] Confirm the Principal view is restricted to the Principal's school.
+
+#### Remaining role reporting work
+
+- [ ] Build teacher class → student navigation if the teacher workflow needs a separate drilldown beyond its current class/student dashboard.
+- [ ] Add literacy-skill tags and skill-level summaries for Phonics, Vocabulary, Spelling, Reading, and Comprehension.
+- [ ] Test cross-school RLS denial and historical attempt edge cases with separate accounts.
 
 ### Phase 4 — Student account management
 

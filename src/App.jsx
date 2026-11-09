@@ -389,6 +389,201 @@ function StudentCard({ student, className, latestAttempt, onSaveScore, saving, o
   );
 }
 
+function scorePercent(attempt) {
+  return attempt ? Math.round((attempt.correct_count / attempt.question_count) * 100) : null;
+}
+
+function averageAttemptScore(attempts) {
+  const totals = attempts.reduce((result, attempt) => ({
+    correct: result.correct + attempt.correct_count,
+    questions: result.questions + attempt.question_count,
+  }), { correct: 0, questions: 0 });
+  return totals.questions ? Math.round((totals.correct / totals.questions) * 100) : null;
+}
+
+function PrincipalDashboard({ dashboard, latestAttemptByStudent }) {
+  const [teacherId, setTeacherId] = useState(null);
+  const [classId, setClassId] = useState(null);
+  const [studentId, setStudentId] = useState(null);
+
+  const selectedTeacher = dashboard.teachers.find((teacher) => teacher.id === teacherId) ?? null;
+  const teacherClasses = selectedTeacher
+    ? dashboard.classes.filter((classroom) => classroom.teacher_id === selectedTeacher.id)
+    : [];
+  const selectedClass = teacherClasses.find((classroom) => classroom.id === classId) ?? null;
+  const classStudents = selectedClass
+    ? dashboard.students.filter((student) => student.class_id === selectedClass.id)
+    : [];
+  const selectedStudent = classStudents.find((student) => student.id === studentId) ?? null;
+  const studentAttempts = selectedStudent
+    ? dashboard.attempts.filter((attempt) => attempt.student_id === selectedStudent.id)
+    : [];
+  const latestStudentAttempt = studentAttempts[0] ?? null;
+
+  function studentsForTeacher(teacher) {
+    const teacherClassIds = new Set(
+      dashboard.classes.filter((classroom) => classroom.teacher_id === teacher.id).map((classroom) => classroom.id),
+    );
+    return dashboard.students.filter((student) => teacherClassIds.has(student.class_id));
+  }
+
+  function latestScoresForStudents(students) {
+    return students
+      .map((student) => latestAttemptByStudent.get(student.id))
+      .filter(Boolean);
+  }
+
+  function chooseTeacher(id) {
+    setTeacherId(id);
+    setClassId(null);
+    setStudentId(null);
+  }
+
+  function chooseClass(id) {
+    setClassId(id);
+    setStudentId(null);
+  }
+
+  function showSchool() {
+    setTeacherId(null);
+    setClassId(null);
+    setStudentId(null);
+  }
+
+  function showTeacher() {
+    setClassId(null);
+    setStudentId(null);
+  }
+
+  function showClass() {
+    setStudentId(null);
+  }
+
+  const schoolAverage = averageAttemptScore([...latestAttemptByStudent.values()]);
+  const principalSectionTitle = selectedStudent
+    ? `Progress for ${selectedStudent.display_name}`
+    : selectedClass
+      ? `${selectedClass.name} students`
+      : selectedTeacher
+        ? `${selectedTeacher.display_name}'s classes`
+        : 'Teachers';
+
+  return (
+    <section className="dashboard-content" aria-labelledby="school-data-heading">
+      <div className="section-heading">
+        <div><p className="eyebrow">SCHOOL DIRECTORY</p><h2 id="school-data-heading">{principalSectionTitle}</h2></div>
+        <span className="sticker-count">🏫 {dashboard.classes.length} classes</span>
+      </div>
+
+      <div className="stats-grid principal-overview-stats">
+        <article className="stat-card"><span>Teachers</span><strong>{dashboard.teachers.length}</strong></article>
+        <article className="stat-card"><span>Classes</span><strong>{dashboard.classes.length}</strong></article>
+        <article className="stat-card"><span>Students</span><strong>{dashboard.students.length}</strong></article>
+        <article className="stat-card"><span>School average</span><strong>{schoolAverage === null ? '—' : `${schoolAverage}%`}</strong></article>
+      </div>
+
+      <nav className="principal-breadcrumbs" aria-label="Principal dashboard location">
+        <button type="button" onClick={showSchool}>School</button>
+        {selectedTeacher && <><span aria-hidden="true">›</span><button type="button" onClick={showTeacher}>{selectedTeacher.display_name}</button></>}
+        {selectedClass && <><span aria-hidden="true">›</span><button type="button" onClick={showClass}>{selectedClass.name}</button></>}
+        {selectedStudent && <><span aria-hidden="true">›</span><span aria-current="page">{selectedStudent.display_name}</span></>}
+      </nav>
+
+      {!selectedTeacher ? (
+        <div className="panel-block">
+          {dashboard.teachers.length ? (
+            <div className="principal-directory-grid">
+              {dashboard.teachers.map((teacher) => {
+                const classes = dashboard.classes.filter((classroom) => classroom.teacher_id === teacher.id);
+                const students = studentsForTeacher(teacher);
+                const average = averageAttemptScore(latestScoresForStudents(students));
+                return (
+                  <button className="principal-directory-card" key={teacher.id} type="button" onClick={() => chooseTeacher(teacher.id)}>
+                    <span className="principal-directory-icon" aria-hidden="true">📖</span>
+                    <span className="principal-directory-main">
+                      <strong>{teacher.display_name || 'Teacher'}</strong>
+                      <small>{classes.length} class{classes.length === 1 ? '' : 'es'} · {students.length} student{students.length === 1 ? '' : 's'}</small>
+                    </span>
+                    <span className="principal-directory-score">{average === null ? '—' : `${average}%`}</span>
+                    <span className="principal-directory-arrow" aria-hidden="true">›</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : <EmptyState>No teachers have been added to this school yet.</EmptyState>}
+        </div>
+      ) : !selectedClass ? (
+        <div className="panel-block">
+          {teacherClasses.length ? (
+            <div className="principal-directory-grid">
+              {teacherClasses.map((classroom) => {
+                const students = dashboard.students.filter((student) => student.class_id === classroom.id);
+                const average = averageAttemptScore(latestScoresForStudents(students));
+                return (
+                  <button className="principal-directory-card" key={classroom.id} type="button" onClick={() => chooseClass(classroom.id)}>
+                    <span className="principal-directory-icon class-directory-icon" aria-hidden="true">🏫</span>
+                    <span className="principal-directory-main">
+                      <strong>{classroom.name}</strong>
+                      <small>{students.length} student{students.length === 1 ? '' : 's'}</small>
+                    </span>
+                    <span className="principal-directory-score">{average === null ? '—' : `${average}%`}</span>
+                    <span className="principal-directory-arrow" aria-hidden="true">›</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : <EmptyState>This teacher does not have any classes yet.</EmptyState>}
+        </div>
+      ) : !selectedStudent ? (
+        <div className="panel-block">
+          {classStudents.length ? (
+            <div className="principal-directory-grid">
+              {classStudents.map((student) => {
+                const latest = latestAttemptByStudent.get(student.id);
+                return (
+                  <button className="principal-directory-card" key={student.id} type="button" onClick={() => setStudentId(student.id)}>
+                    <span className="principal-directory-icon student-directory-icon" aria-hidden="true">🧒</span>
+                    <span className="principal-directory-main">
+                      <strong>{student.display_name}</strong>
+                      <small>{latest ? `Latest score ${scorePercent(latest)}%` : 'No scores recorded yet'}</small>
+                    </span>
+                    <span className="principal-directory-arrow" aria-hidden="true">›</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : <EmptyState>No students are in this class yet.</EmptyState>}
+        </div>
+      ) : (
+        <div className="principal-student-detail">
+          <div className="principal-student-heading">
+            <span className="principal-student-avatar" aria-hidden="true">🧒</span>
+            <div><p className="eyebrow">STUDENT PROGRESS</p><h3>{selectedStudent.display_name}</h3><p>{selectedClass.name}</p></div>
+          </div>
+          <div className="principal-progress-grid">
+            <article className="principal-progress-card"><span>Latest score</span><strong>{latestStudentAttempt ? `${scorePercent(latestStudentAttempt)}%` : '—'}</strong><small>{latestStudentAttempt ? new Date(latestStudentAttempt.completed_at).toLocaleDateString() : 'No activity yet'}</small></article>
+            <article className="principal-progress-card"><span>Overall average</span><strong>{studentAttempts.length ? `${averageAttemptScore(studentAttempts)}%` : '—'}</strong><small>{studentAttempts.length} recorded attempt{studentAttempts.length === 1 ? '' : 's'}</small></article>
+          </div>
+          <section className="panel principal-attempts-panel" aria-labelledby="attempt-history-heading">
+            <div className="section-heading"><div><p className="eyebrow">ACTIVITY HISTORY</p><h3 id="attempt-history-heading">Past attempts</h3></div></div>
+            {studentAttempts.length ? (
+              <ol className="principal-attempt-list">
+                {studentAttempts.map((attempt) => (
+                  <li key={attempt.id}>
+                    <div><strong>{attempt.activity?.title || 'Literacy practice'}</strong><small>{new Date(attempt.completed_at).toLocaleString()}</small></div>
+                    <span className="principal-attempt-score">{scorePercent(attempt)}%</span>
+                    <small className="principal-attempt-count">{attempt.correct_count} of {attempt.question_count} correct</small>
+                  </li>
+                ))}
+              </ol>
+            ) : <EmptyState>No past activity attempts are available yet.</EmptyState>}
+          </section>
+        </div>
+      )}
+    </section>
+  );
+}
+
 const practiceQuestions = [
   { word: 'happy', prompt: 'Which word means feeling glad?', choices: ['happy', 'sleepy', 'tiny'], answer: 'happy' },
   { word: 'jump', prompt: 'Which word means to spring up?', choices: ['read', 'jump', 'soft'], answer: 'jump' },
@@ -637,7 +832,7 @@ function App() {
         .order('display_name');
       const attemptsQuery = supabase
         .from('activity_attempts')
-        .select('id, student_id, correct_count, question_count, completed_at')
+        .select('id, student_id, activity_id, correct_count, question_count, completed_at, activity:activities(title)')
         .order('completed_at', { ascending: false });
 
       if (profile.role === 'teacher') classesQuery.eq('teacher_id', session.user.id);
@@ -1036,24 +1231,6 @@ function App() {
       />
     );
   }
-  const classAverages = dashboard.classes.map((classroom) => {
-    const classStudents = dashboard.students.filter((student) => student.class_id === classroom.id);
-    const scores = classStudents
-      .map((student) => latestAttemptByStudent.get(student.id))
-      .filter(Boolean)
-      .map((attempt) => (attempt.correct_count / attempt.question_count) * 100);
-    return {
-      ...classroom,
-      studentCount: classStudents.length,
-      average: scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null,
-    };
-  });
-  const schoolScores = [...latestAttemptByStudent.values()]
-    .map((attempt) => (attempt.correct_count / attempt.question_count) * 100);
-  const schoolAverage = schoolScores.length
-    ? Math.round(schoolScores.reduce((sum, score) => sum + score, 0) / schoolScores.length)
-    : null;
-
   return (
     <main className="page-shell">
       <AppHeader session={session} role={profile.role} onSignOut={handleSignOut} signingOut={signingOut} />
@@ -1075,54 +1252,9 @@ function App() {
       {dashboardError && <p className="form-message error-message" role="alert">{dashboardError}</p>}
 
       {isAdmin ? (
-        <section className="dashboard-content" aria-labelledby="school-data-heading">
-          <div className="section-heading">
-            <div><p className="eyebrow">SCHOOL SNAPSHOT</p><h2 id="school-data-heading">Classroom progress</h2></div>
-            <span className="sticker-count">🏫 {dashboard.classes.length} classes</span>
-          </div>
-          {dashboardLoading ? <p className="loading-state">Loading school progress…</p> : (
-            <>
-              <div className="stats-grid">
-                <article className="stat-card"><span>Teachers</span><strong>{dashboard.teachers.length}</strong></article>
-                <article className="stat-card"><span>Classes</span><strong>{dashboard.classes.length}</strong></article>
-                <article className="stat-card"><span>Demo students</span><strong>{dashboard.students.length}</strong></article>
-                <article className="stat-card"><span>School average</span><strong>{schoolAverage === null ? '—' : `${schoolAverage}%`}</strong></article>
-              </div>
-
-              <div className="panel-block">
-                <h2>Class comparison</h2>
-                {classAverages.length ? (
-                  <div className="class-summary-grid">
-                    {classAverages.map((classroom) => (
-                      <article className="class-summary-card" key={classroom.id}>
-                        <span className="activity-icon blue" aria-hidden="true">📚</span>
-                        <h3>{classroom.name}</h3>
-                        <p>{classroom.studentCount} demo student{classroom.studentCount === 1 ? '' : 's'}</p>
-                        <strong>{classroom.average === null ? 'No scores yet' : `${classroom.average}% average`}</strong>
-                      </article>
-                    ))}
-                  </div>
-                ) : <EmptyState>No classes have been added to this school yet.</EmptyState>}
-              </div>
-
-              <div className="panel-block">
-                <h2>Students and latest scores</h2>
-                {dashboard.students.length ? (
-                  <div className="student-grid">
-                    {dashboard.students.map((student) => (
-                      <StudentCard
-                        key={student.id}
-                        student={student}
-                        className={classById.get(student.class_id)?.name}
-                        latestAttempt={latestAttemptByStudent.get(student.id)}
-                      />
-                    ))}
-                  </div>
-                ) : <EmptyState>Demo students will appear here after teachers add them to their classes.</EmptyState>}
-              </div>
-            </>
-          )}
-        </section>
+        dashboardLoading ? <p className="loading-state">Loading school directory…</p> : (
+          <PrincipalDashboard dashboard={dashboard} latestAttemptByStudent={latestAttemptByStudent} />
+        )
       ) : (
         <section className="dashboard-content" aria-labelledby="teacher-data-heading">
           <div className="section-heading">
