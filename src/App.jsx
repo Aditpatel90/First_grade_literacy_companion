@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from './lib/supabase.js';
 
 function AppHeader({ session, role, onSignOut, signingOut }) {
@@ -135,21 +135,263 @@ function StudentLoginPanel({ onBack, onSubmit, loading, error }) {
   );
 }
 
-function StudentHome({ profile, student, className, onSignOut, signingOut }) {
-  return (
-    <main className="page-shell">
-      <AppHeader session role="student" onSignOut={onSignOut} signingOut={signingOut} />
-      <section className="student-home-card" aria-labelledby="student-home-heading">
-        <span className="student-home-avatar" aria-hidden="true">📚</span>
-        <p className="eyebrow">YOUR READING SPACE</p>
-        <h1 id="student-home-heading">Hello, {student.display_name || profile.display_name}!</h1>
-        <dl className="student-home-details">
-          <div><dt>Username</dt><dd>{student.username}</dd></div>
-          <div><dt>Class</dt><dd>{className}</dd></div>
-        </dl>
-        <p className="student-coming-soon">Reading Quest coming next! 🌱</p>
+const readingQuestWorlds = [
+  { id: 'whispering-forest', name: 'Whispering Forest', skill: 'Phonics', icon: '🌲', theme: 'forest', invitation: 'Follow the whispering leaves and listen for letter sounds.' },
+  { id: 'word-ocean', name: 'Word Ocean', skill: 'Vocabulary and Sight Words', icon: '🐠', theme: 'ocean', invitation: 'Dive into a sea of new words.' },
+  { id: 'space-spelling-station', name: 'Space Spelling Station', skill: 'Spelling', icon: '🚀', theme: 'space', invitation: 'Blast off and build words among the stars.' },
+  { id: 'story-castle', name: 'Story Castle', skill: 'Reading Comprehension', icon: '🏰', theme: 'castle', invitation: 'Explore stories and discover what happens next.' },
+  { id: 'adventure-island', name: 'Adventure Island', skill: 'Sentence Building', icon: '🏝️', theme: 'island', invitation: 'Put words together to make a sentence.' },
+  { id: 'final-challenge', name: 'Final Challenge', skill: 'Mixed Literacy Skills', icon: '🌈', theme: 'final', invitation: 'Bring all your reading skills together.' },
+];
+
+const whisperingForestActivityId = 'a2073b55-2a0c-4d45-a385-b3af21ca3015';
+function createQuestAttemptId() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
+    const random = Math.floor(Math.random() * 16);
+    return (character === 'x' ? random : (random & 0x3) | 0x8).toString(16);
+  });
+}
+
+const phonicsQuestions = [
+  { word: 'ball', display: 'ball', prompt: 'What sound does ball start with?', choices: ['B', 'T', 'S'], answer: 'B', speechText: 'Ball. What sound does ball start with?' },
+  { word: 'cat', display: 'cat', prompt: 'Which word starts with the same sound as cat?', choices: ['Car', 'Dog', 'Fish'], answer: 'Car', speechText: 'Cat. Which word starts with the same sound as cat? Car, Dog, or Fish?' },
+  { word: 'log', display: 'log', prompt: 'Which word rhymes with log?', choices: ['Dog', 'Sun', 'Bed'], answer: 'Dog', speechText: 'Log. Which word rhymes with log? Dog, Sun, or Bed?' },
+  { word: 'map', display: 'map', prompt: 'What is the last sound in map?', choices: ['P', 'M', 'T'], answer: 'P', speechText: 'Map. What is the last sound in map?' },
+  { word: 'cat', display: '_at', prompt: 'Which letter completes the word cat?', choices: ['C', 'B', 'F'], answer: 'C', speechText: 'The word is cat. Which letter completes the word cat? C, B, or F?' },
+];
+
+function questProgressFromAttempts(attempts) {
+  if (!attempts.length) return { completedWorldIds: [], totalStars: 0, badges: [], attemptIds: [] };
+  return {
+    completedWorldIds: ['whispering-forest'],
+    totalStars: attempts.reduce((total, attempt) => total + attempt.correct_count, 0),
+    badges: [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }],
+    attemptIds: attempts.map((attempt) => attempt.id),
+  };
+}
+
+function WhisperingForestLevel({ onBack, onSaveAttempt }) {
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState(() => Array(phonicsQuestions.length).fill(null));
+  const [selectedChoice, setSelectedChoice] = useState('');
+  const [feedback, setFeedback] = useState('');
+  const [result, setResult] = useState(null);
+  const [saveError, setSaveError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const startTime = useRef(Date.now());
+  const attemptId = useRef(createQuestAttemptId());
+  const question = phonicsQuestions[questionIndex];
+  const localCorrectCount = answers.reduce((count, answer, index) => count + (answer === phonicsQuestions[index].answer ? 1 : 0), 0);
+
+  function hearQuestion() {
+    if (!('speechSynthesis' in window)) {
+      setFeedback('Sound is not available in this browser. You can still read the question.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(question.speechText));
+  }
+
+  function chooseAnswer(choice) {
+    if (selectedChoice) return;
+    setSelectedChoice(choice);
+    setAnswers((current) => current.map((answer, index) => index === questionIndex ? choice : answer));
+    setFeedback(choice === question.answer
+      ? 'Great listening! You got it! ⭐'
+      : `Good try! The answer is ${question.answer}. You can keep going!`);
+  }
+
+  async function saveRound() {
+    setSaving(true);
+    setSaveError('');
+    let response;
+    try {
+      response = await onSaveAttempt({
+        attempt_id: attemptId.current,
+        answers,
+        duration_seconds: Math.max(0, Math.round((Date.now() - startTime.current) / 1000)),
+      });
+    } catch {
+      response = { error: 'We could not save this round yet. Please try again.' };
+    }
+    setSaving(false);
+    if (response?.error) {
+      setResult({ correctCount: localCorrectCount, starsEarned: localCorrectCount, saved: false });
+      setSaveError(response.error);
+      return;
+    }
+    setResult({
+      correctCount: response.correct_count,
+      starsEarned: response.stars_earned,
+      saved: true,
+    });
+  }
+
+  async function continueRound() {
+    if (!selectedChoice) return;
+    if (questionIndex < phonicsQuestions.length - 1) {
+      setQuestionIndex((index) => index + 1);
+      setSelectedChoice('');
+      setFeedback('');
+      return;
+    }
+    await saveRound();
+  }
+
+  if (result) {
+    return (
+      <section className="forest-level forest-results" aria-labelledby="forest-results-heading">
+        <button className="quest-back-button" type="button" onClick={onBack}>← Back to Reading Quest</button>
+        <span className="forest-result-art" aria-hidden="true">{result.correctCount === phonicsQuestions.length ? '🏆' : '🌟'}</span>
+        <p className="eyebrow">FOREST ROUND COMPLETE</p>
+        <h2 id="forest-results-heading">You did it, reader!</h2>
+        <p className="forest-results-score">{result.correctCount} out of {phonicsQuestions.length} correct</p>
+        <p className="forest-results-stars">⭐ {result.starsEarned} {result.starsEarned === 1 ? 'star' : 'stars'} earned</p>
+        {result.saved ? (
+          <p className="forest-save-status" role="status">Your forest adventure is saved! Whispering Forest is complete.</p>
+        ) : (
+          <div className="forest-save-error" role="alert">
+            <p>{saveError || 'Your score could not be saved yet.'}</p>
+            <button className="small-button" type="button" onClick={saveRound} disabled={saving}>
+              {saving ? 'Saving…' : 'Try saving again'}
+            </button>
+          </div>
+        )}
+        <button className="start-button forest-map-return" type="button" onClick={onBack}>Return to the map</button>
       </section>
-      <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
+    );
+  }
+
+  return (
+    <section className="forest-level" aria-labelledby="forest-level-heading">
+      <button className="quest-back-button" type="button" onClick={onBack}>← Back to the map</button>
+      <div className="forest-level-heading">
+        <span className="forest-level-icon" aria-hidden="true">🌲</span>
+        <div><p className="eyebrow">WHISPERING FOREST · PHONICS</p><h2 id="forest-level-heading">Sound Scout Trail</h2></div>
+      </div>
+      <p className="forest-instructions">Listen to the word, think about its sounds, and tap your answer.</p>
+      <div className="forest-progress-row"><span>Question {questionIndex + 1} of {phonicsQuestions.length}</span><span>⭐ {localCorrectCount}</span></div>
+      <div className="forest-progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax={phonicsQuestions.length} aria-valuenow={questionIndex + 1}><span style={{ width: `${((questionIndex + 1) / phonicsQuestions.length) * 100}%` }} /></div>
+      <div className="forest-question-card">
+        <p className="forest-word" aria-label={question.display === '_at' ? 'blank at' : question.display}>{question.display}</p>
+        <button className="forest-hear-button" type="button" onClick={hearQuestion}>🔊 Hear the question</button>
+        <h3>{question.prompt}</h3>
+        <div className={`forest-answer-grid ${question.choices.every((choice) => choice.length === 1) ? 'forest-letter-answers' : ''}`}>
+          {question.choices.map((choice) => (
+            <button
+              className={`forest-answer-button ${selectedChoice === choice ? choice === question.answer ? 'is-correct' : 'is-wrong' : ''}`}
+              key={choice}
+              type="button"
+              onClick={() => chooseAnswer(choice)}
+              disabled={Boolean(selectedChoice)}
+            >
+              {choice}
+            </button>
+          ))}
+        </div>
+        {feedback && <p className={`forest-feedback ${selectedChoice === question.answer ? 'forest-feedback-correct' : 'forest-feedback-gentle'}`} role="status">{feedback}</p>}
+        {selectedChoice && (
+          <button className="start-button forest-next-button" type="button" onClick={continueRound} disabled={saving}>
+            {saving ? 'Saving your stars…' : questionIndex === phonicsQuestions.length - 1 ? 'See my stars' : 'Next question'}
+          </button>
+        )}
+      </div>
+      <p className="forest-level-hint">Listen, think, and choose. You earn one star for each correct answer!</p>
+    </section>
+  );
+}
+
+function ReadingQuestHome({ profile, student, className, forestAttempts, onSaveAttempt, onSignOut, signingOut }) {
+  const [progress, setProgress] = useState(() => questProgressFromAttempts(forestAttempts));
+  const [selectedWorldId, setSelectedWorldId] = useState(null);
+  const selectedWorld = readingQuestWorlds.find((world) => world.id === selectedWorldId) ?? null;
+
+  async function saveForestAttempt(payload) {
+    const response = await onSaveAttempt(payload);
+    if (response?.error) return response;
+    setProgress((current) => {
+      if (current.attemptIds.includes(response.attempt_id)) return current;
+      return {
+        completedWorldIds: current.completedWorldIds.includes('whispering-forest')
+          ? current.completedWorldIds
+          : [...current.completedWorldIds, 'whispering-forest'],
+        totalStars: current.totalStars + response.stars_earned,
+        badges: current.badges.length
+          ? current.badges
+          : [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }],
+        attemptIds: [...current.attemptIds, response.attempt_id],
+      };
+    });
+    return response;
+  }
+
+  return (
+    <main className="reading-quest-page">
+      <div className="page-shell">
+        <AppHeader session role="student" onSignOut={onSignOut} signingOut={signingOut} />
+        <section className="quest-welcome" aria-label="Student profile and rewards">
+          <div className="quest-player">
+            <span className="quest-player-avatar" aria-hidden="true">{student.avatar || '🧒'}</span>
+            <div><p className="eyebrow">READY, READER?</p><h1>{student.display_name || profile.display_name}’s Reading Quest</h1><p>{className}</p></div>
+          </div>
+          <div className="quest-star-total" aria-label={`${progress.totalStars} stars`}><span aria-hidden="true">⭐</span><strong>{progress.totalStars}</strong><small>stars</small></div>
+        </section>
+
+        {selectedWorld?.id === 'whispering-forest' ? (
+          <WhisperingForestLevel
+            onBack={() => setSelectedWorldId(null)}
+            onSaveAttempt={saveForestAttempt}
+          />
+        ) : selectedWorld ? (
+          <section className={`quest-world-preview quest-theme-${selectedWorld.theme}`} aria-labelledby="quest-world-heading">
+            <button className="quest-back-button" type="button" onClick={() => setSelectedWorldId(null)}>← Back to the map</button>
+            <div className="quest-world-preview-art" aria-hidden="true">{selectedWorld.icon}<span>✦</span></div>
+            <p className="eyebrow">{selectedWorld.skill.toUpperCase()}</p>
+            <h2 id="quest-world-heading">{selectedWorld.name}</h2>
+            <p>{selectedWorld.invitation}</p>
+            <div className="quest-coming-soon"><span aria-hidden="true">🌱</span><span>Activities are growing here. Check back soon!</span></div>
+          </section>
+        ) : (
+          <>
+            <section className="quest-map-section" aria-labelledby="quest-map-heading">
+              <div className="quest-section-heading"><div><p className="eyebrow">YOUR BIG ADVENTURE</p><h2 id="quest-map-heading">Choose a world</h2></div><span className="quest-map-hint">Finish one world to open the next!</span></div>
+              <ol className="quest-world-route">
+                {readingQuestWorlds.map((world, index) => {
+                  const isUnlocked = readingQuestWorlds.slice(0, index)
+                    .every((previousWorld) => progress.completedWorldIds.includes(previousWorld.id));
+                  const isComplete = progress.completedWorldIds.includes(world.id);
+                  return (
+                    <li className={`quest-route-stop quest-theme-${world.theme}`} key={world.id}>
+                      <button
+                        className="quest-world-button"
+                        type="button"
+                        disabled={!isUnlocked}
+                        onClick={() => isUnlocked && setSelectedWorldId(world.id)}
+                        aria-label={`${world.name}, ${world.skill}${isComplete ? ', completed' : isUnlocked ? ', unlocked' : ', locked'}`}
+                      >
+                        <span className="quest-world-icon" aria-hidden="true">{isComplete ? '✅' : isUnlocked ? world.icon : '🔒'}</span>
+                        <span className="quest-world-copy"><strong>{world.name}</strong><small>{world.skill}</small><span>{isComplete ? 'World complete!' : isUnlocked ? 'Tap to explore' : `Finish ${readingQuestWorlds[index - 1].name} to unlock`}</span></span>
+                        <span className="quest-world-state" aria-hidden="true">{isComplete ? '⭐' : isUnlocked ? '➜' : '🔒'}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+
+            <section className="quest-rewards" aria-labelledby="quest-rewards-heading">
+              <div className="quest-section-heading"><div><p className="eyebrow">YOUR TREASURE CHEST</p><h2 id="quest-rewards-heading">Badges and rewards</h2></div><span className="quest-reward-sparkle" aria-hidden="true">✨</span></div>
+              {progress.badges.length ? (
+                <div className="quest-badge-list">{progress.badges.map((badge) => <span className="quest-badge" key={badge.id}>{badge.icon} {badge.name}</span>)}</div>
+              ) : (
+                <div className="quest-empty-rewards"><span aria-hidden="true">🏅</span><p>Your first badge is waiting at the end of an adventure!</p></div>
+              )}
+            </section>
+          </>
+        )}
+        <footer className="footer-note"><span aria-hidden="true">🌱</span> Every adventure starts with one word.</footer>
+      </div>
     </main>
   );
 }
@@ -746,7 +988,7 @@ function App() {
         if (data.role === 'student') {
           const { data: student, error: studentError } = await supabase
             .from('students')
-            .select('id, display_name, username, class_id, school_id')
+            .select('id, display_name, username, avatar, class_id, school_id')
             .eq('auth_user_id', userId)
             .maybeSingle();
           if (!active) return;
@@ -770,7 +1012,19 @@ function App() {
             setBooting(false);
             return;
           }
-          nextStudentHome = { student, className: classroom.name };
+          const { data: forestAttempts, error: forestAttemptsError } = await supabase
+            .from('activity_attempts')
+            .select('id, correct_count, question_count, completed_at')
+            .eq('student_id', student.id)
+            .eq('school_id', student.school_id)
+            .eq('activity_id', whisperingForestActivityId)
+            .order('completed_at', { ascending: false });
+          if (!active) return;
+          nextStudentHome = {
+            student,
+            className: classroom.name,
+            forestAttempts: forestAttemptsError ? [] : forestAttempts ?? [],
+          };
         }
         setProfileError('');
         setStudentHome(nextStudentHome);
@@ -1130,6 +1384,21 @@ function App() {
     return true;
   }
 
+  async function handleSaveForestAttempt(payload) {
+    const { data, error } = await supabase.functions.invoke('whispering-forest-attempt', {
+      body: payload,
+    });
+    if (error || typeof data?.correct_count !== 'number' || typeof data?.stars_earned !== 'number') {
+      const status = error?.context?.status;
+      return {
+        error: status === 401
+          ? 'Your sign-in expired. Please sign out and sign in again.'
+          : 'We could not save this round yet. Please try again.',
+      };
+    }
+    return data;
+  }
+
   if (!supabase) {
     return (
       <main className="page-shell">
@@ -1213,10 +1482,12 @@ function App() {
       return <main className="page-shell"><AppHeader session={session} role="student" onSignOut={handleSignOut} signingOut={signingOut} /><p className="loading-state">Opening your reading space…</p></main>;
     }
     return (
-      <StudentHome
+      <ReadingQuestHome
         profile={profile}
         student={studentHome.student}
         className={studentHome.className}
+        forestAttempts={studentHome.forestAttempts}
+        onSaveAttempt={handleSaveForestAttempt}
         onSignOut={handleSignOut}
         signingOut={signingOut}
       />

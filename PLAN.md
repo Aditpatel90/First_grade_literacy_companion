@@ -17,7 +17,7 @@ Reading Quest worlds:
 - Adventure Island — Sentence Building
 - Final Challenge — mixed literacy skills
 
-Stars, badges, world unlocks, avatar selection, text-to-speech, and adaptive questions are later Reading Quest features. They are not part of Phase 1 planning work.
+The student route now has the Reading Quest map shell and a playable five-question Whispering Forest phonics round. The other worlds still have no activities; progression uses the existing activity-attempt records, with no new progress tables.
 
 ## Current implementation inspected
 
@@ -30,7 +30,7 @@ Stars, badges, world unlocks, avatar selection, text-to-speech, and adaptive que
 - `activity_attempts` already links a student, activity, recorder, correct count, question count, duration, and completion time. The current practice quiz writes attempts, but the current demo score form can also create attempts without an activity.
 - `activities` has `activity_type` and target vocabulary but no explicit literacy-skill field.
 - Existing RLS scopes classes to their teacher or school admin, students to their teacher's classes or school admin, and attempts to the student's teacher or school admin. It has no student-self policies.
-- The teacher-launched vocabulary quiz is a simple prototype. Reading Quest is not implemented.
+- The teacher-launched vocabulary quiz remains a simple prototype. Student login opens Reading Quest; Whispering Forest has its first playable round, while the other worlds still have no question banks.
 - `PLAN.md` previously described the two-role model and no-student-login plan; this revision replaces that direction.
 
 ## Proposed schema
@@ -152,12 +152,28 @@ The app should expose clearly separated staff and student entry points (or an ex
 
 ### Phase 5 — Reading Quest game
 
-- [ ] Replace the prototype quiz with Reading Quest after the student identity and isolation flow is verified.
-- [ ] Build the six planned worlds and skill-aligned activities.
-- [ ] Add student progress, stars, badges, world unlocking, and avatar selection using small, justified schema additions.
-- [ ] Add text-to-speech and adaptive difficulty with child-safe content.
-- [ ] Keep authoritative attempts and rewards server-validated.
+- [x] Replace the student home screen with the Reading Quest map shell while keeping the teacher-launched practice prototype separate.
+- [x] Show the six themed worlds in an adventure path, unlock Whispering Forest first, and lock later worlds until the previous world is completed.
+- [x] Add the student's display name/avatar, zero-state star total, rewards shelf, and a back-to-map option for world previews.
+- [x] Restore stars, earned Forest completion, and its badge from existing `activity_attempts`; no new progress table is used.
+- [x] Build one five-question phonics round in Whispering Forest with one question at a time, large choices, progress, text-to-speech, immediate feedback, and a results screen with stars.
+- [x] Add the first activity to the existing `activities` table through `supabase/migrations/20261109020000_whispering_forest_activity.sql`.
+- [x] Add the authenticated `whispering-forest-attempt` Edge Function to validate the five answers and save a completed attempt into the existing `activity_attempts` table.
+- [x] Load saved Forest attempts to restore the student's star total, Forest completion, badge, and next-world unlock.
+- [x] Apply the activity migration, deploy the result-saving function, and test the round, answer feedback, stars, Supabase save, map return, restored progress, Forest completion, and Word Ocean unlock as `player1` (user-confirmed).
+- [ ] Verify the saved activity appears in the Teacher and Principal progress views.
+- [ ] Build the remaining five worlds with skill-aligned activities.
+- [ ] Expand reward and avatar persistence beyond the first Forest completion.
+- [x] Validate the Forest answer choices server-side before recording its attempt and awarding stars.
+- [ ] Add text-to-speech to later activities and adaptive difficulty with child-safe content.
+- [ ] Extend trusted, server-validated attempt and reward handling to later game activities.
 - [ ] Test with fictional student data and all three role views.
+
+#### Whispering Forest — first playable level (complete)
+
+- [x] Complete and test the five-question phonics round as `player1`, including right/wrong feedback, star awards, database save, progress restoration, world completion, and next-world unlocking.
+- [x] Keep the questions static and local; no AI question generation or other world activities were added.
+- [ ] Confirm the saved activity is visible in Teacher and Principal dashboards.
 
 ### Phase 6 — Deployment and final verification
 
@@ -183,6 +199,8 @@ The app should expose clearly separated staff and student entry points (or an ex
 - `PLAN.md` — roadmap and status.
 - `supabase/migrations/*.sql` (or a clearly separated migration script) — student identity, role constraint, helpers, and RLS; later skill tagging.
 - `supabase/functions/student-login/index.ts` — username/PIN login bridge.
+- `supabase/functions/whispering-forest-attempt/index.ts` — validates and saves a completed Forest round using the existing student session and attempt table.
+- `supabase/migrations/20261109020000_whispering_forest_activity.sql` — idempotently registers the Forest phonics activity in the existing activity catalog.
 - `supabase/migrations/20261109010000_student_own_class_read.sql` — narrowly scoped student class-name read policy.
 - `supabase/functions/student-account/index.ts` — teacher-authorized account creation and PIN reset.
 - `src/lib/supabase.js` — session/client behavior only if the Edge Function session exchange needs a shared helper.
