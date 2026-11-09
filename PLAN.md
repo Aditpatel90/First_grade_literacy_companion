@@ -5,7 +5,7 @@
 Redesign the app around three authenticated roles and the Reading Quest student experience.
 
 - **Student:** signs in with a child-friendly username and PIN, then sees only their own Reading Quest, progress, rewards, and profile.
-- **Teacher:** sees only assigned classes, can open a class, review students and progress by literacy skill, and will eventually manage student accounts and PIN resets.
+- **Teacher:** sees only assigned classes, can open a class, review students and their Reading Quest progress, create student accounts, and will eventually manage PIN resets.
 - **Admin / principal:** sees teachers in their school and drills down teacher → class → student → detailed literacy progress.
 - Keep the existing visual identity and build the student game only after identity, account provisioning, and access boundaries are established.
 
@@ -25,7 +25,7 @@ The student route has four tested five-question Whispering Forest trails and fou
 - Staff sign in uses Supabase Auth email/password. The app reads `profiles` after login and chooses teacher or admin dashboard from `profile.role`.
 - Public `signUp` currently creates a teacher profile through an Auth trigger. The trigger assigns Demo School and the fixed teacher role. Admins are provisioned by trusted setup; profile mutations have no client policies.
 - The current `profiles.role` constraint allows only `teacher` and `admin`.
-- `classes.teacher_id` already assigns each class to one teacher. Teacher queries filter on that field. Admin dashboard currently shows school-wide class and student summaries, but it does not have the requested teacher → class → student drill-down navigation.
+- `classes.teacher_id` assigns each class to one teacher. Teacher queries filter on that field. The Teacher and Principal dashboards now support class → student → progress navigation; Principal data stays school-scoped.
 - `students` already stores class, school, display name, and avatar, but has no Auth user link or login name.
 - `activity_attempts` already links a student, activity, recorder, correct count, question count, duration, and completion time. The current practice quiz writes attempts, but the current demo score form can also create attempts without an activity.
 - `activities` has `activity_type` and target vocabulary but no explicit literacy-skill field.
@@ -64,7 +64,7 @@ This keeps identity verification in Supabase Auth and lets RLS see a standard au
 ## Proposed role flows
 
 - **Student:** username + PIN login through the student login Edge Function → ordinary Supabase Auth session → load the student's `profile` → student-only app route with own assignments, own attempts/progress, rewards, and profile. Sign out returns to student login.
-- **Teacher:** existing email/password Supabase Auth login and teacher signup continue → teacher profile → own classes by `classes.teacher_id` → open class → students → per-skill progress. A later account-management Edge Function creates student logins and resets PINs after verifying class ownership.
+- **Teacher:** existing email/password Supabase Auth login and teacher signup continue → teacher profile → own classes by `classes.teacher_id` → open class → students → per-activity Reading Quest progress. The account-management Edge Function creates student logins after verifying class ownership; teacher-managed PIN resets remain future work.
 - **Admin / principal:** existing email/password Supabase Auth login and trusted admin profile provisioning continue → admin profile → teachers filtered to the same `school_id` → selected teacher's classes → selected class's students → selected student's attempts grouped by skill. No public admin signup or role selection.
 
 The app should expose clearly separated staff and student entry points (or an explicit role choice before login). Role choice is navigation only; authorization always comes from the authenticated profile and RLS.
@@ -83,7 +83,7 @@ The app should expose clearly separated staff and student entry points (or an ex
 ## Teacher and admin navigation plan
 
 - Keep `classes.teacher_id` as the single teacher owner for this version; no join table is needed unless classes must be co-taught.
-- Teacher dashboard loads only their classes. Selecting a class filters the student list to `students.class_id`; selecting a student loads attempts joined to skill-tagged activities.
+- Teacher dashboard loads only their classes. Selecting a class filters students by `students.class_id`; selecting a student shows the latest attempt for each registered Forest/Ocean activity. Skill tags and broader skill summaries remain future work.
 - Admin dashboard loads same-school teacher profiles. Selecting a teacher filters classes by `teacher_id`; selecting a class filters students by `class_id`; selecting a student loads the detailed attempts and literacy-skill breakdown.
 - Database RLS remains the security boundary. UI filters improve navigation but do not replace RLS.
 
@@ -124,7 +124,7 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [x] Add a basic student home showing the linked student's name, username, class, and “Reading Quest coming next.” No Reading Quest worlds were added.
 - [x] Add an additive migration for a student to read only their own class row, needed to show the class name.
 - [x] Deploy `student-login` with gateway JWT verification disabled and apply the student class-read migration; the user confirmed all three login portals work.
-- [ ] Build teacher class → student navigation while preserving teacher ownership.
+- [x] Build teacher class → student navigation while preserving teacher ownership and the existing RLS boundary.
 - [x] Build the Principal teacher → class → student → progress drilldown using existing school-scoped teacher profiles, classes, students, and attempts.
 - [x] Show student name, class, latest score, recorded attempt history, and an overall accuracy average when attempts exist.
 - [x] User tested the Principal → Teacher → Class → Student flow and confirmed the Principal remains limited to their own school. Existing same-school RLS policies remain the database security boundary; no new tables or policy changes were needed.
@@ -138,15 +138,22 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [x] Student details reuse existing records for latest score, past attempts, and overall average.
 - [x] Confirm the Principal view is restricted to the Principal's school.
 
+#### Teacher progress drilldown (complete)
+
+- [x] Add Teacher class → student → literacy progress navigation for the deployed Forest and Ocean activities.
+- [x] Show latest attempt score, score out of the question count and percentage, stars, completion state, and latest completion date for each activity.
+- [x] Derive overall average, total stars, unique completed activities, and current Reading Quest progress from existing activities and attempts; show unfinished activities as “Not completed yet.”
+- [x] Use the most recent attempt per activity in the main progress list so retries do not duplicate activities.
+- [x] Test the Teacher class → student flow, saved Forest/Ocean progress, unfinished activities, multiple attempts, and latest-attempt score selection with a teacher account (user-confirmed).
+
 #### Remaining role reporting work
 
-- [ ] Build teacher class → student navigation if the teacher workflow needs a separate drilldown beyond its current class/student dashboard.
 - [ ] Add literacy-skill tags and skill-level summaries for Phonics, Vocabulary, Spelling, Reading, and Comprehension.
 - [ ] Test cross-school RLS denial and historical attempt edge cases with separate accounts.
 
 ### Phase 4 — Student account management
 
-- [ ] Let teachers create student accounts only for students in their own classes.
+- [x] Let teachers create student accounts only for students in their own classes.
 - [ ] Add teacher-managed username/PIN reset and clear account status feedback.
 - [ ] Avoid displaying or retrieving a student's PIN after creation/reset.
 

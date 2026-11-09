@@ -658,7 +658,7 @@ function EmptyState({ children }) {
   return <p className="empty-state">{children}</p>;
 }
 
-function StudentCard({ student, className, latestAttempt, onSaveScore, saving, onStartPractice, onCreateLogin }) {
+function StudentCard({ student, className, latestAttempt, onSaveScore, saving, onStartPractice, onCreateLogin, onViewProgress }) {
   const [score, setScore] = useState('');
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginUsername, setLoginUsername] = useState(student.username || '');
@@ -745,6 +745,11 @@ function StudentCard({ student, className, latestAttempt, onSaveScore, saving, o
           ▶ Start Practice
         </button>
       )}
+      {onViewProgress && (
+        <button className="small-button student-progress-launch" type="button" onClick={() => onViewProgress(student.id)}>
+          View literacy progress
+        </button>
+      )}
       {onCreateLogin && (
         <div className="student-login-tools">
           {student.auth_user_id || loginSuccess ? (
@@ -814,6 +819,180 @@ function averageAttemptScore(attempts) {
     questions: result.questions + attempt.question_count,
   }), { correct: 0, questions: 0 });
   return totals.questions ? Math.round((totals.correct / totals.questions) * 100) : null;
+}
+
+function TeacherStudentProgress({ student, className, attempts, activities }) {
+  const activityIds = readingQuestActivityIds;
+  const questAttempts = attempts.filter((attempt) => activityIds.includes(attempt.activity_id));
+  const latestByActivity = new Map();
+  const starsByActivity = new Map();
+  for (const attempt of questAttempts) {
+    starsByActivity.set(attempt.activity_id, (starsByActivity.get(attempt.activity_id) ?? 0) + attempt.correct_count);
+    const current = latestByActivity.get(attempt.activity_id);
+    if (!current || new Date(attempt.completed_at) > new Date(current.completed_at)) {
+      latestByActivity.set(attempt.activity_id, attempt);
+    }
+  }
+  const latestAttempts = [...latestByActivity.values()];
+  const overallAverage = averageAttemptScore(latestAttempts);
+  const totalStars = questAttempts.reduce((total, attempt) => total + attempt.correct_count, 0);
+  const sections = [
+    { title: 'Phonics / Whispering Forest', levels: whisperingForestLevels, prefix: 'Whispering Forest:' },
+    { title: 'Vocabulary / Word Ocean', levels: wordOceanLevels, prefix: 'Word Ocean:' },
+  ];
+  const completedCount = latestByActivity.size;
+  const completedForestCount = whisperingForestLevels.filter((level) => latestByActivity.has(level.id)).length;
+  const completedOceanCount = wordOceanLevels.filter((level) => latestByActivity.has(level.id)).length;
+  const currentQuestProgress = completedForestCount < whisperingForestLevels.length
+    ? `Whispering Forest · ${completedForestCount} of ${whisperingForestLevels.length} activities`
+    : completedOceanCount < wordOceanLevels.length
+      ? `Word Ocean · ${completedOceanCount} of ${wordOceanLevels.length} activities`
+      : 'Space Spelling Station · preview unlocked';
+
+  function activityScore(attempt) {
+    return `${attempt.correct_count} / ${attempt.question_count} · ${scorePercent(attempt)}%`;
+  }
+
+  function completionDate(attempt) {
+    if (!attempt?.completed_at) return 'Not completed yet';
+    return new Date(attempt.completed_at).toLocaleDateString();
+  }
+
+  return (
+    <div className="teacher-student-progress">
+      <section className="principal-student-heading teacher-student-heading" aria-label="Student details">
+        <span className="principal-student-avatar" aria-hidden="true">🧒</span>
+        <div><p className="eyebrow">STUDENT READING PROGRESS</p><h3>{student.display_name}</h3><p>{className}</p></div>
+      </section>
+
+      <section className="teacher-progress-summary" aria-label="Reading Quest summary">
+        <article className="stat-card"><span>Overall average</span><strong>{overallAverage === null ? '—' : `${overallAverage}%`}</strong><small>Latest score per completed activity</small></article>
+        <article className="stat-card"><span>Total stars</span><strong>⭐ {totalStars}</strong><small>Earned across Reading Quest rounds</small></article>
+        <article className="stat-card"><span>Activities completed</span><strong>{completedCount} / {activityIds.length}</strong><small>Unique activities with a saved attempt</small></article>
+        <article className="stat-card"><span>Current Reading Quest progress</span><strong className="teacher-current-progress">{currentQuestProgress}</strong><small>Based on saved activity attempts</small></article>
+      </section>
+
+      {sections.map((section) => (
+        <section className="panel teacher-activity-section" key={section.title} aria-label={section.title}>
+          <div className="teacher-activity-heading"><p className="eyebrow">LITERACY PROGRESS</p><h3>{section.title}</h3></div>
+          <div className="teacher-activity-list">
+            {section.levels.map((level) => {
+              const activity = activities.find((item) => item.id === level.id);
+              if (!activity) return null;
+              const latest = latestByActivity.get(activity.id) ?? null;
+              const displayTitle = activity.title
+                .replace(new RegExp(`^${section.prefix}\\s*`, 'i'), '')
+                .replace(/^Level \d+\s*-\s*/i, '');
+              return (
+                <article className="teacher-activity-row" key={activity.id}>
+                  <div className="teacher-activity-name"><strong>{displayTitle}</strong><small>{latest ? 'Completed' : 'Not completed yet'}</small></div>
+                  <div><span className="teacher-activity-label">Latest score</span><strong>{latest ? activityScore(latest) : '—'}</strong></div>
+                  <div><span className="teacher-activity-label">Stars earned</span><strong>{latest ? `⭐ ${starsByActivity.get(activity.id)}` : '—'}</strong></div>
+                  <div><span className="teacher-activity-label">Most recent completion</span><strong className="teacher-activity-date">{completionDate(latest)}</strong></div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function TeacherDashboard({
+  dashboard,
+  classById,
+  latestAttemptByStudent,
+  onSaveScore,
+  savingScoreFor,
+  onStartPractice,
+  onCreateLogin,
+}) {
+  const [classId, setClassId] = useState(null);
+  const [studentId, setStudentId] = useState(null);
+  const selectedClass = dashboard.classes.find((classroom) => classroom.id === classId) ?? null;
+  const classStudents = selectedClass
+    ? dashboard.students.filter((student) => student.class_id === selectedClass.id)
+    : [];
+  const selectedStudent = classStudents.find((student) => student.id === studentId) ?? null;
+  const selectedStudentAttempts = selectedStudent
+    ? dashboard.attempts.filter((attempt) => attempt.student_id === selectedStudent.id)
+    : [];
+
+  function showClasses() {
+    setClassId(null);
+    setStudentId(null);
+  }
+
+  function showStudents() {
+    setStudentId(null);
+  }
+
+  const heading = selectedStudent
+    ? `${selectedStudent.display_name}'s progress`
+    : selectedClass ? `${selectedClass.name} students` : 'Your classes';
+
+  return (
+    <section className="dashboard-content teacher-dashboard-content" aria-labelledby="teacher-data-heading">
+      <div className="section-heading">
+        <div><p className="eyebrow">YOUR CLASSROOM</p><h2 id="teacher-data-heading">{heading}</h2></div>
+        <span className="sticker-count">🌟 {selectedClass ? classStudents.length : dashboard.students.length} readers</span>
+      </div>
+      <nav className="principal-breadcrumbs teacher-progress-breadcrumbs" aria-label="Teacher dashboard location">
+        <button type="button" onClick={showClasses}>My classes</button>
+        {selectedClass && <><span aria-hidden="true">›</span><button type="button" onClick={showStudents}>{selectedClass.name}</button></>}
+        {selectedStudent && <><span aria-hidden="true">›</span><span aria-current="page">{selectedStudent.display_name}</span></>}
+      </nav>
+
+      {!selectedClass ? (
+        dashboard.classes.length ? (
+          <div className="teacher-class-grid">
+            {dashboard.classes.map((classroom) => {
+              const students = dashboard.students.filter((student) => student.class_id === classroom.id);
+              const latestScores = students.map((student) => latestAttemptByStudent.get(student.id)).filter(Boolean);
+              const classAverage = averageAttemptScore(latestScores);
+              return (
+                <button className="teacher-class-card" key={classroom.id} type="button" onClick={() => { setClassId(classroom.id); setStudentId(null); }}>
+                  <span className="teacher-class-icon" aria-hidden="true">📚</span>
+                  <span className="teacher-class-copy"><strong>{classroom.name}</strong><small>{students.length} student{students.length === 1 ? '' : 's'}</small></span>
+                  <span className="teacher-class-average">{classAverage === null ? '—' : `${classAverage}%`}<small>latest average</small></span>
+                  <span className="principal-directory-arrow" aria-hidden="true">›</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : <EmptyState>Add a demo class to get started.</EmptyState>
+      ) : selectedStudent ? (
+        <TeacherStudentProgress
+          student={selectedStudent}
+          className={selectedClass.name}
+          attempts={selectedStudentAttempts}
+          activities={dashboard.activities}
+        />
+      ) : (
+        <div className="panel-block">
+          <h3 className="teacher-student-list-heading">Students in {selectedClass.name}</h3>
+          {classStudents.length ? (
+            <div className="student-grid">
+              {classStudents.map((student) => (
+                <StudentCard
+                  key={student.id}
+                  student={student}
+                  className={selectedClass.name || classById.get(student.class_id)?.name}
+                  latestAttempt={latestAttemptByStudent.get(student.id)}
+                  onSaveScore={onSaveScore}
+                  saving={savingScoreFor === student.id}
+                  onStartPractice={onStartPractice}
+                  onCreateLogin={onCreateLogin}
+                  onViewProgress={setStudentId}
+                />
+              ))}
+            </div>
+          ) : <EmptyState>There are no students in this class yet.</EmptyState>}
+        </div>
+      )}
+    </section>
+  );
 }
 
 function PrincipalDashboard({ dashboard, latestAttemptByStudent }) {
@@ -1124,7 +1303,7 @@ function App() {
   const [dashboardError, setDashboardError] = useState('');
   const [dashboardLoading, setDashboardLoading] = useState(false);
   const [dashboardVersion, setDashboardVersion] = useState(0);
-  const [dashboard, setDashboard] = useState({ classes: [], students: [], attempts: [], teachers: [] });
+  const [dashboard, setDashboard] = useState({ classes: [], students: [], attempts: [], activities: [], teachers: [] });
   const [savingClass, setSavingClass] = useState(false);
   const [savingStudent, setSavingStudent] = useState(false);
   const [savingScoreFor, setSavingScoreFor] = useState('');
@@ -1261,6 +1440,10 @@ function App() {
         .from('activity_attempts')
         .select('id, student_id, activity_id, correct_count, question_count, completed_at, activity:activities(title)')
         .order('completed_at', { ascending: false });
+      const activitiesQuery = supabase
+        .from('activities')
+        .select('id, title, activity_type')
+        .in('id', readingQuestActivityIds);
 
       if (profile.role === 'teacher') classesQuery.eq('teacher_id', session.user.id);
       if (profile.role === 'admin') {
@@ -1270,6 +1453,7 @@ function App() {
       }
 
       const requests = [classesQuery, studentsQuery, attemptsQuery];
+      if (profile.role === 'teacher') requests.push(activitiesQuery);
       if (profile.role === 'admin') {
         requests.push(
           supabase.from('profiles')
@@ -1292,6 +1476,7 @@ function App() {
         classes: results[0].data ?? [],
         students: results[1].data ?? [],
         attempts: results[2].data ?? [],
+        activities: profile.role === 'teacher' ? results[3].data ?? [] : [],
         teachers: profile.role === 'admin' ? results[3].data ?? [] : [],
       });
       setDashboardLoading(false);
@@ -1700,12 +1885,7 @@ function App() {
           <PrincipalDashboard dashboard={dashboard} latestAttemptByStudent={latestAttemptByStudent} />
         )
       ) : (
-        <section className="dashboard-content" aria-labelledby="teacher-data-heading">
-          <div className="section-heading">
-            <div><p className="eyebrow">YOUR CLASSROOM</p><h2 id="teacher-data-heading">Students and reading progress</h2></div>
-            <span className="sticker-count">🌟 {dashboard.students.length} readers</span>
-          </div>
-
+        <div className="teacher-dashboard-shell">
           <div className="teacher-tools-grid">
             <form className="panel form-panel" onSubmit={handleCreateClass}>
               <p className="eyebrow">GET STARTED</p>
@@ -1735,28 +1915,18 @@ function App() {
             </form>
           </div>
 
-          {dashboardLoading ? <p className="loading-state">Loading your class…</p> : (
-            <div className="panel-block">
-              <h2>Your demo students</h2>
-              {dashboard.students.length ? (
-                <div className="student-grid">
-                  {dashboard.students.map((student) => (
-                    <StudentCard
-                      key={student.id}
-                      student={student}
-                      className={classById.get(student.class_id)?.name}
-                      latestAttempt={latestAttemptByStudent.get(student.id)}
-                      onSaveScore={handleSaveScore}
-                      saving={savingScoreFor === student.id}
-                      onStartPractice={setPracticeStudent}
-                      onCreateLogin={handleCreateStudentLogin}
-                    />
-                  ))}
-                </div>
-              ) : <EmptyState>Add a demo class and student to begin tracking reading progress.</EmptyState>}
-            </div>
+          {dashboardLoading ? <p className="loading-state">Loading your classes…</p> : (
+            <TeacherDashboard
+              dashboard={dashboard}
+              classById={classById}
+              latestAttemptByStudent={latestAttemptByStudent}
+              onSaveScore={handleSaveScore}
+              savingScoreFor={savingScoreFor}
+              onStartPractice={setPracticeStudent}
+              onCreateLogin={handleCreateStudentLogin}
+            />
           )}
-        </section>
+        </div>
       )}
 
       <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
