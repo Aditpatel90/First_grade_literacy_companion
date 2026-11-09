@@ -144,7 +144,65 @@ const readingQuestWorlds = [
   { id: 'final-challenge', name: 'Final Challenge', skill: 'Mixed Literacy Skills', icon: '🌈', theme: 'final', invitation: 'Bring all your reading skills together.' },
 ];
 
-const whisperingForestActivityId = 'a2073b55-2a0c-4d45-a385-b3af21ca3015';
+const whisperingForestLevels = [
+  {
+    id: 'a2073b55-2a0c-4d45-a385-b3af21ca3015',
+    name: 'Level 1: Beginning Sounds',
+    skill: 'Listen for the first sound',
+    icon: '🌱',
+    unlockHint: 'Start here!',
+    questions: [
+      { word: 'ball', display: 'ball', prompt: 'What sound does ball start with?', choices: ['B', 'T', 'S'], answer: 'B', speechText: 'Ball. What sound does ball start with?' },
+      { word: 'sun', display: 'sun', prompt: 'What sound does sun start with?', choices: ['M', 'S', 'R'], answer: 'S', speechText: 'Sun. What sound does sun start with?' },
+      { word: 'cat', display: 'cat', prompt: 'What sound does cat start with?', choices: ['T', 'D', 'C'], answer: 'C', speechText: 'Cat. What sound does cat start with?' },
+      { word: 'fish', display: 'fish', prompt: 'What sound does fish start with?', choices: ['P', 'F', 'B'], answer: 'F', speechText: 'Fish. What sound does fish start with?' },
+      { word: 'dog', display: 'dog', prompt: 'What sound does dog start with?', choices: ['G', 'M', 'D'], answer: 'D', speechText: 'Dog. What sound does dog start with?' },
+    ],
+  },
+  {
+    id: 'b3c93096-48a1-44f5-835a-afe98af23f12',
+    name: 'Level 2: Rhyming Words',
+    skill: 'Find words with matching endings',
+    icon: '🍄',
+    unlockHint: 'Finish Level 1 to open',
+    questions: [
+      { word: 'log', display: 'log', prompt: 'Which word rhymes with log?', choices: ['Dog', 'Sun', 'Bed'], answer: 'Dog', speechText: 'Log. Which word rhymes with log? Dog, Sun, or Bed?' },
+      { word: 'cake', display: 'cake', prompt: 'Which word rhymes with cake?', choices: ['Cup', 'Lake', 'King'], answer: 'Lake', speechText: 'Cake. Which word rhymes with cake? Cup, Lake, or King?' },
+      { word: 'hen', display: 'hen', prompt: 'Which word rhymes with hen?', choices: ['Pen', 'Hat', 'Pig'], answer: 'Pen', speechText: 'Hen. Which word rhymes with hen? Pen, Hat, or Pig?' },
+      { word: 'bug', display: 'bug', prompt: 'Which word rhymes with bug?', choices: ['Bus', 'Rug', 'Bat'], answer: 'Rug', speechText: 'Bug. Which word rhymes with bug? Bus, Rug, or Bat?' },
+      { word: 'boat', display: 'boat', prompt: 'Which word rhymes with boat?', choices: ['Goat', 'Book', 'Bell'], answer: 'Goat', speechText: 'Boat. Which word rhymes with boat? Goat, Book, or Bell?' },
+    ],
+  },
+  {
+    id: 'ce47e582-b114-442d-81db-872e3b20a66f',
+    name: 'Level 3: Ending Sounds',
+    skill: 'Listen for the last sound',
+    icon: '🌳',
+    unlockHint: 'Finish Level 2 to open',
+    questions: [
+      { word: 'map', display: 'map', prompt: 'What sound do you hear at the end of map?', choices: ['M', 'P', 'T'], answer: 'P', speechText: 'Map. What sound do you hear at the end of map?' },
+      { word: 'sun', display: 'sun', prompt: 'What sound do you hear at the end of sun?', choices: ['N', 'S', 'M'], answer: 'N', speechText: 'Sun. What sound do you hear at the end of sun?' },
+      { word: 'bed', display: 'bed', prompt: 'What sound do you hear at the end of bed?', choices: ['B', 'T', 'D'], answer: 'D', speechText: 'Bed. What sound do you hear at the end of bed?' },
+      { word: 'cup', display: 'cup', prompt: 'What sound do you hear at the end of cup?', choices: ['K', 'P', 'B'], answer: 'P', speechText: 'Cup. What sound do you hear at the end of cup?' },
+      { word: 'fish', display: 'fish', prompt: 'What sound do you hear at the end of fish?', choices: ['F', 'T', 'SH'], answer: 'SH', speechText: 'Fish. What sound do you hear at the end of fish? The last sound is sh.' },
+    ],
+  },
+  {
+    id: 'd0521028-3098-4f9f-bdf3-09b81eac03a7',
+    name: 'Forest Challenge',
+    skill: 'Mix your phonics skills',
+    icon: '🦉',
+    unlockHint: 'Finish Level 3 to open',
+    questions: [
+      { word: 'ball', display: 'ball', prompt: 'What sound does ball start with?', choices: ['B', 'D', 'S'], answer: 'B', speechText: 'Ball. What sound does ball start with?' },
+      { word: 'cake', display: 'cake', prompt: 'Which word rhymes with cake?', choices: ['Lake', 'Cat', 'Cup'], answer: 'Lake', speechText: 'Cake. Which word rhymes with cake? Lake, Cat, or Cup?' },
+      { word: 'fish', display: 'fish', prompt: 'What sound do you hear at the end of fish?', choices: ['SH', 'F', 'T'], answer: 'SH', speechText: 'Fish. What sound do you hear at the end of fish? The last sound is sh.' },
+      { word: 'cat', display: 'cat', prompt: 'Which word starts with the same sound as cat?', choices: ['Car', 'Dog', 'Fish'], answer: 'Car', speechText: 'Cat. Which word starts with the same sound as cat? Car, Dog, or Fish?' },
+      { word: 'fan', display: '_an', prompt: 'Which letter completes the word fan?', choices: ['F', 'M', 'P'], answer: 'F', speechText: 'The word is fan. Which letter completes fan? F, M, or P?' },
+    ],
+  },
+];
+const whisperingForestActivityIds = whisperingForestLevels.map((level) => level.id);
 function createQuestAttemptId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
@@ -153,27 +211,58 @@ function createQuestAttemptId() {
   });
 }
 
-const phonicsQuestions = [
-  { word: 'ball', display: 'ball', prompt: 'What sound does ball start with?', choices: ['B', 'T', 'S'], answer: 'B', speechText: 'Ball. What sound does ball start with?' },
-  { word: 'cat', display: 'cat', prompt: 'Which word starts with the same sound as cat?', choices: ['Car', 'Dog', 'Fish'], answer: 'Car', speechText: 'Cat. Which word starts with the same sound as cat? Car, Dog, or Fish?' },
-  { word: 'log', display: 'log', prompt: 'Which word rhymes with log?', choices: ['Dog', 'Sun', 'Bed'], answer: 'Dog', speechText: 'Log. Which word rhymes with log? Dog, Sun, or Bed?' },
-  { word: 'map', display: 'map', prompt: 'What is the last sound in map?', choices: ['P', 'M', 'T'], answer: 'P', speechText: 'Map. What is the last sound in map?' },
-  { word: 'cat', display: '_at', prompt: 'Which letter completes the word cat?', choices: ['C', 'B', 'F'], answer: 'C', speechText: 'The word is cat. Which letter completes the word cat? C, B, or F?' },
-];
-
 function questProgressFromAttempts(attempts) {
-  if (!attempts.length) return { completedWorldIds: [], totalStars: 0, badges: [], attemptIds: [] };
+  const completedLevelIds = [...new Set(attempts.map((attempt) => attempt.activity_id))];
+  const forestComplete = completedLevelIds.includes(whisperingForestLevels[3].id);
   return {
-    completedWorldIds: ['whispering-forest'],
+    completedWorldIds: forestComplete ? ['whispering-forest'] : [],
     totalStars: attempts.reduce((total, attempt) => total + attempt.correct_count, 0),
-    badges: [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }],
+    badges: completedLevelIds.length
+      ? [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }]
+      : [],
     attemptIds: attempts.map((attempt) => attempt.id),
+    completedLevelIds,
   };
 }
 
-function WhisperingForestLevel({ onBack, onSaveAttempt }) {
+function WhisperingForestHub({ completedLevelIds, onBack, onSelectLevel }) {
+  return (
+    <section className="forest-level forest-hub" aria-labelledby="forest-hub-heading">
+      <button className="quest-back-button" type="button" onClick={onBack}>← Back to the map</button>
+      <div className="forest-level-heading">
+        <span className="forest-level-icon" aria-hidden="true">🌲</span>
+        <div><p className="eyebrow">PHONICS ADVENTURE</p><h2 id="forest-hub-heading">Whispering Forest</h2></div>
+      </div>
+      <p className="forest-instructions">Choose a trail. Finish each one to discover the next!</p>
+      <ol className="forest-level-route">
+        {whisperingForestLevels.map((level, index) => {
+          const isUnlocked = index === 0 || completedLevelIds.includes(whisperingForestLevels[index - 1].id);
+          const isComplete = completedLevelIds.includes(level.id);
+          return (
+            <li key={level.id}>
+              <button
+                className={`forest-level-choice ${isComplete ? 'is-complete' : ''}`}
+                type="button"
+                disabled={!isUnlocked}
+                onClick={() => onSelectLevel(level.id)}
+                aria-label={`${level.name}, ${isComplete ? 'complete' : isUnlocked ? 'unlocked' : 'locked'}`}
+              >
+                <span className="forest-choice-icon" aria-hidden="true">{isComplete ? '✅' : isUnlocked ? level.icon : '🔒'}</span>
+                <span className="forest-choice-copy"><strong>{level.name}</strong><small>{level.skill}</small><span>{isComplete ? 'Trail complete · Play again' : isUnlocked ? 'Ready to explore · 5 questions' : level.unlockHint}</span></span>
+                <span className="forest-choice-arrow" aria-hidden="true">{isUnlocked ? '➜' : '🔒'}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function WhisperingForestLevel({ level, onBack, onSaveAttempt }) {
+  const questions = level.questions;
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState(() => Array(phonicsQuestions.length).fill(null));
+  const [answers, setAnswers] = useState(() => Array(questions.length).fill(null));
   const [selectedChoice, setSelectedChoice] = useState('');
   const [feedback, setFeedback] = useState('');
   const [result, setResult] = useState(null);
@@ -181,8 +270,8 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
   const [saving, setSaving] = useState(false);
   const startTime = useRef(Date.now());
   const attemptId = useRef(createQuestAttemptId());
-  const question = phonicsQuestions[questionIndex];
-  const localCorrectCount = answers.reduce((count, answer, index) => count + (answer === phonicsQuestions[index].answer ? 1 : 0), 0);
+  const question = questions[questionIndex];
+  const localCorrectCount = answers.reduce((count, answer, index) => count + (answer === questions[index].answer ? 1 : 0), 0);
 
   function hearQuestion() {
     if (!('speechSynthesis' in window)) {
@@ -209,6 +298,7 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
     try {
       response = await onSaveAttempt({
         attempt_id: attemptId.current,
+        activity_id: level.id,
         answers,
         duration_seconds: Math.max(0, Math.round((Date.now() - startTime.current) / 1000)),
       });
@@ -230,7 +320,7 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
 
   async function continueRound() {
     if (!selectedChoice) return;
-    if (questionIndex < phonicsQuestions.length - 1) {
+    if (questionIndex < questions.length - 1) {
       setQuestionIndex((index) => index + 1);
       setSelectedChoice('');
       setFeedback('');
@@ -242,14 +332,14 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
   if (result) {
     return (
       <section className="forest-level forest-results" aria-labelledby="forest-results-heading">
-        <button className="quest-back-button" type="button" onClick={onBack}>← Back to Reading Quest</button>
-        <span className="forest-result-art" aria-hidden="true">{result.correctCount === phonicsQuestions.length ? '🏆' : '🌟'}</span>
-        <p className="eyebrow">FOREST ROUND COMPLETE</p>
+        <button className="quest-back-button" type="button" onClick={onBack}>← Back to Forest trails</button>
+        <span className="forest-result-art" aria-hidden="true">{result.correctCount === questions.length ? '🏆' : '🌟'}</span>
+        <p className="eyebrow">TRAIL COMPLETE</p>
         <h2 id="forest-results-heading">You did it, reader!</h2>
-        <p className="forest-results-score">{result.correctCount} out of {phonicsQuestions.length} correct</p>
+        <p className="forest-results-score">{result.correctCount} out of {questions.length} correct</p>
         <p className="forest-results-stars">⭐ {result.starsEarned} {result.starsEarned === 1 ? 'star' : 'stars'} earned</p>
         {result.saved ? (
-          <p className="forest-save-status" role="status">Your forest adventure is saved! Whispering Forest is complete.</p>
+          <p className="forest-save-status" role="status">Your {level.name} adventure is saved! {level.id === whisperingForestLevels[3].id ? 'Whispering Forest is complete!' : 'A new trail is ready when you are!'}</p>
         ) : (
           <div className="forest-save-error" role="alert">
             <p>{saveError || 'Your score could not be saved yet.'}</p>
@@ -258,21 +348,21 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
             </button>
           </div>
         )}
-        <button className="start-button forest-map-return" type="button" onClick={onBack}>Return to the map</button>
+        <button className="start-button forest-map-return" type="button" onClick={onBack}>Return to Forest trails</button>
       </section>
     );
   }
 
   return (
     <section className="forest-level" aria-labelledby="forest-level-heading">
-      <button className="quest-back-button" type="button" onClick={onBack}>← Back to the map</button>
+      <button className="quest-back-button" type="button" onClick={onBack}>← Back to Forest trails</button>
       <div className="forest-level-heading">
-        <span className="forest-level-icon" aria-hidden="true">🌲</span>
-        <div><p className="eyebrow">WHISPERING FOREST · PHONICS</p><h2 id="forest-level-heading">Sound Scout Trail</h2></div>
+        <span className="forest-level-icon" aria-hidden="true">{level.icon}</span>
+        <div><p className="eyebrow">WHISPERING FOREST · PHONICS</p><h2 id="forest-level-heading">{level.name}</h2></div>
       </div>
       <p className="forest-instructions">Listen to the word, think about its sounds, and tap your answer.</p>
-      <div className="forest-progress-row"><span>Question {questionIndex + 1} of {phonicsQuestions.length}</span><span>⭐ {localCorrectCount}</span></div>
-      <div className="forest-progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax={phonicsQuestions.length} aria-valuenow={questionIndex + 1}><span style={{ width: `${((questionIndex + 1) / phonicsQuestions.length) * 100}%` }} /></div>
+      <div className="forest-progress-row"><span>Question {questionIndex + 1} of {questions.length}</span><span>⭐ {localCorrectCount}</span></div>
+      <div className="forest-progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}><span style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} /></div>
       <div className="forest-question-card">
         <p className="forest-word" aria-label={question.display === '_at' ? 'blank at' : question.display}>{question.display}</p>
         <button className="forest-hear-button" type="button" onClick={hearQuestion}>🔊 Hear the question</button>
@@ -293,7 +383,7 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
         {feedback && <p className={`forest-feedback ${selectedChoice === question.answer ? 'forest-feedback-correct' : 'forest-feedback-gentle'}`} role="status">{feedback}</p>}
         {selectedChoice && (
           <button className="start-button forest-next-button" type="button" onClick={continueRound} disabled={saving}>
-            {saving ? 'Saving your stars…' : questionIndex === phonicsQuestions.length - 1 ? 'See my stars' : 'Next question'}
+            {saving ? 'Saving your stars…' : questionIndex === questions.length - 1 ? 'See my stars' : 'Next question'}
           </button>
         )}
       </div>
@@ -303,26 +393,24 @@ function WhisperingForestLevel({ onBack, onSaveAttempt }) {
 }
 
 function ReadingQuestHome({ profile, student, className, forestAttempts, onSaveAttempt, onSignOut, signingOut }) {
-  const [progress, setProgress] = useState(() => questProgressFromAttempts(forestAttempts));
+  const [attempts, setAttempts] = useState(forestAttempts);
+  const progress = questProgressFromAttempts(attempts);
   const [selectedWorldId, setSelectedWorldId] = useState(null);
+  const [selectedLevelId, setSelectedLevelId] = useState(null);
   const selectedWorld = readingQuestWorlds.find((world) => world.id === selectedWorldId) ?? null;
+  const selectedLevel = whisperingForestLevels.find((level) => level.id === selectedLevelId) ?? null;
 
   async function saveForestAttempt(payload) {
     const response = await onSaveAttempt(payload);
     if (response?.error) return response;
-    setProgress((current) => {
-      if (current.attemptIds.includes(response.attempt_id)) return current;
-      return {
-        completedWorldIds: current.completedWorldIds.includes('whispering-forest')
-          ? current.completedWorldIds
-          : [...current.completedWorldIds, 'whispering-forest'],
-        totalStars: current.totalStars + response.stars_earned,
-        badges: current.badges.length
-          ? current.badges
-          : [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }],
-        attemptIds: [...current.attemptIds, response.attempt_id],
-      };
-    });
+    setAttempts((current) => current.some((attempt) => attempt.id === response.attempt_id)
+      ? current
+      : [...current, {
+        id: response.attempt_id,
+        activity_id: payload.activity_id,
+        correct_count: response.correct_count,
+        question_count: response.question_count,
+      }]);
     return response;
   }
 
@@ -338,10 +426,18 @@ function ReadingQuestHome({ profile, student, className, forestAttempts, onSaveA
           <div className="quest-star-total" aria-label={`${progress.totalStars} stars`}><span aria-hidden="true">⭐</span><strong>{progress.totalStars}</strong><small>stars</small></div>
         </section>
 
-        {selectedWorld?.id === 'whispering-forest' ? (
+        {selectedWorld?.id === 'whispering-forest' ? selectedLevel ? (
           <WhisperingForestLevel
-            onBack={() => setSelectedWorldId(null)}
+            key={selectedLevel.id}
+            level={selectedLevel}
+            onBack={() => setSelectedLevelId(null)}
             onSaveAttempt={saveForestAttempt}
+          />
+        ) : (
+          <WhisperingForestHub
+            completedLevelIds={progress.completedLevelIds}
+            onBack={() => setSelectedWorldId(null)}
+            onSelectLevel={setSelectedLevelId}
           />
         ) : selectedWorld ? (
           <section className={`quest-world-preview quest-theme-${selectedWorld.theme}`} aria-labelledby="quest-world-heading">
@@ -1014,10 +1110,10 @@ function App() {
           }
           const { data: forestAttempts, error: forestAttemptsError } = await supabase
             .from('activity_attempts')
-            .select('id, correct_count, question_count, completed_at')
+            .select('id, activity_id, correct_count, question_count, completed_at')
             .eq('student_id', student.id)
             .eq('school_id', student.school_id)
-            .eq('activity_id', whisperingForestActivityId)
+            .in('activity_id', whisperingForestActivityIds)
             .order('completed_at', { ascending: false });
           if (!active) return;
           nextStudentHome = {

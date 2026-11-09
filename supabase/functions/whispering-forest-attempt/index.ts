@@ -10,15 +10,24 @@ const allowedOrigins = new Set([
   "https://github.iu.edu",
 ]);
 
-const activityId = "a2073b55-2a0c-4d45-a385-b3af21ca3015";
-const answerChoices = [
-  ["B", "T", "S"],
-  ["Car", "Dog", "Fish"],
-  ["Dog", "Sun", "Bed"],
-  ["P", "M", "T"],
-  ["C", "B", "F"],
-];
-const correctAnswers = ["B", "Car", "Dog", "P", "C"];
+const activities: Record<string, { answerChoices: string[][]; correctAnswers: string[] }> = {
+  "a2073b55-2a0c-4d45-a385-b3af21ca3015": {
+    answerChoices: [["B", "T", "S"], ["M", "S", "R"], ["T", "D", "C"], ["P", "F", "B"], ["G", "M", "D"]],
+    correctAnswers: ["B", "S", "C", "F", "D"],
+  },
+  "b3c93096-48a1-44f5-835a-afe98af23f12": {
+    answerChoices: [["Dog", "Sun", "Bed"], ["Cup", "Lake", "King"], ["Pen", "Hat", "Pig"], ["Bus", "Rug", "Bat"], ["Goat", "Book", "Bell"]],
+    correctAnswers: ["Dog", "Lake", "Pen", "Rug", "Goat"],
+  },
+  "ce47e582-b114-442d-81db-872e3b20a66f": {
+    answerChoices: [["M", "P", "T"], ["N", "S", "M"], ["B", "T", "D"], ["K", "P", "B"], ["F", "T", "SH"]],
+    correctAnswers: ["P", "N", "D", "P", "SH"],
+  },
+  "d0521028-3098-4f9f-bdf3-09b81eac03a7": {
+    answerChoices: [["B", "D", "S"], ["Lake", "Cat", "Cup"], ["SH", "F", "T"], ["Car", "Dog", "Fish"], ["F", "M", "P"]],
+    correctAnswers: ["B", "Lake", "SH", "Car", "F"],
+  },
+};
 
 function isAllowedOrigin(origin: string): boolean {
   if (allowedOrigins.has(origin)) return true;
@@ -75,10 +84,11 @@ function getServerSecretKey(): string | null {
 }
 
 function attemptResponse(
-  attempt: { id: string; correct_count: number; question_count: number },
+  attempt: { id: string; activity_id: string; correct_count: number; question_count: number },
 ): Record<string, unknown> {
   return {
     attempt_id: attempt.id,
+    activity_id: attempt.activity_id,
     correct_count: attempt.correct_count,
     question_count: attempt.question_count,
     stars_earned: attempt.correct_count,
@@ -123,11 +133,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
     ? body as Record<string, unknown>
     : {};
   const attemptId = typeof input.attempt_id === "string" ? input.attempt_id : "";
+  const activityId = typeof input.activity_id === "string" ? input.activity_id : "";
+  const activityConfig = activities[activityId];
   const answers = input.answers;
   const durationSeconds = input.duration_seconds;
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(attemptId) ||
-    !Array.isArray(answers) || answers.length !== correctAnswers.length ||
-    !answers.every((answer, index) => typeof answer === "string" && answerChoices[index].includes(answer)) ||
+  if (!activityConfig || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(attemptId) ||
+    !Array.isArray(answers) || answers.length !== activityConfig.correctAnswers.length ||
+    !answers.every((answer, index) => typeof answer === "string" && activityConfig.answerChoices[index].includes(answer)) ||
     !Number.isInteger(durationSeconds) || Number(durationSeconds) < 0 || Number(durationSeconds) > 3600) {
     return jsonResponse({ error: "The activity result was not valid." }, 400, origin);
   }
@@ -172,7 +184,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const correctCount = answers.reduce(
-    (count: number, answer: string, index: number) => count + (answer === correctAnswers[index] ? 1 : 0),
+    (count: number, answer: string, index: number) => count + (answer === activityConfig.correctAnswers[index] ? 1 : 0),
     0,
   );
   const { data: existingAttempt, error: existingError } = await adminClient
@@ -199,7 +211,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       activity_id: activityId,
       recorded_by: authData.user.id,
       correct_count: correctCount,
-      question_count: correctAnswers.length,
+      question_count: activityConfig.correctAnswers.length,
       duration_seconds: Number(durationSeconds),
     })
     .select("id, student_id, activity_id, correct_count, question_count")
