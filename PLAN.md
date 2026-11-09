@@ -1,64 +1,178 @@
 # First Grade Literacy Companion — Project Plan
 
-## Goal
+## Product direction
 
-Build a small, child-friendly literacy practice app for first-grade students, with teacher tools and a school-wide administrator view. Use demo student records only during development.
+Redesign the app around three authenticated roles and the Reading Quest student experience.
 
-## Initial architecture
+- **Student:** signs in with a child-friendly username and PIN, then sees only their own Reading Quest, progress, rewards, and profile.
+- **Teacher:** sees only assigned classes, can open a class, review students and progress by literacy skill, and will eventually manage student accounts and PIN resets.
+- **Admin / principal:** sees teachers in their school and drills down teacher → class → student → detailed literacy progress.
+- Keep the existing visual identity and build the student game only after identity, account provisioning, and access boundaries are established.
 
-- **Frontend:** React with Vite. Keep student activities and teacher/admin screens in one app, with role-aware navigation.
-- **Backend services:** Supabase Auth for staff sign-in and Supabase Postgres for application data.
-- **Authorization:** Store each staff member's role and school membership in a profile table. Enforce access in Supabase Row Level Security (RLS), not only in the UI.
-- **Student access:** First version has no student accounts. Teachers launch activities for demo/student records from their class view.
-- **Audio:** Begin with browser text-to-speech for selected vocabulary words; this avoids managing audio files in the first version.
-- **Deployment:** Build the frontend for GitHub Pages into `docs/` and publish from the `main` branch without GitHub Actions. Keep Supabase configuration in local environment variables.
+Reading Quest worlds:
+- Whispering Forest — Phonics
+- Word Ocean — Vocabulary and Sight Words
+- Space Spelling Station — Spelling
+- Story Castle — Reading Comprehension
+- Adventure Island — Sentence Building
+- Final Challenge — mixed literacy skills
 
-## Minimum data model
+Stars, badges, world unlocks, avatar selection, text-to-speech, and adaptive questions are later Reading Quest features. They are not part of Phase 1 planning work.
 
-1. **schools** — school name and ID; provides the boundary for school-wide admin reporting.
-2. **profiles** — one row per Supabase Auth user, with `school_id`, display name, and role (`teacher` or `admin`). The Auth user ID is the profile ID.
-3. **classes** — school, teacher owner, and class name.
-4. **students** — class, display name or demo label, and optional avatar choice. Use fictional data only.
-5. **activities** — title, activity type, prompt/content, target vocabulary, and optional audio text.
-6. **class_assignments** — class, activity, assigning teacher, and optional due date/active state.
-7. **activity_attempts** — student, activity, start/end or duration, correct count, question count, and completion time. Derive success rate from counts rather than storing a second source of truth.
+## Current implementation inspected
 
-Use UUID primary keys and foreign keys. Add `school_id` where it makes school scoping and RLS policies clearer. Avoid storing sensitive student information; demo records should use fictional names or labels.
+- React/Vite app is in `src/App.jsx`; the Supabase browser client is in `src/lib/supabase.js`.
+- Staff sign in uses Supabase Auth email/password. The app reads `profiles` after login and chooses teacher or admin dashboard from `profile.role`.
+- Public `signUp` currently creates a teacher profile through an Auth trigger. The trigger assigns Demo School and the fixed teacher role. Admins are provisioned by trusted setup; profile mutations have no client policies.
+- The current `profiles.role` constraint allows only `teacher` and `admin`.
+- `classes.teacher_id` already assigns each class to one teacher. Teacher queries filter on that field. Admin dashboard currently shows school-wide class and student summaries, but it does not have the requested teacher → class → student drill-down navigation.
+- `students` already stores class, school, display name, and avatar, but has no Auth user link or login name.
+- `activity_attempts` already links a student, activity, recorder, correct count, question count, duration, and completion time. The current practice quiz writes attempts, but the current demo score form can also create attempts without an activity.
+- `activities` has `activity_type` and target vocabulary but no explicit literacy-skill field.
+- Existing RLS scopes classes to their teacher or school admin, students to their teacher's classes or school admin, and attempts to the student's teacher or school admin. It has no student-self policies.
+- The teacher-launched vocabulary quiz is a simple prototype. Reading Quest is not implemented.
+- `PLAN.md` previously described the two-role model and no-student-login plan; this revision replaces that direction.
 
-## Role permissions
+## Proposed schema
 
-- **Teacher:** Can view and manage classes they own, their class's student records, assignments, and attempts. RLS should verify the authenticated profile is the class's `teacher_id` (and the school matches).
-- **School administrator:** Can view teacher profiles, classes, assignments, and progress for their own school to compare classes. RLS should scope every read by the admin's `school_id`. The initial version does not need admin write access to teacher-owned class content.
-- **Both roles:** Can read their own profile. Users must not be able to grant themselves the admin role; admin provisioning is handled through trusted setup, not a public role-selection form.
+### Smallest migration for student identity and secure role routing
 
-## Development phases
+1. Replace the `profiles.role` check constraint to allow `student` in addition to `teacher` and `admin`. Keep profile writes unavailable to browser users.
+2. Add nullable `students.auth_user_id uuid unique references auth.users(id) on delete set null`. Existing demo student rows remain valid and can be linked gradually.
+3. Add a normalized, unique student login name. For the initial single-school demo, make the normalized username unique across students. If multiple schools need independent username namespaces, require a school code at login and make uniqueness `(school_id, normalized_username)`.
+4. Update the Auth profile trigger so ordinary public signups still become teachers, while only a trusted server-created Auth user can be provisioned as a student. Never trust `raw_user_meta_data` or a frontend role field for this decision; only trusted server-controlled `app_metadata` may carry provisioning claims. Keep admin role assignment trusted and separate.
+5. Keep `activity_attempts` as the progress record. Do not add a duplicate progress table.
 
-1. **Project foundation:** React/Vite scaffold, safe environment-file conventions, README, and layout — complete.
-2. **Supabase foundation:** Schema, RLS, frontend client, teacher/admin authentication, dashboards, and teacher signup/profile-trigger code are implemented. Signup trigger application and testing remain.
-3. **Teacher workflow:** Demo classes, fictional students, and literacy score entry are implemented. Activity assignment work may remain.
-4. **Student practice:** Reading/vocabulary activities, browser audio support, points/stickers, and attempt tracking remain.
-5. **Administrator reporting:** School-scoped teacher/class progress dashboard is implemented; final live access checks remain.
-6. **AI site assistant:** Signed-in UI, `site-assistant` Edge Function, REALLMS connection, and prompt guardrails are implemented, deployed, and reported working.
-7. **Polish and deploy:** GitHub Pages uses `main` / `docs`; the current build is rebuilt and pushed with this submission. Final live verification remains.
+A later small reporting migration should add a constrained `activities.skill` field (phonics, vocabulary, sight_words, spelling, comprehension, sentence_building, or mixed) so teacher/admin progress can group existing attempts by skill. Historical attempts with no `activity_id` remain overall-only until associated with an activity.
 
-## Completed Tasks on This Submission
+Do not add a rewards, badges, world-unlock, avatar, or question-response table in the identity migration. Add focused tables only when the game design demonstrates that the existing `students.avatar`, `activities`, `class_assignments`, and `activity_attempts` cannot represent the required data.
 
-- [x] Verified the existing Teacher and School Admin authentication flows and role-specific access.
-- [x] Added a **Create account** option using Supabase Auth `signUp`.
-- [x] Added database trigger code to create each new profile in Demo School with the fixed `teacher` role. The SQL is present; applying and testing it in Supabase remains.
-- [x] Kept admin role creation out of frontend signup; profile RLS still blocks client profile inserts and updates.
-- [x] Added the signed-in-only Site Assistant panel using `supabase.functions.invoke`.
-- [x] Created and deployed the `site-assistant` Edge Function, connected it to IU REALLMS using Edge Function secrets, and added the site-only prompt guardrails. The assistant and guardrails were reported working.
-- [x] Added safe provider status/error diagnostics without logging prompts, credentials, keys, or response bodies.
-- [x] Verified `npm run build` succeeds and rebuilt the GitHub Pages `docs` output for this push.
-- [x] Kept `.env.local`, `.vscode/`, and secret/service-role credentials out of the Git changes. The frontend uses only the configured public Supabase client key.
+## Proposed child-friendly username + PIN authentication
 
-## Remaining Tasks
+Supabase Auth password sign-in expects an Auth identity such as an email or phone; the app should not create a separate custom JWT system. Use an Edge Function as a narrow login bridge:
 
-- [ ] Apply the signup trigger SQL to the existing Supabase database and test signup.
-- [ ] Verify a new signup receives a profile with `teacher` role and Demo School membership.
-- [ ] Finish the teacher activity assignment workflow if it is required for the submission.
-- [ ] Build student reading/vocabulary practice activities, browser audio support, rewards, and attempt tracking.
-- [ ] Complete the unit economics calculation.
-- [ ] Verify the final GitHub Pages deployment, including signup and the Site Assistant.
-- [ ] Record the final video walkthrough.
+1. A student enters username and PIN (and, if usernames are school-scoped, a short school code).
+2. The function validates input, applies per-IP and per-username throttling, and returns the same generic error for an unknown username or wrong PIN.
+3. The function looks up the student's server-created Auth identity and maps the username to a synthetic, non-deliverable Auth email. That email is not shown to the child and is not treated as a credential.
+4. The function calls Supabase Auth's password-token endpoint using the supplied PIN and the synthetic email, then returns the normal Supabase session to the app. The app installs it with Supabase Auth session handling; subsequent database requests carry the student's real Supabase JWT and are checked by RLS.
+5. Use a PIN long enough for the configured Auth password policy (at least six digits for the first version), enforce Auth/IP throttling plus a per-username limit, keep responses non-enumerating, and provide teacher-controlled PIN reset. Never log PINs or return account-existence details.
+
+A trusted, authenticated Edge Function creates student Auth users. It must verify the caller is a teacher and that the target student belongs to one of that teacher's classes before using the server-only Supabase secret key to create the Auth user, profile, and student link. The secret key never reaches React. The trigger must distinguish server-provisioned student identities from public teacher signups using trusted app metadata only.
+
+This keeps identity verification in Supabase Auth and lets RLS see a standard authenticated student. A custom username/PIN lookup by itself must never grant database access or mint a hand-built JWT.
+
+## Proposed role flows
+
+- **Student:** username + PIN login through the student login Edge Function → ordinary Supabase Auth session → load the student's `profile` → student-only app route with own assignments, own attempts/progress, rewards, and profile. Sign out returns to student login.
+- **Teacher:** existing email/password Supabase Auth login and teacher signup continue → teacher profile → own classes by `classes.teacher_id` → open class → students → per-skill progress. A later account-management Edge Function creates student logins and resets PINs after verifying class ownership.
+- **Admin / principal:** existing email/password Supabase Auth login and trusted admin profile provisioning continue → admin profile → teachers filtered to the same `school_id` → selected teacher's classes → selected class's students → selected student's attempts grouped by skill. No public admin signup or role selection.
+
+The app should expose clearly separated staff and student entry points (or an explicit role choice before login). Role choice is navigation only; authorization always comes from the authenticated profile and RLS.
+
+## RLS changes needed
+
+- Preserve current teacher/admin school and ownership checks and preserve the no-client-write rule for profile roles.
+- Add a student self-read policy for the linked row only: `students.auth_user_id = auth.uid()`. Do not let students list classmates or update their own class, school, username, or Auth link.
+- Keep teacher class/student access tied to `classes.teacher_id = auth.uid()`; keep admin access constrained to `private.current_school_id()`.
+- Add student self-read for attempts where `activity_attempts.student_id` is the student's linked student row. Teacher and admin read policies remain as they are, with their existing scope.
+- If students read assignments directly, allow only assignments for their own linked student's class and school. Limit activity access to assigned/available content if activities later contain unpublished material.
+- Do not allow the browser to write scores, role, PIN data, or rewards directly. Prefer a trusted Edge Function to validate completed answers and write authoritative attempts/rewards. If a client write is temporarily allowed, restrict it to the authenticated student's own row and do not treat client-supplied scores as trusted for progression.
+- Add narrowly scoped `private.current_student_id()` / role helper logic as needed. Keep helpers non-public and safe from RLS recursion.
+- Test each role with positive and negative access cases, including cross-teacher, cross-student, and cross-school reads/writes.
+
+## Teacher and admin navigation plan
+
+- Keep `classes.teacher_id` as the single teacher owner for this version; no join table is needed unless classes must be co-taught.
+- Teacher dashboard loads only their classes. Selecting a class filters the student list to `students.class_id`; selecting a student loads attempts joined to skill-tagged activities.
+- Admin dashboard loads same-school teacher profiles. Selecting a teacher filters classes by `teacher_id`; selecting a class filters students by `class_id`; selecting a student loads the detailed attempts and literacy-skill breakdown.
+- Database RLS remains the security boundary. UI filters improve navigation but do not replace RLS.
+
+## Implementation phases
+
+### Phase 1 — Discovery and architecture (this submission)
+
+- [x] Inspect React app, Supabase client, Auth/signup flow, schema, RLS policies, and current plan.
+- [x] Document current-vs-target roles, the student username/PIN design, existing data reuse, minimal migration, RLS work, and delivery phases.
+- [x] Leave database and game code unchanged.
+
+### Phase 2A — Role schema and student data access (completed)
+
+- [x] Apply `supabase/migrations/20261109000000_student_role_support.sql` for the student role, optional username/Auth link, teacher-only public signup profile trigger, unique student links, and student self-read policies.
+- [x] Apply `supabase/migrations/20261109010000_student_own_class_read.sql` so a student can read their own class name without seeing classmates.
+- [x] Preserve existing teacher-owned class access and same-school principal access.
+
+### Phase 2B — Teacher-created student accounts (completed)
+
+- [x] Add the teacher dashboard **Create Login** flow and `student-account` Edge Function.
+- [x] Create a student Auth identity server-side, link it to the correct student row, and assign the `student` profile at the student's school.
+- [x] Verify in Supabase that a created student has an Auth user, `student` profile, username, and matching `auth_user_id`.
+- [ ] Test duplicate username, unauthorized teacher, and account cleanup failure cases.
+- [ ] Add a trusted server-side PIN reset flow.
+
+### Phase 2C — Three-role authentication and routing (completed)
+
+- [x] Add Student username + PIN login through `student-login`, verify the Auth user is linked to a student with role `student`, and establish the regular Supabase session.
+- [x] Keep Teacher email + password login and teacher-only Create Account; verify the teacher role before opening the teacher dashboard.
+- [x] Keep Principal email + password login, verify the admin role before opening the school dashboard, and omit Create Account from this portal.
+- [x] Test Student, Teacher, Principal, and wrong-portal login behavior.
+- [x] Show the student their display name, username, and class with a “Reading Quest coming next” message.
+- [ ] Verify cross-student and cross-school RLS denial cases separately.
+
+### Phase 3 — Role-aware navigation and reporting
+
+- [x] Add separate Student, Teacher, and Principal login entry points. Student uses username + PIN; staff retain email + password; portal role checks run before the staff dashboard is shown. Public Create Account appears only under Teacher.
+- [x] Add a basic student home showing the linked student's name, username, class, and “Reading Quest coming next.” No Reading Quest worlds were added.
+- [x] Add an additive migration for a student to read only their own class row, needed to show the class name.
+- [x] Deploy `student-login` with gateway JWT verification disabled and apply the student class-read migration; the user confirmed all three login portals work.
+- [ ] Build teacher class → student navigation while preserving teacher ownership.
+- [ ] Build admin teacher → class → student drill-down constrained to the admin's school.
+- [ ] Add the `activities.skill` taxonomy and skill-level attempt summaries.
+- [x] Test profile loading and role routing for the three login portals and wrong-portal protection.
+- [ ] Test cross-role RLS boundaries and historical attempt handling.
+
+### Phase 4 — Student account management
+
+- [ ] Let teachers create student accounts only for students in their own classes.
+- [ ] Add teacher-managed username/PIN reset and clear account status feedback.
+- [ ] Avoid displaying or retrieving a student's PIN after creation/reset.
+
+### Phase 5 — Reading Quest game
+
+- [ ] Replace the prototype quiz with Reading Quest after the student identity and isolation flow is verified.
+- [ ] Build the six planned worlds and skill-aligned activities.
+- [ ] Add student progress, stars, badges, world unlocking, and avatar selection using small, justified schema additions.
+- [ ] Add text-to-speech and adaptive difficulty with child-safe content.
+- [ ] Keep authoritative attempts and rewards server-validated.
+- [ ] Test with fictional student data and all three role views.
+
+### Phase 6 — Deployment and final verification
+
+- [ ] Rebuild GitHub Pages from the current React app and verify the configured Vite base path.
+- [ ] Verify student login, teacher class access, admin drill-down, AI Site Assistant behavior, and RLS on the deployed site.
+- [ ] Complete the final walkthrough and submission documentation.
+
+## Existing project work
+
+- [x] React/Vite app and GitHub Pages `main` / `docs` deployment.
+- [x] Supabase teacher/admin auth profiles and school-scoped RLS foundation.
+- [x] Teacher class and demo-student creation and basic score/attempt tracking.
+- [x] Teacher-launched prototype vocabulary practice mode with browser speech, score, and sticker display. This is not yet the Reading Quest game.
+- [x] Site Assistant UI and deployed Edge Function with REALLMS connection and scope guardrails (reported working).
+- [x] Added and applied the separate student-role migration; the teacher confirmed existing student creation still works. No student account was created by that migration.
+- [x] Added and tested teacher-facing student account creation with the `student-account` Edge Function; the user verified the Auth/profile/student links in Supabase.
+- [x] Added and tested Student, Teacher, and Principal login, wrong-portal protection, the student home, and the `student-login` function.
+- [ ] Verify public signup still creates only teacher profiles and verify all three roles' RLS boundaries in Supabase.
+- [ ] Final browser verification, unit economics calculation, and video walkthrough remain outstanding.
+
+## Files expected to change in later phases
+
+- `PLAN.md` — roadmap and status.
+- `supabase/migrations/*.sql` (or a clearly separated migration script) — student identity, role constraint, helpers, and RLS; later skill tagging.
+- `supabase/functions/student-login/index.ts` — username/PIN login bridge.
+- `supabase/migrations/20261109010000_student_own_class_read.sql` — narrowly scoped student class-name read policy.
+- `supabase/functions/student-account/index.ts` — teacher-authorized account creation and PIN reset.
+- `src/lib/supabase.js` — session/client behavior only if the Edge Function session exchange needs a shared helper.
+- `src/App.jsx` and new role-specific components — login entry points, role routing, teacher/admin drill-down, student profile/progress.
+- `src/styles.css` and any new component styles — accessible, age-appropriate student screens.
+- `README.md` — account provisioning and local/deployment instructions.
+- `docs/` — rebuilt only after implementation phases are approved and ready to deploy.

@@ -86,6 +86,29 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
 .sign-out-button:disabled, .small-button:disabled, .start-button:disabled { cursor: wait; opacity: .7; }
 
 .login-layout { min-height: 480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 410px); align-items: center; gap: 56px; padding: 48px 8%; border-radius: 28px; background: #e7f0df; }
+.portal-layout { min-height: 480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 440px); align-items: center; gap: 56px; padding: 48px 8%; border-radius: 28px; background: #e7f0df; }
+.portal-options { display: grid; gap: 12px; }
+.portal-option { display: grid; grid-template-columns: 48px 1fr 18px; align-items: center; gap: 13px; min-height: 82px; padding: 14px 17px; border: 1px solid #e4e7d9; border-radius: 16px; background: #fffefa; color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 8px 22px #334c390c; transition: transform .16s ease, box-shadow .16s ease; }
+.portal-option:hover { transform: translateY(-2px); box-shadow: 0 12px 26px #334c3918; }
+.portal-option:focus-visible { outline: 3px solid #d68b4e; outline-offset: 3px; }
+.portal-icon { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: #f7efcd; font-size: 24px; }
+.teacher-portal .portal-icon { background: #e2efdf; }
+.principal-portal .portal-icon { background: #e8e5f4; }
+.portal-option strong, .portal-option small { display: block; }
+.portal-option strong { color: #315e4b; font-size: 16px; }
+.portal-option small { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.portal-arrow { color: #78917d; font-size: 26px; }
+.portal-error { grid-column: 1 / -1; margin: -20px 8% 0; }
+.back-button { display: block; margin: 0 0 22px; padding: 0; border: 0; background: transparent; color: var(--green); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; }
+.back-button:disabled { cursor: wait; opacity: .7; }
+.student-home-card { max-width: 760px; margin: 52px auto; padding: 44px; border: 1px solid #e8e4d8; border-radius: 26px; background: #fffefa; text-align: center; box-shadow: 0 14px 36px #334c3910; }
+.student-home-avatar { display: grid; width: 76px; height: 76px; margin: 0 auto 20px; place-items: center; border-radius: 24px; background: #f7efcd; font-size: 40px; }
+.student-home-card h1 { margin: 0 0 24px; color: #315e4b; }
+.student-home-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; text-align: left; }
+.student-home-details > div { padding: 15px; border-radius: 13px; background: #f4f6ef; }
+.student-home-details dt { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.student-home-details dd { margin: 5px 0 0; color: var(--ink); font-size: 15px; font-weight: 700; }
+.student-coming-soon { margin: 24px 0 0; padding: 16px; border-radius: 15px; background: #e7f0df; color: #315e4b; font-size: 17px; font-weight: 700; }
 .login-intro { position: relative; z-index: 1; }
 .login-intro h1 { max-width: 500px; }
 .login-illustration { margin-top: 30px; color: #315e4b; font-size: 92px; letter-spacing: 8px; }
@@ -152,10 +175,19 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
 .form-panel > .small-button { margin-top: 14px; }
 .student-grid, .class-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .student-card, .class-summary-card { min-width: 0; padding: 18px; border: 1px solid #ece7db; border-radius: 17px; background: #fffefa; }
+.student-login-tools { margin-top: 12px; }
+.create-login-button { width: 100%; }
+.student-login-status { margin: 12px 0 0; padding: 10px 12px; border: 1px solid #cfe2cc; border-radius: 10px; background: #eef7eb; color: #315e4b; font-size: 12px; line-height: 1.5; }
+.create-login-form { margin-top: 12px; padding: 13px; border: 1px solid #e6e8dc; border-radius: 13px; background: #faf9f2; }
+.create-login-form input { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #dce3d8; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; }
+.create-login-form input:focus { border-color: #678b71; outline: 3px solid #d7e7d7; }
+.create-login-form > .small-button { width: 100%; margin-top: 14px; }
+.create-login-form .form-message { margin: 12px 0 0; }
 .student-card-heading { display: flex; align-items: center; gap: 11px; }
 .student-avatar { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 14px; background: #e1eff1; font-size: 22px; }
 .student-card h3, .class-summary-card h3 { margin: 0 0 3px; font-size: 16px; }
 .student-card-heading p, .class-summary-card p { margin: 0; color: var(--muted); font-size: 12px; }
+.practice-launch { width: 100%; margin-top: 14px; }
 .score-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 17px; padding: 11px 12px; border-radius: 12px; background: #f7f5ec; color: #69796b; font-size: 12px; }
 .score-summary strong { color: var(--green); font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; }
 .score-date { margin: 7px 0 0; color: #869287; font-size: 11px; }
@@ -167,8 +199,35 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
 .class-summary-card .activity-icon { margin-bottom: 13px; }
 .class-summary-card strong { display: block; margin-top: 14px; color: var(--green); font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; }
 
+.practice-page { min-height: 100vh; padding: 0 24px 48px; background: #f8f5eb; }
+.practice-topbar { width: min(880px, 100%); height: 78px; display: flex; align-items: center; justify-content: space-between; margin: 0 auto; }
+.practice-card { width: min(640px, 100%); margin: 18px auto; padding: clamp(24px, 5vw, 42px); border: 1px solid #ece7db; border-radius: 26px; background: #fffefa; box-shadow: 0 12px 35px #334c3910; text-align: center; }
+.practice-card > .eyebrow { margin-bottom: 8px; }
+.practice-card h1 { max-width: none; font-size: clamp(32px, 7vw, 46px); }
+.practice-progress { margin: 16px 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.practice-word { margin: 19px auto 13px; color: var(--green); font-family: 'Nunito', sans-serif; font-size: clamp(56px, 13vw, 82px); font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+.hear-word-button { padding: 11px 17px; border: 1px solid #cbdcc9; border-radius: 999px; background: #edf5e9; color: var(--green); cursor: pointer; font-weight: 800; }
+.practice-card h2 { margin: 25px 0 16px; font-size: clamp(19px, 4vw, 23px); }
+.practice-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.practice-choice { min-height: 64px; padding: 12px 8px; border: 2px solid #dce7d8; border-radius: 15px; background: #f7faf4; color: var(--ink); cursor: pointer; font-family: 'Nunito', sans-serif; font-size: clamp(17px, 4vw, 23px); font-weight: 900; }
+.practice-choice:hover:not(:disabled), .practice-choice:focus-visible { border-color: #7b9a73; outline: 3px solid #d7e7d7; }
+.practice-choice:disabled { cursor: default; opacity: .85; }
+.practice-choice.correct { border-color: #69a36b; background: #e9f5e7; color: #315e4b; }
+.practice-choice.incorrect { border-color: #dfa18d; background: #fff0e9; color: #8e3e2d; }
+.practice-feedback { margin: 17px 0 0; font-size: 16px; font-weight: 800; }
+.correct-text { color: #315e4b; }
+.try-again-text { color: #8e6545; }
+.practice-next { margin-top: 16px; }
+.practice-finished h2 { margin: 12px 0; }
+.practice-finished p { color: var(--muted); line-height: 1.6; }
+.sticker-reward { margin: 20px 0 5px; font-size: 88px; filter: drop-shadow(0 8px 4px #d7993940); animation: sticker-pop 450ms ease-out both; }
+.earned-sticker { color: #8b6c25 !important; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; }
+@keyframes sticker-pop { from { opacity: .4; transform: scale(.55) rotate(-15deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@media (max-width: 460px) { .practice-page { padding: 0 16px 32px; } .practice-topbar { height: 68px; } .practice-choices { gap: 7px; } .practice-choice { min-height: 58px; } }
+
 @media (max-width: 800px) {
   .login-layout { grid-template-columns: 1fr minmax(280px, 360px); gap: 24px; padding: 35px 5%; }
+  .portal-layout { grid-template-columns: 1fr minmax(280px, 360px); gap: 24px; padding: 35px 5%; }
   .student-grid, .class-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -176,9 +235,12 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
   .account-actions { gap: 6px; }
   .sign-out-button { padding: 8px 10px; font-size: 11px; }
   .login-layout { grid-template-columns: 1fr; gap: 18px; padding: 30px 22px; }
+  .portal-layout { grid-template-columns: 1fr; gap: 18px; padding: 30px 22px; }
   .login-intro h1 { font-size: 39px; }
   .login-illustration { display: none; }
   .login-card { padding: 22px; }
+  .portal-error { margin: 0; }
+  .student-home-card { margin: 28px 0; padding: 28px 20px; }
   .assistant-launcher { right: 16px; bottom: 16px; }
   .assistant-panel { right: 16px; bottom: 76px; max-height: calc(100vh - 96px); }
   .dashboard-hero { min-height: 230px; align-items: start; padding: 30px 24px 130px; }
@@ -187,4 +249,10 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teacher-tools-grid, .student-grid, .class-summary-grid { grid-template-columns: 1fr; }
   .form-panel { padding: 18px; }
+}
+
+@media (max-width: 460px) {
+  .student-home-details { grid-template-columns: 1fr; }
+  .portal-option { grid-template-columns: 42px 1fr 16px; gap: 10px; padding: 12px; }
+  .portal-icon { width: 40px; height: 40px; }
 }

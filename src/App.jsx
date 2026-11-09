@@ -10,7 +10,7 @@ function AppHeader({ session, role, onSignOut, signingOut }) {
       </a>
       {session ? (
         <div className="account-actions">
-          {role && <span className="welcome-pill">{role === 'admin' ? 'School admin' : 'Teacher'}</span>}
+          {role && <span className="welcome-pill">{role === 'admin' ? 'Principal' : role === 'student' ? 'Student' : 'Teacher'}</span>}
           <button className="sign-out-button" type="button" onClick={onSignOut} disabled={signingOut}>
             {signingOut ? 'Signing out…' : 'Sign out'}
           </button>
@@ -22,9 +22,42 @@ function AppHeader({ session, role, onSignOut, signingOut }) {
   );
 }
 
-function LoginPanel({ onSubmit, onSignUp, loading, error, notice }) {
+function PortalPicker({ onSelect, error }) {
+  return (
+    <section className="portal-layout" aria-labelledby="portal-heading">
+      <div className="login-intro">
+        <p className="eyebrow">READ · PLAY · GROW</p>
+        <h1 id="portal-heading">Welcome to Little Book Club!</h1>
+        <p className="hero-description">Choose your sign-in to open the right reading space.</p>
+        <div className="login-illustration" aria-hidden="true">📚 <span>✦</span></div>
+      </div>
+      {error && <p className="form-message error-message portal-error" role="alert">{error}</p>}
+      <div className="portal-options">
+        <button className="portal-option student-portal" type="button" onClick={() => onSelect('student')}>
+          <span className="portal-icon" aria-hidden="true">🌟</span>
+          <span><strong>Student</strong><small>Sign in with username and PIN</small></span>
+          <span className="portal-arrow" aria-hidden="true">›</span>
+        </button>
+        <button className="portal-option teacher-portal" type="button" onClick={() => onSelect('teacher')}>
+          <span className="portal-icon" aria-hidden="true">📖</span>
+          <span><strong>Teacher</strong><small>Open your classroom dashboard</small></span>
+          <span className="portal-arrow" aria-hidden="true">›</span>
+        </button>
+        <button className="portal-option principal-portal" type="button" onClick={() => onSelect('admin')}>
+          <span className="portal-icon" aria-hidden="true">🏫</span>
+          <span><strong>Principal</strong><small>View school progress</small></span>
+          <span className="portal-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function LoginPanel({ portal, onBack, onSubmit, onSignUp, loading, error, notice }) {
   const [mode, setMode] = useState('login');
   const isSignUp = mode === 'signup';
+  const isPrincipal = portal === 'admin';
+  const portalName = isPrincipal ? 'Principal' : 'Teacher';
 
   function submit(event) {
     if (isSignUp) onSignUp(event);
@@ -35,16 +68,17 @@ function LoginPanel({ onSubmit, onSignUp, loading, error, notice }) {
     <section className="login-layout" aria-labelledby="login-heading">
       <div className="login-intro">
         <p className="eyebrow">READ · PLAY · GROW</p>
-        <h1 id="login-heading">Every word is an adventure!</h1>
+        <h1 id="login-heading">{isPrincipal ? 'Welcome, Principal!' : 'Welcome back, Teacher!'}</h1>
         <p className="hero-description">
-          Sign in to your classroom and celebrate every step in a student’s reading journey.
+          {isPrincipal ? 'Sign in to see reading progress across your school.' : 'Sign in to your classroom and celebrate every step in a student’s reading journey.'}
         </p>
         <div className="login-illustration" aria-hidden="true">📚 <span>✦</span></div>
       </div>
       <form className="login-card" onSubmit={submit}>
-        <span className="form-icon" aria-hidden="true">👋</span>
-        <p className="eyebrow">{isSignUp ? 'TEACHER ACCOUNT' : 'STAFF SIGN IN'}</p>
-        <h2>{isSignUp ? 'Join your classroom!' : 'Welcome back!'}</h2>
+        <button className="back-button" type="button" onClick={onBack} disabled={loading}>← Choose another sign-in</button>
+        <span className="form-icon" aria-hidden="true">{isPrincipal ? '🏫' : '👋'}</span>
+        <p className="eyebrow">{isSignUp ? 'TEACHER ACCOUNT' : `${portalName.toUpperCase()} SIGN IN`}</p>
+        <h2>{isSignUp ? 'Join your classroom!' : `Welcome, ${portalName}!`}</h2>
         <label className="field-label" htmlFor="email">Email address</label>
         <input id="email" name="email" type="email" autoComplete="email" required />
         <label className="field-label" htmlFor="password">Password</label>
@@ -57,18 +91,66 @@ function LoginPanel({ onSubmit, onSignUp, loading, error, notice }) {
         <p className="form-hint">
           {isSignUp
             ? 'New accounts are created with the teacher role at the demo school.'
-            : 'School admin accounts are created by a school administrator.'}
+            : isPrincipal ? 'Principal accounts are created by a trusted school administrator.' : 'Use your teacher email and password.'}
         </p>
-        <button
-          className="text-button"
-          type="button"
-          onClick={() => setMode(isSignUp ? 'login' : 'signup')}
-          disabled={loading}
-        >
-          {isSignUp ? 'Already have an account? Sign in' : 'Need an account? Create account'}
+        {!isPrincipal && (
+          <button
+            className="text-button"
+            type="button"
+            onClick={() => setMode(isSignUp ? 'login' : 'signup')}
+            disabled={loading}
+          >
+            {isSignUp ? 'Already have an account? Sign in' : 'Need an account? Create account'}
+          </button>
+        )}
+      </form>
+    </section>
+  );
+}
+
+function StudentLoginPanel({ onBack, onSubmit, loading, error }) {
+  return (
+    <section className="login-layout" aria-labelledby="student-login-heading">
+      <div className="login-intro">
+        <p className="eyebrow">STUDENT READING SPACE</p>
+        <h1 id="student-login-heading">Ready for a reading adventure?</h1>
+        <p className="hero-description">Ask your teacher for your username and PIN.</p>
+        <div className="login-illustration" aria-hidden="true">🌟 <span>✦</span></div>
+      </div>
+      <form className="login-card" onSubmit={onSubmit}>
+        <button className="back-button" type="button" onClick={onBack} disabled={loading}>← Choose another sign-in</button>
+        <span className="form-icon" aria-hidden="true">🧒</span>
+        <p className="eyebrow">STUDENT SIGN IN</p>
+        <h2>Let’s get started!</h2>
+        <label className="field-label" htmlFor="student-login-username">Username</label>
+        <input id="student-login-username" name="username" type="text" autoComplete="username" autoCapitalize="none" maxLength="20" required />
+        <label className="field-label" htmlFor="student-login-pin">PIN</label>
+        <input id="student-login-pin" name="pin" type="password" inputMode="numeric" autoComplete="current-password" minLength="6" maxLength="12" pattern="[0-9]{6,12}" required />
+        {error && <p className="form-message error-message" role="alert">{error}</p>}
+        <button className="start-button full-width" type="submit" disabled={loading}>
+          {loading ? 'Opening your reading space…' : 'Sign in'}
         </button>
       </form>
     </section>
+  );
+}
+
+function StudentHome({ profile, student, className, onSignOut, signingOut }) {
+  return (
+    <main className="page-shell">
+      <AppHeader session role="student" onSignOut={onSignOut} signingOut={signingOut} />
+      <section className="student-home-card" aria-labelledby="student-home-heading">
+        <span className="student-home-avatar" aria-hidden="true">📚</span>
+        <p className="eyebrow">YOUR READING SPACE</p>
+        <h1 id="student-home-heading">Hello, {student.display_name || profile.display_name}!</h1>
+        <dl className="student-home-details">
+          <div><dt>Username</dt><dd>{student.username}</dd></div>
+          <div><dt>Class</dt><dd>{className}</dd></div>
+        </dl>
+        <p className="student-coming-soon">Reading Quest coming next! 🌱</p>
+      </section>
+      <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
+    </main>
   );
 }
 
@@ -161,8 +243,14 @@ function EmptyState({ children }) {
   return <p className="empty-state">{children}</p>;
 }
 
-function StudentCard({ student, className, latestAttempt, onSaveScore, saving }) {
+function StudentCard({ student, className, latestAttempt, onSaveScore, saving, onStartPractice, onCreateLogin }) {
   const [score, setScore] = useState('');
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginUsername, setLoginUsername] = useState(student.username || '');
+  const [loginPin, setLoginPin] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [loginError, setLoginError] = useState('');
+  const [loginSuccess, setLoginSuccess] = useState(false);
   const latestScore = latestAttempt
     ? Math.round((latestAttempt.correct_count / latestAttempt.question_count) * 100)
     : null;
@@ -173,6 +261,30 @@ function StudentCard({ student, className, latestAttempt, onSaveScore, saving })
     if (Number.isInteger(numericScore) && numericScore >= 0 && numericScore <= 100) {
       onSaveScore(student.id, numericScore);
       setScore('');
+    }
+  }
+
+  async function submitLogin(event) {
+    event.preventDefault();
+    if (!onCreateLogin || loginLoading) return;
+    setLoginLoading(true);
+    setLoginError('');
+    setLoginSuccess(false);
+    try {
+      const result = await onCreateLogin(student.id, loginUsername.trim(), loginPin);
+      setLoginPin('');
+      if (result?.error) {
+        setLoginError(result.error);
+      } else {
+        setLoginUsername(result?.username || loginUsername.trim().toLowerCase());
+        setLoginSuccess(true);
+        setLoginOpen(false);
+      }
+    } catch {
+      setLoginPin('');
+      setLoginError('We could not create this login. Please try again.');
+    } finally {
+      setLoginLoading(false);
     }
   }
 
@@ -213,7 +325,178 @@ function StudentCard({ student, className, latestAttempt, onSaveScore, saving })
           </div>
         </form>
       )}
+      {onStartPractice && (
+        <button className="small-button practice-launch" type="button" onClick={() => onStartPractice(student)}>
+          ▶ Start Practice
+        </button>
+      )}
+      {onCreateLogin && (
+        <div className="student-login-tools">
+          {student.auth_user_id || loginSuccess ? (
+            <p className="student-login-status" role="status">
+              ✓ Login created for <strong>{student.username || loginUsername}</strong>
+            </p>
+          ) : (
+            <button
+              className="small-button create-login-button"
+              type="button"
+              onClick={() => { setLoginOpen((open) => !open); setLoginError(''); }}
+              aria-expanded={loginOpen}
+            >
+              {loginOpen ? 'Cancel' : 'Create Login'}
+            </button>
+          )}
+          {loginOpen && !student.auth_user_id && (
+            <form className="create-login-form" onSubmit={submitLogin}>
+              <p className="form-hint">Choose a username and a 6–12 digit PIN. Keep the PIN private and share it with the student securely.</p>
+              <label className="field-label" htmlFor={`student-username-${student.id}`}>Student username</label>
+              <input
+                id={`student-username-${student.id}`}
+                type="text"
+                autoComplete="off"
+                autoCapitalize="none"
+                minLength="3"
+                maxLength="20"
+                pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,19}"
+                title="Use 3–20 letters, numbers, underscores, or hyphens. Start with a letter or number."
+                required
+                value={loginUsername}
+                onChange={(event) => setLoginUsername(event.target.value)}
+              />
+              <label className="field-label" htmlFor={`student-pin-${student.id}`}>PIN (6–12 digits)</label>
+              <input
+                id={`student-pin-${student.id}`}
+                type="password"
+                inputMode="numeric"
+                autoComplete="new-password"
+                minLength="6"
+                maxLength="12"
+                pattern="[0-9]{6,12}"
+                required
+                value={loginPin}
+                onChange={(event) => setLoginPin(event.target.value)}
+              />
+              {loginError && <p className="form-message error-message" role="alert">{loginError}</p>}
+              <button className="small-button" type="submit" disabled={loginLoading}>
+                {loginLoading ? 'Creating…' : 'Create student login'}
+              </button>
+            </form>
+          )}
+          {loginSuccess && <p className="form-hint" role="status">The student account is ready. Student sign-in will be added in a later step.</p>}
+        </div>
+      )}
     </article>
+  );
+}
+
+const practiceQuestions = [
+  { word: 'happy', prompt: 'Which word means feeling glad?', choices: ['happy', 'sleepy', 'tiny'], answer: 'happy' },
+  { word: 'jump', prompt: 'Which word means to spring up?', choices: ['read', 'jump', 'soft'], answer: 'jump' },
+  { word: 'small', prompt: 'Which word means little in size?', choices: ['small', 'loud', 'kind'], answer: 'small' },
+  { word: 'read', prompt: 'Which word means to look at words in a book?', choices: ['play', 'read', 'walk'], answer: 'read' },
+  { word: 'big', prompt: 'Which word means large in size?', choices: ['big', 'quiet', 'fast'], answer: 'big' },
+];
+
+function StudentPracticeMode({ student, onExit, onSaveAttempt }) {
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [selectedChoice, setSelectedChoice] = useState('');
+  const [correctCount, setCorrectCount] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const [saved, setSaved] = useState(false);
+  const [saveStarted, setSaveStarted] = useState(false);
+  const complete = questionIndex >= practiceQuestions.length;
+  const question = practiceQuestions[questionIndex];
+
+  function hearWord() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(question.word));
+  }
+
+  function chooseAnswer(choice) {
+    if (selectedChoice) return;
+    setSelectedChoice(choice);
+    const nextCorrectCount = correctCount + (choice === question.answer ? 1 : 0);
+    if (choice === question.answer) setCorrectCount(nextCorrectCount);
+  }
+
+  async function continueActivity() {
+    if (questionIndex + 1 < practiceQuestions.length) {
+      setQuestionIndex((index) => index + 1);
+      setSelectedChoice('');
+      return;
+    }
+
+    setQuestionIndex(practiceQuestions.length);
+    if (saveStarted) return;
+    setSaveStarted(true);
+    setSaving(true);
+    const result = await onSaveAttempt(student, correctCount);
+    setSaving(false);
+    if (result) setSaved(true);
+    else setSaveError('Your sticker is ready, but we could not save your score. Ask your teacher for help.');
+  }
+
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+
+  return (
+    <main className="practice-page" aria-label="Student practice">
+      <header className="practice-topbar">
+        <span className="brand"><span className="brand-icon" aria-hidden="true">📚</span> Little Book Club</span>
+        <button className="sign-out-button" type="button" onClick={onExit}>Exit Practice</button>
+      </header>
+      <section className="practice-card" aria-live="polite">
+        <p className="eyebrow">YOUR READING PRACTICE</p>
+        <h1>Hello, {student.display_name}!</h1>
+        {!complete ? (
+          <>
+            <p className="practice-progress">Word {questionIndex + 1} of {practiceQuestions.length} · ⭐ {correctCount} correct</p>
+            <div className="practice-word" aria-label={`The word is ${question.word}`}>{question.word}</div>
+            <button className="hear-word-button" type="button" onClick={hearWord}>🔊 Hear word</button>
+            <h2>{question.prompt}</h2>
+            <div className="practice-choices">
+              {question.choices.map((choice) => {
+                const isChosen = selectedChoice === choice;
+                const isCorrect = selectedChoice && choice === question.answer;
+                return (
+                  <button
+                    key={choice}
+                    className={`practice-choice${isChosen && isCorrect ? ' correct' : ''}${isChosen && !isCorrect ? ' incorrect' : ''}`}
+                    type="button"
+                    onClick={() => chooseAnswer(choice)}
+                    disabled={Boolean(selectedChoice)}
+                  >
+                    {choice}
+                  </button>
+                );
+              })}
+            </div>
+            {selectedChoice && (
+              <>
+                <p className={`practice-feedback ${selectedChoice === question.answer ? 'correct-text' : 'try-again-text'}`} role="status">
+                  {selectedChoice === question.answer ? 'That’s right! Great reading! 🌟' : `Good try! The answer is ${question.answer}.`}
+                </p>
+                <button className="start-button practice-next" type="button" onClick={continueActivity}>
+                  {questionIndex + 1 === practiceQuestions.length ? 'Finish and get sticker' : 'Next word'}
+                </button>
+              </>
+            )}
+          </>
+        ) : (
+          <div className="practice-finished">
+            <div className="sticker-reward" aria-label="You earned a star sticker">🌟</div>
+            <h2>You did it, {student.display_name}!</h2>
+            <p>You got {correctCount} out of {practiceQuestions.length} words right.</p>
+            <p className="earned-sticker">You earned a star sticker! ⭐</p>
+            {saving && <p role="status">Saving your score…</p>}
+            {saved && <p className="correct-text" role="status">Your score is saved. Nice work!</p>}
+            {saveError && <p className="form-message error-message" role="alert">{saveError}</p>}
+            <button className="start-button practice-next" type="button" onClick={onExit}>Back to teacher</button>
+          </div>
+        )}
+      </section>
+    </main>
   );
 }
 
@@ -235,6 +518,11 @@ function App() {
   const [savingClass, setSavingClass] = useState(false);
   const [savingStudent, setSavingStudent] = useState(false);
   const [savingScoreFor, setSavingScoreFor] = useState('');
+  const [practiceStudent, setPracticeStudent] = useState(null);
+  const [loginPortal, setLoginPortal] = useState(null);
+  const [studentHome, setStudentHome] = useState(null);
+  const [authCheckPending, setAuthCheckPending] = useState(false);
+  const [portalBlocked, setPortalBlocked] = useState(false);
 
   useEffect(() => {
     if (!supabase) {
@@ -256,10 +544,41 @@ function App() {
         setProfileError('We could not load your school profile. Please try signing in again.');
         setProfile(null);
       } else if (!data) {
-        setProfileError('This account is not assigned a teacher or school admin role yet. Ask your administrator to finish setup.');
+        setProfileError('This account is not assigned a student, teacher, or principal profile yet. Ask your administrator for help.');
         setProfile(null);
       } else {
+        let nextStudentHome = null;
+        if (data.role === 'student') {
+          const { data: student, error: studentError } = await supabase
+            .from('students')
+            .select('id, display_name, username, class_id, school_id')
+            .eq('auth_user_id', userId)
+            .maybeSingle();
+          if (!active) return;
+          if (studentError || !student || student.school_id !== data.school_id) {
+            setProfileError('This student account is not linked to a student record. Ask your teacher for help.');
+            setProfile(null);
+            setStudentHome(null);
+            setBooting(false);
+            return;
+          }
+          const { data: classroom, error: classError } = await supabase
+            .from('classes')
+            .select('id, name')
+            .eq('id', student.class_id)
+            .maybeSingle();
+          if (!active) return;
+          if (classError || !classroom) {
+            setProfileError('We could not load your class. Ask your teacher for help.');
+            setProfile(null);
+            setStudentHome(null);
+            setBooting(false);
+            return;
+          }
+          nextStudentHome = { student, className: classroom.name };
+        }
         setProfileError('');
+        setStudentHome(nextStudentHome);
         setProfile(data);
       }
       setBooting(false);
@@ -269,6 +588,7 @@ function App() {
       if (!active) return;
       setSession(nextSession);
       setProfile(null);
+      setStudentHome(null);
       setProfileError('');
       setActionError('');
       setActionNotice('');
@@ -301,7 +621,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!supabase || !profile || !session) return undefined;
+    if (!supabase || !profile || !session || profile.role === 'student') return undefined;
     let active = true;
 
     async function loadDashboard() {
@@ -313,7 +633,7 @@ function App() {
         .order('name');
       const studentsQuery = supabase
         .from('students')
-        .select('id, display_name, class_id')
+        .select('id, display_name, class_id, username, auth_user_id')
         .order('display_name');
       const attemptsQuery = supabase
         .from('activity_attempts')
@@ -374,17 +694,103 @@ function App() {
 
   const reloadDashboard = useCallback(() => setDashboardVersion((version) => version + 1), []);
 
-  async function handleLogin(event) {
+  function portalName(role) {
+    return role === 'admin' ? 'Principal' : role === 'student' ? 'Student' : 'Teacher';
+  }
+
+  async function handleLogin(event, expectedRole) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     setLoginLoading(true);
+    setAuthCheckPending(true);
+    setPortalBlocked(false);
     setLoginError('');
     setAuthNotice('');
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(form.get('email')).trim(),
-      password: String(form.get('password')),
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: String(form.get('email')).trim(),
+        password: String(form.get('password')),
+      });
+      if (error) {
+        setLoginError('Sign-in failed. Check your email and password, then try again.');
+      } else if (data.user) {
+        const { data: signedInProfile, error: profileLookupError } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', data.user.id)
+          .maybeSingle();
+        if (profileLookupError || !signedInProfile) {
+          const { error: signOutError } = await supabase.auth.signOut();
+          setLoginError('We could not verify this account. Please contact your school administrator.');
+          if (signOutError) setPortalBlocked(true);
+        } else if (signedInProfile.role !== expectedRole) {
+          const correctPortal = portalName(signedInProfile.role);
+          const { error: signOutError } = await supabase.auth.signOut();
+          setLoginError(`This is a ${correctPortal} account. Please use ${correctPortal} sign-in.`);
+          if (signOutError) setPortalBlocked(true);
+        }
+      } else {
+        setLoginError('Sign-in failed. Check your email and password, then try again.');
+      }
+    } catch {
+      setLoginError('Sign-in could not be completed. Please try again.');
+    } finally {
+      setLoginLoading(false);
+      setAuthCheckPending(false);
+    }
+  }
+
+  async function handleStudentLogin(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const username = String(form.get('username') || '').trim().toLowerCase();
+    const pin = String(form.get('pin') || '');
+    setLoginLoading(true);
+    setLoginError('');
+    setAuthNotice('');
+
+    const { data, error } = await supabase.functions.invoke('student-login', {
+      body: { username, pin },
     });
-    if (error) setLoginError('Sign-in failed. Check your email and password, then try again.');
+    if (error) {
+      const status = error.context?.status;
+      setLoginError(status === 429
+        ? 'Too many tries. Please wait a little, then try again.'
+        : status >= 500
+          ? 'Student sign-in is temporarily unavailable. Please try again soon.'
+          : 'Username or PIN is incorrect. Please try again.');
+      setLoginLoading(false);
+      return;
+    }
+
+    const accessToken = data?.session?.access_token;
+    const refreshToken = data?.session?.refresh_token;
+    if (!accessToken || !refreshToken) {
+      setLoginError('Username or PIN is incorrect. Please try again.');
+      setLoginLoading(false);
+      return;
+    }
+
+    const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+      access_token: accessToken,
+      refresh_token: refreshToken,
+    });
+    if (sessionError) {
+      setLoginError('Username or PIN is incorrect. Please try again.');
+      setLoginLoading(false);
+      return;
+    }
+
+    const userId = sessionData.session?.user?.id;
+    const { data: studentProfile, error: verificationError } = await supabase
+      .from('profiles')
+      .select('id, role')
+      .eq('id', userId)
+      .maybeSingle();
+    if (!userId || verificationError || studentProfile?.role !== 'student') {
+      await supabase.auth.signOut();
+      setLoginError('This account is not set up for Student sign-in. Ask your teacher for help.');
+    }
     setLoginLoading(false);
   }
 
@@ -413,6 +819,11 @@ function App() {
     setSigningOut(true);
     const { error } = await supabase.auth.signOut();
     if (error) setActionError('We could not sign out. Please try again.');
+    else {
+      setLoginPortal(null);
+      setStudentHome(null);
+      setPortalBlocked(false);
+    }
     setSigningOut(false);
   }
 
@@ -463,6 +874,33 @@ function App() {
     }
   }
 
+  async function handleCreateStudentLogin(studentId, username, pin) {
+    const { data, error } = await supabase.functions.invoke('student-account', {
+      body: { studentId, username, pin },
+    });
+
+    if (error) {
+      let message = '';
+      try {
+        const response = error.context;
+        if (response && typeof response.clone === 'function') {
+          const payload = await response.clone().json();
+          if (typeof payload?.error === 'string') message = payload.error;
+        }
+      } catch {
+        // Keep the fallback message if the function response was not JSON.
+      }
+      if (!message && error.context?.status === 409) {
+        message = 'That username is already in use. Choose another one.';
+      }
+      return { error: message || 'We could not create this login. Please try again.' };
+    }
+    if (typeof data?.error === 'string') return { error: data.error };
+
+    reloadDashboard();
+    return { username: data?.username || username };
+  }
+
   async function handleSaveScore(studentId, score) {
     if (!profile || !session) return;
     setSavingScoreFor(studentId);
@@ -483,6 +921,20 @@ function App() {
     }
   }
 
+  async function handleSavePracticeAttempt(student, correctCount) {
+    if (!profile || !session) return false;
+    const { error } = await supabase.from('activity_attempts').insert({
+      school_id: profile.school_id,
+      student_id: student.id,
+      recorded_by: session.user.id,
+      correct_count: correctCount,
+      question_count: practiceQuestions.length,
+    });
+    if (error) return false;
+    reloadDashboard();
+    return true;
+  }
+
   if (!supabase) {
     return (
       <main className="page-shell">
@@ -495,7 +947,7 @@ function App() {
     );
   }
 
-  if (booting) {
+  if (booting || authCheckPending) {
     return <main className="page-shell"><AppHeader session={session} /><p className="loading-state">Opening your reading space…</p></main>;
   }
 
@@ -503,8 +955,45 @@ function App() {
     return (
       <main className="page-shell">
         <AppHeader />
-        <LoginPanel onSubmit={handleLogin} onSignUp={handleSignUp} loading={loginLoading} error={loginError || profileError} notice={authNotice} />
+        {!loginPortal ? (
+          <PortalPicker
+            error={loginError}
+            onSelect={(portal) => { setLoginPortal(portal); setLoginError(''); setAuthNotice(''); }}
+          />
+        ) : loginPortal === 'student' ? (
+          <StudentLoginPanel
+            onBack={() => setLoginPortal(null)}
+            onSubmit={handleStudentLogin}
+            loading={loginLoading}
+            error={loginError || profileError}
+          />
+        ) : (
+          <LoginPanel
+            portal={loginPortal}
+            onBack={() => setLoginPortal(null)}
+            onSubmit={(event) => handleLogin(event, loginPortal)}
+            onSignUp={handleSignUp}
+            loading={loginLoading}
+            error={loginError || profileError}
+            notice={authNotice}
+          />
+        )}
         <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
+      </main>
+    );
+  }
+
+  if (portalBlocked) {
+    return (
+      <main className="page-shell">
+        <AppHeader session={session} onSignOut={handleSignOut} signingOut={signingOut} />
+        <section className="notice-panel" role="alert">
+          <h1>Use the correct sign-in</h1>
+          <p>{loginError || 'We could not close this session. Sign out before choosing another portal.'}</p>
+          <button className="start-button" type="button" onClick={handleSignOut} disabled={signingOut}>
+            {signingOut ? 'Signing out…' : 'Sign out'}
+          </button>
+        </section>
       </main>
     );
   }
@@ -519,12 +1008,34 @@ function App() {
           <p>{profileError || 'This account needs a school role before it can open a dashboard.'}</p>
           <p className="form-hint">A trusted administrator must assign the teacher or admin role in Supabase.</p>
         </section>
-        <SiteAssistant />
       </main>
     );
   }
 
   const isAdmin = profile.role === 'admin';
+  if (profile.role === 'student') {
+    if (!studentHome) {
+      return <main className="page-shell"><AppHeader session={session} role="student" onSignOut={handleSignOut} signingOut={signingOut} /><p className="loading-state">Opening your reading space…</p></main>;
+    }
+    return (
+      <StudentHome
+        profile={profile}
+        student={studentHome.student}
+        className={studentHome.className}
+        onSignOut={handleSignOut}
+        signingOut={signingOut}
+      />
+    );
+  }
+  if (practiceStudent && !isAdmin) {
+    return (
+      <StudentPracticeMode
+        student={practiceStudent}
+        onExit={() => setPracticeStudent(null)}
+        onSaveAttempt={handleSavePracticeAttempt}
+      />
+    );
+  }
   const classAverages = dashboard.classes.map((classroom) => {
     const classStudents = dashboard.students.filter((student) => student.class_id === classroom.id);
     const scores = classStudents
@@ -661,6 +1172,8 @@ function App() {
                       latestAttempt={latestAttemptByStudent.get(student.id)}
                       onSaveScore={handleSaveScore}
                       saving={savingScoreFor === student.id}
+                      onStartPractice={setPracticeStudent}
+                      onCreateLogin={handleCreateStudentLogin}
                     />
                   ))}
                 </div>
