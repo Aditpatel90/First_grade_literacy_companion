@@ -204,6 +204,17 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [ ] Verify student login, teacher class access, admin drill-down, AI Site Assistant behavior, and RLS on the deployed site.
 - [ ] Complete the final walkthrough and submission documentation.
 
+### Peer feedback — student and classroom names (complete)
+
+- [x] Apply the fictional student display-name migration and verify student login and saved Reading Quest progress still work (user-confirmed).
+- [x] Add `supabase/migrations/20261116010000_literacy_class_names.sql` to rename Demo School `Class 1` and `Class 2` to `Reading Rockets` and `Literacy Explorers`, preserving class IDs and their linked records.
+- [x] Make the Teacher's new-class placeholder a literacy-themed name.
+- [x] Make Principal class cards show `0 students · No students enrolled yet` and show `No students enrolled yet.` when opening an empty class.
+- [x] Apply the class-name migration and verify the Teacher and Principal dashboards show the renamed classes (user-confirmed).
+- [x] Verify `Room 1` was removed when unused or clearly showed zero students when retained (user-confirmed).
+- [x] Verify Student, Teacher, and Principal views, including saved Forest/Ocean progress and the Principal drill-down (user-confirmed).
+- [x] Run the unit suite (2 tests passed) and production build.
+
 ## Existing project work
 
 - [x] React/Vite app and GitHub Pages `main` / `docs` deployment.

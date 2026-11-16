@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from './lib/supabase.js';
+import { buildTeacherActivityProgress } from './lib/teacherProgress.js';
 
 function AppHeader({ session, role, onSignOut, signingOut }) {
   return (
@@ -824,25 +825,21 @@ function averageAttemptScore(attempts) {
 function TeacherStudentProgress({ student, className, attempts, activities }) {
   const activityIds = readingQuestActivityIds;
   const questAttempts = attempts.filter((attempt) => activityIds.includes(attempt.activity_id));
-  const latestByActivity = new Map();
-  const starsByActivity = new Map();
-  for (const attempt of questAttempts) {
-    starsByActivity.set(attempt.activity_id, (starsByActivity.get(attempt.activity_id) ?? 0) + attempt.correct_count);
-    const current = latestByActivity.get(attempt.activity_id);
-    if (!current || new Date(attempt.completed_at) > new Date(current.completed_at)) {
-      latestByActivity.set(attempt.activity_id, attempt);
-    }
-  }
-  const latestAttempts = [...latestByActivity.values()];
-  const overallAverage = averageAttemptScore(latestAttempts);
-  const totalStars = questAttempts.reduce((total, attempt) => total + attempt.correct_count, 0);
   const sections = [
     { title: 'Phonics / Whispering Forest', levels: whisperingForestLevels, prefix: 'Whispering Forest:' },
     { title: 'Vocabulary / Word Ocean', levels: wordOceanLevels, prefix: 'Word Ocean:' },
   ];
-  const completedCount = latestByActivity.size;
-  const completedForestCount = whisperingForestLevels.filter((level) => latestByActivity.has(level.id)).length;
-  const completedOceanCount = wordOceanLevels.filter((level) => latestByActivity.has(level.id)).length;
+  const orderedActivities = sections
+    .flatMap((section) => section.levels.map((level) => activities.find((item) => item.id === level.id)))
+    .filter(Boolean);
+  const activityProgress = buildTeacherActivityProgress(orderedActivities, questAttempts);
+  const progressByActivityId = new Map(activityProgress.map((item) => [item.activity.id, item]));
+  const latestAttempts = activityProgress.map((item) => item.latestAttempt).filter(Boolean);
+  const overallAverage = averageAttemptScore(latestAttempts);
+  const totalStars = activityProgress.reduce((total, item) => total + item.starsEarned, 0);
+  const completedCount = activityProgress.filter((item) => item.completed).length;
+  const completedForestCount = whisperingForestLevels.filter((level) => progressByActivityId.get(level.id)?.completed).length;
+  const completedOceanCount = wordOceanLevels.filter((level) => progressByActivityId.get(level.id)?.completed).length;
   const currentQuestProgress = completedForestCount < whisperingForestLevels.length
     ? `Whispering Forest · ${completedForestCount} of ${whisperingForestLevels.length} activities`
     : completedOceanCount < wordOceanLevels.length
@@ -853,9 +850,9 @@ function TeacherStudentProgress({ student, className, attempts, activities }) {
     return `${attempt.correct_count} / ${attempt.question_count} · ${scorePercent(attempt)}%`;
   }
 
-  function completionDate(attempt) {
-    if (!attempt?.completed_at) return 'Not completed yet';
-    return new Date(attempt.completed_at).toLocaleDateString();
+  function completionDate(activityProgressRow) {
+    if (!activityProgressRow?.completionDate) return 'Not completed yet';
+    return new Date(activityProgressRow.completionDate).toLocaleDateString();
   }
 
   return (
@@ -877,18 +874,18 @@ function TeacherStudentProgress({ student, className, attempts, activities }) {
           <div className="teacher-activity-heading"><p className="eyebrow">LITERACY PROGRESS</p><h3>{section.title}</h3></div>
           <div className="teacher-activity-list">
             {section.levels.map((level) => {
-              const activity = activities.find((item) => item.id === level.id);
-              if (!activity) return null;
-              const latest = latestByActivity.get(activity.id) ?? null;
+              const activityProgressRow = progressByActivityId.get(level.id);
+              if (!activityProgressRow) return null;
+              const { activity, latestAttempt: latest } = activityProgressRow;
               const displayTitle = activity.title
                 .replace(new RegExp(`^${section.prefix}\\s*`, 'i'), '')
                 .replace(/^Level \d+\s*-\s*/i, '');
               return (
                 <article className="teacher-activity-row" key={activity.id}>
-                  <div className="teacher-activity-name"><strong>{displayTitle}</strong><small>{latest ? 'Completed' : 'Not completed yet'}</small></div>
+                  <div className="teacher-activity-name"><strong>{displayTitle}</strong><small>{activityProgressRow.completed ? 'Completed' : 'Not completed yet'}</small></div>
                   <div><span className="teacher-activity-label">Latest score</span><strong>{latest ? activityScore(latest) : '—'}</strong></div>
-                  <div><span className="teacher-activity-label">Stars earned</span><strong>{latest ? `⭐ ${starsByActivity.get(activity.id)}` : '—'}</strong></div>
-                  <div><span className="teacher-activity-label">Most recent completion</span><strong className="teacher-activity-date">{completionDate(latest)}</strong></div>
+                  <div><span className="teacher-activity-label">Stars earned</span><strong>{latest ? `⭐ ${activityProgressRow.starsEarned}` : '—'}</strong></div>
+                  <div><span className="teacher-activity-label">Most recent completion</span><strong className="teacher-activity-date">{completionDate(activityProgressRow)}</strong></div>
                 </article>
               );
             })}
@@ -1118,7 +1115,7 @@ function PrincipalDashboard({ dashboard, latestAttemptByStudent }) {
                     <span className="principal-directory-icon class-directory-icon" aria-hidden="true">🏫</span>
                     <span className="principal-directory-main">
                       <strong>{classroom.name}</strong>
-                      <small>{students.length} student{students.length === 1 ? '' : 's'}</small>
+                      <small>{students.length === 0 ? '0 students · No students enrolled yet' : `${students.length} student${students.length === 1 ? '' : 's'}`}</small>
                     </span>
                     <span className="principal-directory-score">{average === null ? '—' : `${average}%`}</span>
                     <span className="principal-directory-arrow" aria-hidden="true">›</span>
@@ -1146,7 +1143,7 @@ function PrincipalDashboard({ dashboard, latestAttemptByStudent }) {
                 );
               })}
             </div>
-          ) : <EmptyState>No students are in this class yet.</EmptyState>}
+          ) : <EmptyState>No students enrolled yet.</EmptyState>}
         </div>
       ) : (
         <div className="principal-student-detail">
@@ -1892,7 +1889,7 @@ function App() {
               <h2>Add a demo class</h2>
               <label className="field-label" htmlFor="class-name">Class name</label>
               <div className="inline-form-row">
-                <input id="class-name" name="className" type="text" maxLength="80" placeholder="Room 1" required />
+                <input id="class-name" name="className" type="text" maxLength="80" placeholder="Reading Rockets" required />
                 <button className="small-button" type="submit" disabled={savingClass}>
                   {savingClass ? 'Adding…' : 'Add class'}
                 </button>
