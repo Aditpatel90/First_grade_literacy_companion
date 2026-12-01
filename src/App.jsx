@@ -630,7 +630,7 @@ function SiteAssistant() {
             </button>
           </header>
           <div className="assistant-content" aria-live="polite" aria-busy={loading}>
-            <p className="assistant-welcome">Ask me how to use the First Grade Literacy Companion.</p>
+            <p className="assistant-welcome">AI-powered website help. This assistant can explain how to use the site, but it cannot change student records or account data. AI responses may be incorrect, so important information should be verified.</p>
             {question && <p className="assistant-question"><strong>You asked</strong><br />{question}</p>}
             {loading && <p className="assistant-loading" role="status">Thinking…</p>}
             {answer && <p className="assistant-answer"><strong>Site Assistant</strong><br />{answer}</p>}
@@ -825,6 +825,71 @@ function averageAttemptScore(attempts) {
   return totals.questions ? Math.round((totals.correct / totals.questions) * 100) : null;
 }
 
+function StudentProgressCoach({ studentId }) {
+  const [question, setQuestion] = useState('');
+  const [askedQuestion, setAskedQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function askCoach(event) {
+    event.preventDefault();
+    const trimmedQuestion = question.trim();
+    if (!trimmedQuestion || loading) return;
+
+    setAskedQuestion(trimmedQuestion);
+    setAnswer('');
+    setError('');
+    setLoading(true);
+    try {
+      const { data, error: functionError } = await supabase.functions.invoke('student-progress-coach', {
+        body: { studentId, question: trimmedQuestion },
+      });
+      if (functionError || typeof data?.answer !== 'string') {
+        throw new Error('Progress coach request failed');
+      }
+      setAnswer(data.answer);
+    } catch {
+      setError('I couldn’t get a progress suggestion just now. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="panel student-progress-coach" aria-labelledby="student-progress-coach-heading">
+      <div className="student-progress-coach-heading">
+        <p className="eyebrow">TEACHER SUPPORT</p>
+        <h3 id="student-progress-coach-heading">AI Student Progress Coach</h3>
+        <p>Ask for a practice idea based on this student’s saved Forest and Word Ocean results.</p>
+        <p className="form-hint">AI-generated suggestion. This coach uses the student’s saved Reading Quest results. It may miss important context and should not replace teacher judgment.</p>
+      </div>
+      <div className="student-progress-coach-response" aria-live="polite" aria-busy={loading}>
+        {askedQuestion && <p className="student-progress-coach-question"><strong>You asked</strong><br />{askedQuestion}</p>}
+        {loading && <p className="student-progress-coach-loading" role="status">Looking at the saved Reading Quest scores…</p>}
+        {answer && <p className="student-progress-coach-answer"><strong>Progress Coach</strong><br />{answer}</p>}
+        {error && <p className="form-message error-message" role="alert">{error}</p>}
+      </div>
+      <form className="student-progress-coach-form" onSubmit={askCoach}>
+        <label className="sr-only" htmlFor="student-progress-coach-question">Ask about this student’s progress</label>
+        <textarea
+          id="student-progress-coach-question"
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          maxLength={500}
+          rows={3}
+          placeholder="What should this student practice next?"
+          required
+          disabled={loading}
+        />
+        <button className="small-button" type="submit" disabled={loading || !question.trim()}>
+          {loading ? 'Thinking…' : 'Ask AI'}
+        </button>
+      </form>
+    </section>
+  );
+}
+
 function TeacherStudentProgress({ student, className, attempts, activities }) {
   const activityIds = readingQuestActivityIds;
   const questAttempts = attempts.filter((attempt) => activityIds.includes(attempt.activity_id));
@@ -895,6 +960,7 @@ function TeacherStudentProgress({ student, className, attempts, activities }) {
           </div>
         </section>
       ))}
+      <StudentProgressCoach studentId={student.id} />
     </div>
   );
 }

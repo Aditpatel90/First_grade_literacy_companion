@@ -327,6 +327,22 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
 .teacher-activity-name small { margin-top: 5px; color: var(--muted); font-size: 11px; }
 .teacher-activity-label { margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 700; }
 .teacher-activity-date { font-size: 12px !important; font-weight: 700; }
+.student-progress-coach { padding: 20px; background: linear-gradient(135deg, #f4f6ec, #fffefa 75%); }
+.student-progress-coach-heading h3 { margin: 0; color: #315e4b; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; }
+.student-progress-coach-heading .eyebrow { margin-bottom: 5px; }
+.student-progress-coach-heading > p:last-child { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.student-progress-coach-response { display: grid; gap: 9px; margin-top: 14px; }
+.student-progress-coach-response:empty { display: none; }
+.student-progress-coach-response > p { margin: 0; padding: 11px 13px; border-radius: 12px; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.student-progress-coach-question { justify-self: end; background: #e1eff1; }
+.student-progress-coach-answer, .student-progress-coach-loading { justify-self: start; background: #f3f2e9; }
+.student-progress-coach-loading { color: var(--muted); }
+.student-progress-coach-response .form-message { margin: 0; }
+.student-progress-coach-form { display: flex; align-items: end; gap: 10px; margin-top: 14px; }
+.student-progress-coach-form textarea { width: 100%; min-width: 0; min-height: 74px; resize: vertical; padding: 11px 12px; border: 1px solid #dce3d8; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; }
+.student-progress-coach-form textarea:focus { border-color: #678b71; outline: 3px solid #d7e7d7; }
+.student-progress-coach-form button { min-height: 45px; }
+.student-progress-coach-form button:disabled { cursor: wait; opacity: .65; }
 .panel { border: 1px solid #ece7db; border-radius: 18px; background: #fffefa; }
 .form-panel { padding: 21px; }
 .form-panel h2, .panel-block h2 { margin: 0; color: var(--ink); font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; }
@@ -457,6 +473,9 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
   .teacher-class-card { grid-template-columns: 42px minmax(0, 1fr) auto 12px; gap: 9px; padding: 12px; }
   .teacher-class-icon { width: 40px; height: 40px; }
   .teacher-activity-section { padding: 16px; }
+  .student-progress-coach { padding: 16px; }
+  .student-progress-coach-form { align-items: stretch; flex-direction: column; }
+  .student-progress-coach-form button { align-self: flex-end; }
   .principal-directory-grid { grid-template-columns: 1fr; }
   .principal-directory-card { grid-template-columns: 42px minmax(0, 1fr) auto 12px; gap: 9px; padding: 12px; }
   .principal-directory-icon { width: 40px; height: 40px; }

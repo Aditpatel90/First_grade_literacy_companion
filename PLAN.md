@@ -146,6 +146,21 @@ The app should expose clearly separated staff and student entry points (or an ex
 - [x] Use the most recent attempt per activity in the main progress list so retries do not duplicate activities.
 - [x] Test the Teacher class → student flow, saved Forest/Ocean progress, unfinished activities, multiple attempts, and latest-attempt score selection with a teacher account (user-confirmed).
 
+#### Teacher attempt mutation RLS hardening (migration created; apply/test pending)
+
+- [x] Tighten teacher attempt update/delete policies so both the existing attempt (for update) and resulting attempt must belong to a student currently in a class owned by that teacher.
+- [x] Add `supabase/migrations/20261130000000_scope_teacher_attempt_mutations.sql` and keep the matching baseline policies in `supabase/setup.sql` consistent.
+- [x] Preserve existing admin/student policies; this change adds no admin or student attempt mutation policy.
+- [ ] Apply the migration and verify own-class update/delete succeeds while another teacher's class is denied; confirm admin/student behavior remains unchanged.
+
+#### AI Student Progress Coach (implementation ready; deploy/test pending)
+
+- [x] Add a teacher-only coach panel to the Teacher student-progress page with a question field, Ask AI button, loading state, answer, and friendly error state.
+- [x] Add `supabase/functions/student-progress-coach/index.ts`; it verifies the signed-in teacher and class ownership, then retrieves the latest attempt for each existing Forest and Word Ocean activity through the teacher's RLS-scoped session.
+- [x] Send only the teacher's question and latest activity score/date summaries to REALLMS using the existing server-side `VLLM_*` secrets; do not expose provider credentials in React.
+- [x] Reuse the existing `students`, `classes`, `activities`, and `activity_attempts` tables; no migration or MCP is needed.
+- [ ] Deploy `student-progress-coach` with JWT verification enabled and test relevant-data answers, no-data behavior, invalid-role rejection, and cross-class denial.
+
 #### Remaining role reporting work
 
 - [ ] Add literacy-skill tags and skill-level summaries for Phonics, Vocabulary, Spelling, Reading, and Comprehension.
