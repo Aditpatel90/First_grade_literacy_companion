@@ -23,6 +23,8 @@ Teachers manage only their own classes and students. School administrators can v
 
 See [PLAN.md](PLAN.md) for the proposed architecture, data tables, permission boundaries, and development phases.
 
+See [WCAG.md](WCAG.md) for an AI-assisted source-code review of potential WCAG Level A accessibility issues.
+
 ## Local setup
 
 Install dependencies with `npm install` and start the app with `npm run dev`. The Supabase client reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from `.env.local`, which must not be committed. `.env.example` contains placeholder variable names only.

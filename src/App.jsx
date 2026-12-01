@@ -4,28 +4,31 @@ import { buildTeacherActivityProgress } from './lib/teacherProgress.js';
 
 function AppHeader({ session, role, onSignOut, signingOut }) {
   return (
-    <header className="topbar">
-      <a className="brand" href="#home" aria-label="First Grade Literacy Companion home">
-        <span className="brand-icon" aria-hidden="true">📚</span>
-        <span>Little Book Club</span>
-      </a>
-      {session ? (
-        <div className="account-actions">
-          {role && <span className="welcome-pill">{role === 'admin' ? 'Principal' : role === 'student' ? 'Student' : 'Teacher'}</span>}
-          <button className="sign-out-button" type="button" onClick={onSignOut} disabled={signingOut}>
-            {signingOut ? 'Signing out…' : 'Sign out'}
-          </button>
-        </div>
-      ) : (
-        <span className="welcome-pill">A happy place to learn</span>
-      )}
-    </header>
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="First Grade Literacy Companion home">
+          <span className="brand-icon" aria-hidden="true">📚</span>
+          <span>Little Book Club</span>
+        </a>
+        {session ? (
+          <div className="account-actions">
+            {role && <span className="welcome-pill">{role === 'admin' ? 'Principal' : role === 'student' ? 'Student' : 'Teacher'}</span>}
+            <button className="sign-out-button" type="button" onClick={onSignOut} disabled={signingOut}>
+              {signingOut ? 'Signing out…' : 'Sign out'}
+            </button>
+          </div>
+        ) : (
+          <span className="welcome-pill">A happy place to learn</span>
+        )}
+      </header>
+    </>
   );
 }
 
 function PortalPicker({ onSelect, error }) {
   return (
-    <section className="portal-layout" aria-labelledby="portal-heading">
+    <section className="portal-layout skip-target" id="main-content" tabIndex={-1} aria-labelledby="portal-heading">
       <div className="login-intro">
         <p className="eyebrow">READ · PLAY · GROW</p>
         <h1 id="portal-heading">Welcome to Little Book Club!</h1>
@@ -66,7 +69,7 @@ function LoginPanel({ portal, onBack, onSubmit, onSignUp, loading, error, notice
   }
 
   return (
-    <section className="login-layout" aria-labelledby="login-heading">
+    <section className="login-layout skip-target" id="main-content" tabIndex={-1} aria-labelledby="login-heading">
       <div className="login-intro">
         <p className="eyebrow">READ · PLAY · GROW</p>
         <h1 id="login-heading">{isPrincipal ? 'Welcome, Principal!' : 'Welcome back, Teacher!'}</h1>
@@ -111,7 +114,7 @@ function LoginPanel({ portal, onBack, onSubmit, onSignUp, loading, error, notice
 
 function StudentLoginPanel({ onBack, onSubmit, loading, error }) {
   return (
-    <section className="login-layout" aria-labelledby="student-login-heading">
+    <section className="login-layout skip-target" id="main-content" tabIndex={-1} aria-labelledby="student-login-heading">
       <div className="login-intro">
         <p className="eyebrow">STUDENT READING SPACE</p>
         <h1 id="student-login-heading">Ready for a reading adventure?</h1>
@@ -492,7 +495,7 @@ function ReadingQuestHome({ profile, student, className, questAttempts, onSaveAt
     <main className="reading-quest-page">
       <div className="page-shell">
         <AppHeader session role="student" onSignOut={onSignOut} signingOut={signingOut} />
-        <section className="quest-welcome" aria-label="Student profile and rewards">
+        <section className="quest-welcome skip-target" id="main-content" tabIndex={-1} aria-label="Student profile and rewards">
           <div className="quest-player">
             <span className="quest-player-avatar" aria-hidden="true">{student.avatar || '🧒'}</span>
             <div><p className="eyebrow">READY, READER?</p><h1>{student.display_name || profile.display_name}’s Reading Quest</h1><p>{className}</p></div>
@@ -1228,11 +1231,12 @@ function StudentPracticeMode({ student, onExit, onSaveAttempt }) {
 
   return (
     <main className="practice-page" aria-label="Student practice">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="practice-topbar">
         <span className="brand"><span className="brand-icon" aria-hidden="true">📚</span> Little Book Club</span>
         <button className="sign-out-button" type="button" onClick={onExit}>Exit Practice</button>
       </header>
-      <section className="practice-card" aria-live="polite">
+      <section className="practice-card skip-target" id="main-content" tabIndex={-1} aria-live="polite">
         <p className="eyebrow">YOUR READING PRACTICE</p>
         <h1>Hello, {student.display_name}!</h1>
         {!complete ? (
@@ -1758,7 +1762,7 @@ function App() {
     return (
       <main className="page-shell">
         <AppHeader />
-        <section className="notice-panel" role="alert">
+        <section className="notice-panel skip-target" id="main-content" tabIndex={-1} role="alert">
           <h1>Supabase setup needed</h1>
           <p>Add the project URL and anon key to your local environment file, then restart Vite.</p>
         </section>
@@ -1767,7 +1771,7 @@ function App() {
   }
 
   if (booting || authCheckPending) {
-    return <main className="page-shell"><AppHeader session={session} /><p className="loading-state">Opening your reading space…</p></main>;
+    return <main className="page-shell"><AppHeader session={session} /><p className="loading-state skip-target" id="main-content" tabIndex={-1}>Opening your reading space…</p></main>;
   }
 
   if (!session) {
@@ -1806,7 +1810,7 @@ function App() {
     return (
       <main className="page-shell">
         <AppHeader session={session} onSignOut={handleSignOut} signingOut={signingOut} />
-        <section className="notice-panel" role="alert">
+        <section className="notice-panel skip-target" id="main-content" tabIndex={-1} role="alert">
           <h1>Use the correct sign-in</h1>
           <p>{loginError || 'We could not close this session. Sign out before choosing another portal.'}</p>
           <button className="start-button" type="button" onClick={handleSignOut} disabled={signingOut}>
@@ -1821,7 +1825,7 @@ function App() {
     return (
       <main className="page-shell">
         <AppHeader session={session} onSignOut={handleSignOut} signingOut={signingOut} />
-        <section className="notice-panel" role="status">
+        <section className="notice-panel skip-target" id="main-content" tabIndex={-1} role="status">
           <span className="form-icon" aria-hidden="true">🪴</span>
           <h1>One more setup step</h1>
           <p>{profileError || 'This account needs a school role before it can open a dashboard.'}</p>
@@ -1834,7 +1838,7 @@ function App() {
   const isAdmin = profile.role === 'admin';
   if (profile.role === 'student') {
     if (!studentHome) {
-      return <main className="page-shell"><AppHeader session={session} role="student" onSignOut={handleSignOut} signingOut={signingOut} /><p className="loading-state">Opening your reading space…</p></main>;
+      return <main className="page-shell"><AppHeader session={session} role="student" onSignOut={handleSignOut} signingOut={signingOut} /><p className="loading-state skip-target" id="main-content" tabIndex={-1}>Opening your reading space…</p></main>;
     }
     return (
       <ReadingQuestHome
@@ -1860,7 +1864,7 @@ function App() {
   return (
     <main className="page-shell">
       <AppHeader session={session} role={profile.role} onSignOut={handleSignOut} signingOut={signingOut} />
-      <section className="dashboard-hero" aria-labelledby="dashboard-heading">
+      <section className="dashboard-hero skip-target" id="main-content" tabIndex={-1} aria-labelledby="dashboard-heading">
         <div>
           <p className="eyebrow">{isAdmin ? 'SCHOOL OVERVIEW' : 'YOUR READING ROOM'}</p>
           <h1 id="dashboard-heading">{isAdmin ? 'A school full of readers!' : `Welcome, ${profile.display_name}!`}</h1>
