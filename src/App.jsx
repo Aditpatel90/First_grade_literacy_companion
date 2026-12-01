@@ -806,7 +806,7 @@ function StudentCard({ student, className, latestAttempt, onSaveScore, saving, o
               </button>
             </form>
           )}
-          {loginSuccess && <p className="form-hint" role="status">The student account is ready. Student sign-in will be added in a later step.</p>}
+          {loginSuccess && <p className="form-hint" role="status">The student can now sign in with this username and PIN.</p>}
         </div>
       )}
     </article>
@@ -1664,21 +1664,36 @@ function App() {
     const form = new FormData(formElement);
     const displayName = String(form.get('displayName')).trim();
     const classId = String(form.get('classId'));
+    const username = String(form.get('username')).trim().toLowerCase();
+    const pin = String(form.get('pin'));
     if (!displayName || !classId || !profile) return;
     setSavingStudent(true);
     setActionError('');
     setActionNotice('');
-    const { error } = await supabase.from('students').insert({
+    const { data: student, error } = await supabase.from('students').insert({
       display_name: displayName,
       class_id: classId,
       school_id: profile.school_id,
-    });
+    }).select('id').single();
+    if (error || !student) {
+      setSavingStudent(false);
+      setActionError('We could not save the student. Check your class and database setup, then try again.');
+      return;
+    }
+
+    let loginResult;
+    try {
+      loginResult = await handleCreateStudentLogin(student.id, username, pin);
+    } catch {
+      loginResult = { error: 'The account service did not confirm the result. Check the student card before retrying.' };
+    }
     setSavingStudent(false);
-    if (error) setActionError('We could not save the demo student. Check your database setup and try again.');
-    else {
-      formElement.reset();
-      setActionNotice('Your demo student was added.');
+    formElement.reset();
+    if (loginResult.error) {
+      setActionError(`${displayName} was added, but we could not confirm the login: ${loginResult.error} Check the student card below; only choose Create Login if it does not already show an account.`);
       reloadDashboard();
+    } else {
+      setActionNotice(`${displayName} and the student login were created successfully.`);
     }
   }
 
@@ -1902,7 +1917,7 @@ function App() {
 
             <form className="panel form-panel" onSubmit={handleCreateStudent}>
               <p className="eyebrow">FICTIONAL DATA ONLY</p>
-              <h2>Add a demo student</h2>
+              <h2>Create student account</h2>
               <label className="field-label" htmlFor="student-name">Student display name</label>
               <input id="student-name" name="displayName" type="text" maxLength="60" placeholder="Reader One" required />
               <label className="field-label" htmlFor="student-class">Class</label>
@@ -1910,8 +1925,34 @@ function App() {
                 <option value="" disabled>{dashboard.classes.length ? 'Choose a class' : 'Add a class first'}</option>
                 {dashboard.classes.map((classroom) => <option key={classroom.id} value={classroom.id}>{classroom.name}</option>)}
               </select>
+              <label className="field-label" htmlFor="new-student-username">Student username</label>
+              <input
+                id="new-student-username"
+                name="username"
+                type="text"
+                autoComplete="off"
+                autoCapitalize="none"
+                minLength="3"
+                maxLength="20"
+                pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,19}"
+                title="Use 3–20 letters, numbers, underscores, or hyphens. Start with a letter or number."
+                required
+              />
+              <label className="field-label" htmlFor="new-student-pin">PIN (6–12 digits)</label>
+              <input
+                id="new-student-pin"
+                name="pin"
+                type="password"
+                inputMode="numeric"
+                autoComplete="new-password"
+                minLength="6"
+                maxLength="12"
+                pattern="[0-9]{6,12}"
+                required
+              />
+              <p className="form-hint">The PIN is sent securely to the account service and is not saved in the student record.</p>
               <button className="small-button" type="submit" disabled={savingStudent || !dashboard.classes.length}>
-                {savingStudent ? 'Adding…' : 'Add student'}
+                {savingStudent ? 'Creating account…' : 'Create student account'}
               </button>
             </form>
           </div>

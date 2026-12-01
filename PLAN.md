@@ -154,6 +154,7 @@ The app should expose clearly separated staff and student entry points (or an ex
 ### Phase 4 — Student account management
 
 - [x] Let teachers create student accounts only for students in their own classes.
+- [x] Combine student display name, class, username, and PIN into one Teacher dashboard submission; create the student row under existing RLS, then use `student-account` for server-validated Auth creation/linking. If the account result cannot be confirmed, keep the row visible and guide the teacher to check the student card before retrying (user-tested).
 - [ ] Add teacher-managed username/PIN reset and clear account status feedback.
 - [ ] Avoid displaying or retrieving a student's PIN after creation/reset.
 
