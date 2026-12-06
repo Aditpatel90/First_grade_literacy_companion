@@ -59,6 +59,54 @@ const activities: Record<string, { answerChoices: string[][]; correctAnswers: st
     answerChoices: [["here", "hear", "heer"], ["write", "right", "rite"], ["whale", "wail", "wale"], ["boet", "boat", "bote"], ["bred", "bread", "bredd"]],
     correctAnswers: ["hear", "write", "whale", "boat", "bread"],
   },
+  "7a8e0001-2026-4a00-9000-000000000001": {
+    answerChoices: [["Mila", "Mr. Lee", "the tomatoes"], ["at a library", "at a bookstore", "at Ben’s school"], ["on a snowy hill", "at an ice rink", "in a warm house"], ["calmer", "sleepier", "lonelier"], ["at the beach", "in a desert", "at a playground"]],
+    correctAnswers: ["Mila", "at a library", "on a snowy hill", "calmer", "at the beach"],
+  },
+  "7a8e0002-2026-4a00-9000-000000000002": {
+    answerChoices: [["rinsed an apple", "filled his bottle", "started the hike"], ["the children watered them", "the children picked flowers", "the children emptied the cups"], ["set out cups and fruit", "shared a snack", "packed the blanket away"], ["put them in a folder", "counted them at the door", "ran after the gust"], ["Lena brought muffins to the neighbors", "Lena mixed the ingredients", "Lena found the recipe card"]],
+    correctAnswers: ["rinsed an apple", "the children watered them", "set out cups and fruit", "put them in a folder", "Lena brought muffins to the neighbors"],
+  },
+  "7a8e0003-2026-4a00-9000-000000000003": {
+    answerChoices: [["rain was about to fall", "the picnic was all finished", "they heard the dinner bell"], ["it shivered and tucked in its paws", "it curled up near a heater", "it was beside an open door"], ["Owen gave it more room and string", "the trees pulled it upward", "the grass stopped moving"], ["the red arrow on the sign", "the pond at the end", "the two paths she saw"], ["the folded paper made it stronger", "the books became lighter", "the paper got longer"]],
+    correctAnswers: ["rain was about to fall", "it shivered and tucked in its paws", "Owen gave it more room and string", "the red arrow on the sign", "the folded paper made it stronger"],
+  },
+  "7a8e0004-2026-4a00-9000-000000000004": {
+    answerChoices: [["the club gets the garden ready for winter", "the club grows the tallest flowers", "the club makes straw baskets"], ["Max learns a trick by practicing", "Max buys a new jump rope", "Max teaches his sister a game"], ["the teacher checks the name inside", "the shelf is kept at school", "the student brings in a book"], ["sea turtles grow and travel between beach and ocean", "sea turtles build nests in the deep ocean", "tiny turtles stay on the beach as they grow"], ["classmates took turns reading there", "the classroom was noisy before", "Jules noticed the room"]],
+    correctAnswers: ["the club gets the garden ready for winter", "Max learns a trick by practicing", "the teacher checks the name inside", "sea turtles grow and travel between beach and ocean", "classmates took turns reading there"],
+  },
+  "8b8e0001-2026-4a00-9000-000000000001": {
+    answerChoices: [["The small dog chased a ball.", "The dog small chased a ball.", "A ball chased the small dog."], ["Maya read her book after lunch.", "After read Maya her book lunch.", "Her book Maya after lunch read."], ["We saw three ducks by the pond.", "Three ducks saw we by the pond.", "By the pond we three saw ducks."], ["My brother and I built a tall tower.", "My brother built and I a tower tall.", "A tall tower my and brother I built."], ["The yellow kite flew above the trees.", "The kite yellow above flew the trees.", "Above the trees yellow the kite flew."]],
+    correctAnswers: ["The small dog chased a ball.", "Maya read her book after lunch.", "We saw three ducks by the pond.", "My brother and I built a tall tower.", "The yellow kite flew above the trees."],
+  },
+  "8b8e0002-2026-4a00-9000-000000000002": {
+    answerChoices: [["On Friday, Eli fed the ducks.", "on Friday, Eli fed the ducks.", "On Friday, Eli fed the ducks"], ["Where did you put my blue hat?", "Where did you put my blue hat.", "where did you put my blue hat?"], ["We visited Aunt Rosa in May.", "We visited aunt Rosa in may.", "we visited Aunt Rosa in May"], ["“Look at that!” said Jo.", "“look at that!” said Jo.", "“Look at that!” said jo"], ["Please bring a coat, a snack, and a book.", "Please bring a coat a snack and a book", "please bring a coat, a snack, and a book."]],
+    correctAnswers: ["On Friday, Eli fed the ducks.", "Where did you put my blue hat?", "We visited Aunt Rosa in May.", "“Look at that!” said Jo.", "Please bring a coat, a snack, and a book."],
+  },
+  "8b8e0003-2026-4a00-9000-000000000003": {
+    answerChoices: [["Its feathers shimmered blue in the sun.", "A squirrel climbed the tree beside it.", "The pond water made small ripples."], ["with its ears flapping", "under the kitchen table", "after the movie ended"], ["in soft, steady drops", "beside the garden gate", "after the children went home"], ["with a tiny brass key", "while his sister read", "near the end of the path"], ["It was narrow and wobbly.", "It was painted red.", "It crossed a small creek." ]],
+    correctAnswers: ["Its feathers shimmered blue in the sun.", "with its ears flapping", "in soft, steady drops", "with a tiny brass key", "It was narrow and wobbly."],
+  },
+  "8b8e0004-2026-4a00-9000-000000000004": {
+    answerChoices: [["Sam wore his boots because it was raining.", "Sam wore his boots, but it was raining.", "Sam wore his boots and it was raining."], ["Nia likes apples, but she does not like pears.", "Nia likes apples because she does not like pears.", "Nia likes apples and she does not like pears."], ["Ben found a shiny shell, and he put it in his pocket.", "Ben found a shiny shell, but he put it in his pocket.", "Ben found a shiny shell because he put it in his pocket."], ["We hurried inside because the rain started.", "We hurried inside, but the rain started.", "We hurried inside and the rain started."], ["The team was tired, but they finished the puzzle.", "The team was tired because they finished the puzzle.", "The team was tired and they finished the puzzle."]],
+    correctAnswers: ["Sam wore his boots because it was raining.", "Nia likes apples, but she does not like pears.", "Ben found a shiny shell, and he put it in his pocket.", "We hurried inside because the rain started.", "The team was tired, but they finished the puzzle."],
+  },
+  "9c8e0001-2026-4a00-9000-000000000001": {
+    answerChoices: [["TH", "SH", "CH"], ["night", "bring", "brick"], ["crane", "grab", "train"], ["bloom", "blume", "broom"], ["CH", "SH", "TH"]],
+    correctAnswers: ["TH", "night", "crane", "bloom", "CH"],
+  },
+  "9c8e0002-2026-4a00-9000-000000000002": {
+    answerChoices: [["stopped for a short time", "started to run faster", "looked for a lost item"], ["easy to slide on", "hard to see", "rough to touch"], ["on", "at", "from"], ["pushed gently", "hid carefully", "carried quickly"], ["relieved", "curious", "impatient"]],
+    correctAnswers: ["stopped for a short time", "easy to slide on", "on", "pushed gently", "relieved"],
+  },
+  "9c8e0003-2026-4a00-9000-000000000003": {
+    answerChoices: [["a storm might bring rain inside", "the class was ready for art", "the playground was too sunny"], ["sewed two onto the pocket", "tried on her coat", "looked in the mirror"], ["a few clover leaves were missing", "the tracks stopped nearby", "the dirt was soft"], ["inside a dark room", "outside in bright sun", "underwater in a cave"], ["pleased", "confused", "sleepy"]],
+    correctAnswers: ["a storm might bring rain inside", "sewed two onto the pocket", "a few clover leaves were missing", "inside a dark room", "pleased"],
+  },
+  "9c8e0004-2026-4a00-9000-000000000004": {
+    answerChoices: [["Luca put on his boots because puddles covered the path.", "Luca put on his boots, but puddles covered the path.", "Luca put on his boots and puddles covered the path."], ["paint", "painte", "pint"], ["Mina follows steps to make a kite", "Mina learns how to fly a plane", "Mina cleans up her art supplies"], ["moved quietly and carefully", "jumped high and fast", "called loudly for help"], ["“I found the shell!” said Omar.", "“i found the shell!” said Omar.", "“I found the shell!” said omar"]],
+    correctAnswers: ["Luca put on his boots because puddles covered the path.", "paint", "Mina follows steps to make a kite", "moved quietly and carefully", "“I found the shell!” said Omar."],
+  },
 };
 
 function isAllowedOrigin(origin: string): boolean {

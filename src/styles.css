@@ -220,6 +220,70 @@ h3 { margin: 16px 0 5px; font-size: 17px; font-weight: 900; }
 .quest-theme-space .forest-save-status { border-color: #d4c6eb; background: #f0eafb; color: #514177; }
 .quest-theme-space .forest-result-art { filter: drop-shadow(0 8px 5px #7662b530); }
 .quest-theme-space .start-button { background: linear-gradient(120deg, #7864b6, #9a73c4); }
+.quest-theme-castle.forest-level { border-color: #e7c3d5; background: radial-gradient(circle at 90% 4%, #f8e1ec, transparent 33%), linear-gradient(160deg, #fff0f5, #fffefa 68%); }
+.quest-theme-castle .forest-level-heading h2, .quest-theme-castle.forest-results h2 { color: #814a67; }
+.quest-theme-castle .forest-level-icon { background: #f6deea; }
+.quest-theme-castle .forest-level-choice { border-color: #ebcad9; background: linear-gradient(110deg, #fff0f5, #fffefa); color: #814a67; }
+.quest-theme-castle .forest-level-choice:disabled { border-color: #e9e2e6; background: #f5f1f3; color: #7f777c; }
+.quest-theme-castle .forest-level-choice.is-complete { border-color: #d6a9c0; background: linear-gradient(110deg, #fae7f0, #fdf5f8); }
+.quest-theme-castle .forest-choice-icon { background: #f8e4ed; }
+.quest-theme-castle .forest-progress-row { color: #9b5d7d; }
+.quest-theme-castle .forest-progress-track span { background: linear-gradient(90deg, #c66d9b, #a779bf 65%, #e6b75f); }
+.quest-theme-castle .forest-word { color: #814a67; font-size: clamp(20px, 4vw, 27px); line-height: 1.5; }
+.quest-theme-castle .forest-hear-button { border-color: #ebcad9; background: #fff0f5; color: #814a67; }
+.quest-theme-castle .forest-hear-button:hover { background: #f8e4ed; }
+.quest-theme-castle .forest-answer-button { border-color: #ebcad9; background: #fff3f7; color: #814a67; font-size: clamp(17px, 3vw, 22px); }
+.quest-theme-castle .forest-answer-button:hover:not(:disabled) { background: #fae7f0; }
+.quest-theme-castle .forest-answer-button.is-correct { border-color: #bf82a1; background: #f6e4ed; color: #70415a; }
+.quest-theme-castle .forest-answer-button.is-wrong { border-color: #dfad91; background: #fff0e6; color: #8e4a32; }
+.quest-theme-castle .forest-feedback-correct { background: #f6e4ed; color: #70415a; }
+.quest-theme-castle .forest-feedback-gentle { background: #fff4e8; color: #795a42; }
+.quest-theme-castle .forest-save-status { border-color: #e7c3d5; background: #fff0f5; color: #814a67; }
+.quest-theme-castle .forest-result-art { filter: drop-shadow(0 8px 5px #be6f9b30); }
+.quest-theme-castle .start-button { background: linear-gradient(120deg, #bd6691, #9b72b5); }
+.quest-theme-island.forest-level { border-color: #ebc894; background: radial-gradient(circle at 90% 4%, #ffe7bd, transparent 34%), linear-gradient(160deg, #fff3df, #fffefa 68%); }
+.quest-theme-island .forest-level-heading h2, .quest-theme-island.forest-results h2 { color: #765128; }
+.quest-theme-island .forest-level-icon { background: #f9e2ba; }
+.quest-theme-island .forest-level-choice { border-color: #edcf9f; background: linear-gradient(110deg, #fff3df, #fffefa); color: #765128; }
+.quest-theme-island .forest-level-choice:disabled { border-color: #e9e4d9; background: #f5f2eb; color: #7b776d; }
+.quest-theme-island .forest-level-choice.is-complete { border-color: #d9b77d; background: linear-gradient(110deg, #ffedca, #fdf8ec); }
+.quest-theme-island .forest-choice-icon { background: #f9e7c8; }
+.quest-theme-island .forest-progress-row { color: #96703d; }
+.quest-theme-island .forest-progress-track span { background: linear-gradient(90deg, #df9e48, #71a674 65%, #e5c261); }
+.quest-theme-island .forest-word { color: #765128; font-size: clamp(20px, 4vw, 27px); line-height: 1.5; }
+.quest-theme-island .forest-hear-button { border-color: #edcf9f; background: #fff3df; color: #765128; }
+.quest-theme-island .forest-hear-button:hover { background: #ffedca; }
+.quest-theme-island .forest-answer-button { border-color: #edcf9f; background: #fff6e9; color: #765128; font-size: clamp(16px, 2.8vw, 21px); }
+.quest-theme-island .forest-answer-button:hover:not(:disabled) { background: #ffedca; }
+.quest-theme-island .forest-answer-button.is-correct { border-color: #98b37e; background: #eaf2df; color: #49623a; }
+.quest-theme-island .forest-answer-button.is-wrong { border-color: #dfad91; background: #fff0e6; color: #8e4a32; }
+.quest-theme-island .forest-feedback-correct { background: #eaf2df; color: #49623a; }
+.quest-theme-island .forest-feedback-gentle { background: #fff4e8; color: #795a42; }
+.quest-theme-island .forest-save-status { border-color: #ebc894; background: #fff3df; color: #765128; }
+.quest-theme-island .forest-result-art { filter: drop-shadow(0 8px 5px #c48a3d30); }
+.quest-theme-island .start-button { background: linear-gradient(120deg, #cf8a3d, #5f9b68); }
+.quest-theme-final.forest-level { border-color: #e8d27a; background: radial-gradient(circle at 90% 4%, #fff0a8, transparent 35%), linear-gradient(160deg, #fff8d6, #fffefa 68%); }
+.quest-theme-final .forest-level-heading h2, .quest-theme-final.forest-results h2 { color: #72571b; }
+.quest-theme-final .forest-level-icon { background: #fff0ad; }
+.quest-theme-final .forest-level-choice { border-color: #e8d27a; background: linear-gradient(110deg, #fff8d6, #fffefa); color: #72571b; }
+.quest-theme-final .forest-level-choice:disabled { border-color: #e9e4d9; background: #f5f2eb; color: #7b776d; }
+.quest-theme-final .forest-level-choice.is-complete { border-color: #d8b94f; background: linear-gradient(110deg, #fff0ad, #fbf5d9); }
+.quest-theme-final .forest-choice-icon { background: #fff1bb; }
+.quest-theme-final .forest-progress-row { color: #88702c; }
+.quest-theme-final .forest-progress-track span { background: linear-gradient(90deg, #7cab80, #ddbd47 55%, #d47ca0); }
+.quest-theme-final .forest-word { color: #72571b; font-size: clamp(20px, 4vw, 27px); line-height: 1.5; }
+.quest-theme-final .forest-hear-button { border-color: #e8d27a; background: #fff8d6; color: #72571b; }
+.quest-theme-final .forest-hear-button:hover { background: #fff0ad; }
+.quest-theme-final .forest-answer-button { border-color: #e8d27a; background: #fff9e3; color: #72571b; font-size: clamp(16px, 2.8vw, 21px); }
+.quest-theme-final .forest-answer-button:hover:not(:disabled) { background: #fff0ad; }
+.quest-theme-final .forest-answer-button.is-correct { border-color: #9bb373; background: #edf3df; color: #53633b; }
+.quest-theme-final .forest-answer-button.is-wrong { border-color: #dfad91; background: #fff0e6; color: #8e4a32; }
+.quest-theme-final .forest-feedback-correct { background: #edf3df; color: #53633b; }
+.quest-theme-final .forest-feedback-gentle { background: #fff4e8; color: #795a42; }
+.quest-theme-final .forest-save-status { border-color: #e8d27a; background: #fff8d6; color: #72571b; }
+.quest-theme-final .forest-result-art { filter: drop-shadow(0 8px 5px #c7a94230); }
+.quest-theme-final .start-button { background: linear-gradient(120deg, #d1a936, #5f9b68); }
+.quest-completion-banner { margin: 0 0 24px; padding: 18px 22px; border: 2px solid #e8d27a; border-radius: 19px; background: linear-gradient(110deg, #fff4bd, #f3f4d9); color: #72571b; text-align: center; font-size: 17px; font-weight: 900; }
 .forest-level-heading { display: flex; align-items: center; gap: 15px; margin: 23px 0 24px; }
 .forest-level-heading .eyebrow { margin-bottom: 4px; }
 .forest-level-heading h2 { color: #315e4b; font-size: clamp(25px, 4vw, 34px); }

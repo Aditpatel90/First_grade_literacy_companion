@@ -313,9 +313,138 @@ const spaceSpellingLevels = [
   },
 ];
 const spaceSpellingActivityIds = spaceSpellingLevels.map((level) => level.id);
+const storyCastleLevels = [
+  {
+    id: '7a8e0001-2026-4a00-9000-000000000001', name: 'Level 1: Character & Setting Hall', skill: 'Notice who and where', icon: '👑', unlockHint: 'Start here!', instructions: 'Read each little story. Think about who is there and where they are.',
+    questions: [
+      { display: 'Mila carried a basket to the garden behind her school. She picked tomatoes with Mr. Lee.', prompt: 'Who is the story mostly about?', choices: ['Mila', 'Mr. Lee', 'the tomatoes'], answer: 'Mila', speechText: 'Mila carried a basket to the garden behind her school. She picked tomatoes with Mr. Lee. Who is the story mostly about? Mila, Mr. Lee, or the tomatoes?' },
+      { display: 'After the rain stopped, Ben and his dad walked to the library. Ben returned a book and chose a new one.', prompt: 'Where does this story happen?', choices: ['at a library', 'at a bookstore', 'at Ben’s school'], answer: 'at a library', speechText: 'After the rain stopped, Ben and his dad walked to the library. Ben returned a book and chose a new one. Where does this story happen? At a library, at a bookstore, or at Ben’s school?' },
+      { display: 'Tess brought a scarf to the snowy hill. She and her cousin took turns sledding until the sky grew dark.', prompt: 'Where are Tess and her cousin?', choices: ['on a snowy hill', 'at an ice rink', 'in a warm house'], answer: 'on a snowy hill', speechText: 'Tess brought a scarf to the snowy hill. She and her cousin took turns sledding until the sky grew dark. Where are they? On a snowy hill, at an ice rink, or in a warm house?' },
+      { display: 'Sam felt nervous before the class play. His friend held his hand, and Sam smiled when the music began.', prompt: 'How does Sam probably feel when the play begins?', choices: ['calmer', 'sleepier', 'lonelier'], answer: 'calmer', speechText: 'Sam felt nervous before the class play. His friend held his hand, and Sam smiled when the music began. How does Sam probably feel when the play begins? Calmer, sleepier, or lonelier?' },
+      { display: 'Wind pushed sand across the path. Seagulls called as Jo and her brother built a sandcastle near the waves.', prompt: 'Where are Jo and her brother?', choices: ['at the beach', 'in a desert', 'at a playground'], answer: 'at the beach', speechText: 'Wind pushed sand across the path. Seagulls called as Jo and her brother built a sandcastle near the waves. Where are they? At the beach, in a desert, or at a playground?' },
+    ],
+  },
+  {
+    id: '7a8e0002-2026-4a00-9000-000000000002', name: 'Level 2: Story Steps Tower', skill: 'Follow what happens first and next', icon: '🪜', unlockHint: 'Finish Level 1 to open', instructions: 'Pay attention to the order of events in each story.',
+    questions: [
+      { display: 'Eli rinsed an apple and put it in his backpack. Then he filled a bottle with water. He left for the hike with his aunt.', prompt: 'What did Eli do first?', choices: ['rinsed an apple', 'filled his bottle', 'started the hike'], answer: 'rinsed an apple', speechText: 'Eli rinsed an apple and put it in his backpack. Then he filled a bottle with water. He left for the hike with his aunt. What did Eli do first? Rinse an apple, fill his bottle, or start the hike?' },
+      { display: 'The class placed seeds in small cups. They covered the seeds with soil. Next, each child poured in a little water.', prompt: 'What happened after the seeds were covered with soil?', choices: ['the children watered them', 'the children picked flowers', 'the children emptied the cups'], answer: 'the children watered them', speechText: 'The class placed seeds in small cups. They covered the seeds with soil. Next, each child poured in a little water. What happened after the seeds were covered with soil? They watered them, picked flowers, or emptied the cups?' },
+      { display: 'First, Noor spread a blanket under the oak tree. She set out cups and fruit. When her cousins arrived, they shared a snack.', prompt: 'What did Noor do just before her cousins arrived?', choices: ['set out cups and fruit', 'shared a snack', 'packed the blanket away'], answer: 'set out cups and fruit', speechText: 'First, Noor spread a blanket under the oak tree. She set out cups and fruit. When her cousins arrived, they shared a snack. What did Noor do just before they arrived? Set out cups and fruit, share a snack, or pack the blanket away?' },
+      { display: 'A gust blew Kai’s papers across the playground. He gathered them and put them in a folder. At the door, he counted the pages to check they were all there.', prompt: 'What did Kai do after gathering the papers?', choices: ['put them in a folder', 'counted them at the door', 'ran after the gust'], answer: 'put them in a folder', speechText: 'A gust blew Kai’s papers across the playground. He gathered them and put them in a folder. At the door, he counted the pages to check they were all there. What did Kai do after gathering the papers? Put them in a folder, count them at the door, or run after the gust?' },
+      { display: 'Lena found a recipe card in a drawer. She mixed the ingredients with her dad. After the muffins cooled, she carried a plate to the neighbors.', prompt: 'What happened last?', choices: ['Lena brought muffins to the neighbors', 'Lena mixed the ingredients', 'Lena found the recipe card'], answer: 'Lena brought muffins to the neighbors', speechText: 'Lena found a recipe card in a drawer. She mixed the ingredients with her dad. After the muffins cooled, she carried a plate to the neighbors. What happened last? She brought muffins to the neighbors, mixed the ingredients, or found the recipe card?' },
+    ],
+  },
+  {
+    id: '7a8e0003-2026-4a00-9000-000000000003', name: 'Level 3: Cause & Clue Courtyard', skill: 'Use clues to figure out why', icon: '🔎', unlockHint: 'Finish Level 2 to open', instructions: 'Look for story clues that explain why something happened.',
+    questions: [
+      { display: 'Dark clouds rolled over the field. Priya folded the picnic blanket and hurried with her family to the car. Soon, raindrops tapped on the windows.', prompt: 'Why did Priya’s family hurry to the car?', choices: ['rain was about to fall', 'the picnic was all finished', 'they heard the dinner bell'], answer: 'rain was about to fall', speechText: 'Dark clouds rolled over the field. Priya folded the picnic blanket and hurried with her family to the car. Soon, raindrops tapped on the windows. Why did the family hurry to the car? Rain was about to fall, the picnic was finished, or they heard a dinner bell?' },
+      { display: 'A tiny kitten shivered beside the open door. It tucked its paws under its body and curled up near the warm heater.', prompt: 'What is the best clue that the kitten feels cold?', choices: ['it shivered and tucked in its paws', 'it curled up near a heater', 'it was beside an open door'], answer: 'it shivered and tucked in its paws', speechText: 'A tiny kitten shivered beside the open door. It tucked its paws under its body and curled up near the warm heater. What is the best clue that the kitten feels cold? It shivered and tucked in its paws, it curled up near a heater, or it was beside an open door?' },
+      { display: 'Owen’s paper kite dipped toward the grass. He moved farther back and let out more string. The kite rose above the trees again.', prompt: 'Why did the kite rise again?', choices: ['Owen gave it more room and string', 'the trees pulled it upward', 'the grass stopped moving'], answer: 'Owen gave it more room and string', speechText: 'Owen’s paper kite dipped toward the grass. He moved farther back and let out more string. The kite rose above the trees again. Why did it rise again? Owen gave it more room and string, the trees pulled it up, or the grass stopped moving?' },
+      { display: 'Mara read the sign twice, then looked at the two paths. She chose the path with the red arrow and soon reached the pond.', prompt: 'Which clue helped Mara choose the path?', choices: ['the red arrow on the sign', 'the pond at the end', 'the two paths she saw'], answer: 'the red arrow on the sign', speechText: 'Mara read the sign twice, then looked at the two paths. She chose the path with the red arrow and soon reached the pond. Which clue helped her choose? The red arrow on the sign, the pond at the end, or the two paths she saw?' },
+      { display: 'The team’s paper bridge sagged when they set a book on it. They folded the paper into an accordion shape. This time, it held two books.', prompt: 'Why did the bridge hold more books the second time?', choices: ['the folded paper made it stronger', 'the books became lighter', 'the paper got longer'], answer: 'the folded paper made it stronger', speechText: 'The team’s paper bridge sagged when they set a book on it. They folded the paper into an accordion shape. This time, it held two books. Why did it hold more books? The folded paper made it stronger, the books became lighter, or the paper got longer?' },
+    ],
+  },
+  {
+    id: '7a8e0004-2026-4a00-9000-000000000004', name: 'Level 4: Main-Idea Throne Room', skill: 'Find the big idea and its clues', icon: '📖', unlockHint: 'Finish Level 3 to open', instructions: 'Think about what each whole story is mostly teaching or telling you.',
+    questions: [
+      { display: 'Before winter, the garden club pulled weeds and saved seeds. They covered the small plants with straw. In spring, they planned to plant again.', prompt: 'What is the main idea?', choices: ['the club gets the garden ready for winter', 'the club grows the tallest flowers', 'the club makes straw baskets'], answer: 'the club gets the garden ready for winter', speechText: 'Before winter, the garden club pulled weeds and saved seeds. They covered the small plants with straw. In spring, they planned to plant again. What is the main idea? The club gets the garden ready for winter, grows the tallest flowers, or makes straw baskets?' },
+      { display: 'Max wanted to learn a new jump-rope trick. His sister showed him slowly, and he practiced each day. By Friday, he could do the trick without stopping.', prompt: 'What is the story mostly about?', choices: ['Max learns a trick by practicing', 'Max buys a new jump rope', 'Max teaches his sister a game'], answer: 'Max learns a trick by practicing', speechText: 'Max wanted to learn a new jump-rope trick. His sister showed him slowly, and he practiced each day. By Friday, he could do the trick without stopping. What is the story mostly about? Max learns a trick by practicing, buys a new jump rope, or teaches his sister a game?' },
+      { display: 'When a book is left at school, a student can bring it to the lost shelf. The teacher checks the name inside. Then the book can find its way back to its reader.', prompt: 'Which detail best supports the idea that the shelf helps return books?', choices: ['the teacher checks the name inside', 'the shelf is kept at school', 'the student brings in a book'], answer: 'the teacher checks the name inside', speechText: 'When a book is left at school, a student can bring it to the lost shelf. The teacher checks the name inside. Then the book can find its way back to its reader. Which detail best shows how books get returned? The teacher checks the name, the shelf is at school, or a student brings in a book?' },
+      { display: 'Sea turtles hatch on sandy beaches. The tiny turtles crawl toward the ocean. They swim far away and return to a beach when they are grown.', prompt: 'What is the main idea?', choices: ['sea turtles grow and travel between beach and ocean', 'sea turtles build nests in the deep ocean', 'tiny turtles stay on the beach as they grow'], answer: 'sea turtles grow and travel between beach and ocean', speechText: 'Sea turtles hatch on sandy beaches. The tiny turtles crawl toward the ocean. They swim far away and return to a beach when they are grown. What is the main idea? Sea turtles grow and travel between beach and ocean, build nests in the deep ocean, or stay on the beach as they grow?' },
+      { display: 'Jules noticed that the classroom was too noisy for reading. She made a quiet corner with pillows and a basket of books. Soon, classmates took turns reading there.', prompt: 'Which detail best supports the idea that Jules made a helpful reading space?', choices: ['classmates took turns reading there', 'the classroom was noisy before', 'Jules noticed the room'], answer: 'classmates took turns reading there', speechText: 'Jules noticed that the classroom was too noisy for reading. She made a quiet corner with pillows and a basket of books. Soon, classmates took turns reading there. Which detail shows the space was helpful? Classmates read there, the room was noisy before, or Jules noticed the room?' },
+    ],
+  },
+];
+const storyCastleActivityIds = storyCastleLevels.map((level) => level.id);
+const adventureIslandLevels = [
+  {
+    id: '8b8e0001-2026-4a00-9000-000000000001', name: 'Level 1: Word-Order Beach', skill: 'Put words in sentence order', icon: '🏖️', unlockHint: 'Start here!', instructions: 'Read the words in each choice. Pick the sentence that makes sense.',
+    questions: [
+      { display: 'small · dog · the · ball · chased · a', prompt: 'Which sentence puts the words in the right order?', choices: ['The small dog chased a ball.', 'The dog small chased a ball.', 'A ball chased the small dog.'], answer: 'The small dog chased a ball.', speechText: 'Small, dog, the, ball, chased, a. Which sentence puts the words in the right order? The small dog chased a ball. The dog small chased a ball. A ball chased the small dog.' },
+      { display: 'after · read · lunch · Maya · her · book', prompt: 'Which sentence puts the words in the right order?', choices: ['Maya read her book after lunch.', 'After read Maya her book lunch.', 'Her book Maya after lunch read.'], answer: 'Maya read her book after lunch.', speechText: 'After, read, lunch, Maya, her, book. Which sentence puts the words in the right order? Maya read her book after lunch. After read Maya her book lunch. Her book Maya after lunch read.' },
+      { display: 'three · pond · we · ducks · saw · by · the', prompt: 'Which sentence puts the words in the right order?', choices: ['We saw three ducks by the pond.', 'Three ducks saw we by the pond.', 'By the pond we three saw ducks.'], answer: 'We saw three ducks by the pond.', speechText: 'Three, pond, we, ducks, saw, by, the. Which sentence puts the words in the right order? We saw three ducks by the pond. Three ducks saw we by the pond. By the pond we three saw ducks.' },
+      { display: 'tower · built · brother · my · a · tall · and · I', prompt: 'Which sentence puts the words in the right order?', choices: ['My brother and I built a tall tower.', 'My brother built and I a tower tall.', 'A tall tower my and brother I built.'], answer: 'My brother and I built a tall tower.', speechText: 'Tower, built, brother, my, a, tall, and, I. Which sentence puts the words in the right order? My brother and I built a tall tower. My brother built and I a tower tall. A tall tower my and brother I built.' },
+      { display: 'above · flew · kite · yellow · trees · the · the', prompt: 'Which sentence puts the words in the right order?', choices: ['The yellow kite flew above the trees.', 'The kite yellow above flew the trees.', 'Above the trees yellow the kite flew.'], answer: 'The yellow kite flew above the trees.', speechText: 'Above, flew, kite, yellow, trees, the, the. Which sentence puts the words in the right order? The yellow kite flew above the trees. The kite yellow above flew the trees. Above the trees yellow the kite flew.' },
+    ],
+  },
+  {
+    id: '8b8e0002-2026-4a00-9000-000000000002', name: 'Level 2: Capital & Punctuation Camp', skill: 'Use capitals and end marks', icon: '⛺', unlockHint: 'Finish Level 1 to open', instructions: 'Look at the first word, names, and the end of each sentence.',
+    questions: [
+      { display: 'Aa · . · !', prompt: 'Choose the sentence with correct capitals and punctuation.', choices: ['On Friday, Eli fed the ducks.', 'on Friday, Eli fed the ducks.', 'On Friday, Eli fed the ducks'], answer: 'On Friday, Eli fed the ducks.', speechText: 'Choose the sentence with correct capitals and punctuation. On Friday, Eli fed the ducks. On Friday, Eli fed the ducks. On Friday, Eli fed the ducks.' },
+      { display: 'Aa · ? · .', prompt: 'Choose the sentence with correct capitals and punctuation.', choices: ['Where did you put my blue hat?', 'Where did you put my blue hat.', 'where did you put my blue hat?'], answer: 'Where did you put my blue hat?', speechText: 'Choose the sentence with correct capitals and punctuation. Where did you put my blue hat? Where did you put my blue hat. Where did you put my blue hat?' },
+      { display: 'Names · Months · Aa', prompt: 'Choose the sentence with correct capitals and punctuation.', choices: ['We visited Aunt Rosa in May.', 'We visited aunt Rosa in may.', 'we visited Aunt Rosa in May'], answer: 'We visited Aunt Rosa in May.', speechText: 'Choose the sentence with correct capitals and punctuation. We visited Aunt Rosa in May. We visited aunt Rosa in may. We visited Aunt Rosa in May.' },
+      { display: '“ ” · ! · .', prompt: 'Choose the sentence with correct capitals and punctuation.', choices: ['“Look at that!” said Jo.', '“look at that!” said Jo.', '“Look at that!” said jo'], answer: '“Look at that!” said Jo.', speechText: 'Choose the sentence with correct capitals and punctuation. Look at that! said Jo. Look at that! said Jo. Look at that! said Jo.' },
+      { display: ', · and · .', prompt: 'Choose the sentence with correct capitals and punctuation.', choices: ['Please bring a coat, a snack, and a book.', 'Please bring a coat a snack and a book', 'please bring a coat, a snack, and a book.'], answer: 'Please bring a coat, a snack, and a book.', speechText: 'Choose the sentence with correct capitals and punctuation. Please bring a coat, a snack, and a book. Please bring a coat a snack and a book. Please bring a coat, a snack, and a book.' },
+    ],
+  },
+  {
+    id: '8b8e0003-2026-4a00-9000-000000000003', name: 'Level 3: Describe-It Jungle', skill: 'Add helpful describing details', icon: '🦜', unlockHint: 'Finish Level 2 to open', instructions: 'Choose a detail that helps your reader picture what happened.',
+    questions: [
+      { display: 'The bird sat on a branch near the pond. It sang to the chicks in its nest.', prompt: 'Which detail best helps you picture the bird?', choices: ['Its feathers shimmered blue in the sun.', 'A squirrel climbed the tree beside it.', 'The pond water made small ripples.'], answer: 'Its feathers shimmered blue in the sun.', speechText: 'The bird sat on a branch near the pond. It sang to the chicks in its nest. Which detail best helps you picture the bird? Its feathers shimmered blue in the sun. A squirrel climbed the tree beside it. The pond water made small ripples.' },
+      { display: 'The puppy ran across the yard.', prompt: 'Which detail best tells how the puppy ran?', choices: ['with its ears flapping', 'under the kitchen table', 'after the movie ended'], answer: 'with its ears flapping', speechText: 'The puppy ran across the yard. Which detail best tells how it ran? With its ears flapping, under the kitchen table, or after the movie ended?' },
+      { display: 'Rain fell on the garden.', prompt: 'Which detail best tells what the rain was like?', choices: ['in soft, steady drops', 'beside the garden gate', 'after the children went home'], answer: 'in soft, steady drops', speechText: 'Rain fell on the garden. Which detail best tells what the rain was like? In soft, steady drops, beside the garden gate, or after the children went home?' },
+      { display: 'Tariq opened the treasure box. A small key turned in the lock.', prompt: 'Which detail best tells how Tariq opened the box?', choices: ['with a tiny brass key', 'while his sister read', 'near the end of the path'], answer: 'with a tiny brass key', speechText: 'Tariq opened the treasure box. A small key turned in the lock. Which detail best tells how he opened it? With a tiny brass key, while his sister read, or near the end of the path?' },
+      { display: 'The friends crossed the bridge one at a time. It swayed when they stepped.', prompt: 'Which detail best explains why they crossed one at a time?', choices: ['It was narrow and wobbly.', 'It was painted red.', 'It crossed a small creek.'], answer: 'It was narrow and wobbly.', speechText: 'The friends crossed the bridge one at a time. It swayed when they stepped. Which detail best explains why they crossed one at a time? It was narrow and wobbly. It was painted red. It crossed a small creek.' },
+    ],
+  },
+  {
+    id: '8b8e0004-2026-4a00-9000-000000000004', name: 'Level 4: Sentence-Builder Summit', skill: 'Join ideas with and, but, or because', icon: '🏔️', unlockHint: 'Finish Level 3 to open', instructions: 'Join two ideas so your sentence tells how they fit together.',
+    questions: [
+      { display: 'It was raining. Sam wore his boots.', prompt: 'Which sentence tells why Sam wore his boots?', choices: ['Sam wore his boots because it was raining.', 'Sam wore his boots, but it was raining.', 'Sam wore his boots and it was raining.'], answer: 'Sam wore his boots because it was raining.', speechText: 'It was raining. Sam wore his boots. Which sentence tells why? Sam wore his boots because it was raining. Sam wore his boots, but it was raining. Sam wore his boots and it was raining.' },
+      { display: 'Nia likes apples. She does not like pears.', prompt: 'Which word best joins these ideas?', choices: ['Nia likes apples, but she does not like pears.', 'Nia likes apples because she does not like pears.', 'Nia likes apples and she does not like pears.'], answer: 'Nia likes apples, but she does not like pears.', speechText: 'Nia likes apples. She does not like pears. Which sentence joins these ideas best? Nia likes apples, but she does not like pears. Nia likes apples because she does not like pears. Nia likes apples and she does not like pears.' },
+      { display: 'Ben found a shiny shell. He put it in his pocket.', prompt: 'Which word best joins these ideas?', choices: ['Ben found a shiny shell, and he put it in his pocket.', 'Ben found a shiny shell, but he put it in his pocket.', 'Ben found a shiny shell because he put it in his pocket.'], answer: 'Ben found a shiny shell, and he put it in his pocket.', speechText: 'Ben found a shiny shell. He put it in his pocket. Which sentence joins these ideas best? Ben found a shiny shell, and he put it in his pocket. Ben found a shiny shell, but he put it in his pocket. Ben found a shiny shell because he put it in his pocket.' },
+      { display: 'The rain started. We hurried inside.', prompt: 'Which sentence tells why we hurried?', choices: ['We hurried inside because the rain started.', 'We hurried inside, but the rain started.', 'We hurried inside and the rain started.'], answer: 'We hurried inside because the rain started.', speechText: 'The rain started. We hurried inside. Which sentence tells why? We hurried inside because the rain started. We hurried inside, but the rain started. We hurried inside and the rain started.' },
+      { display: 'The team was tired. They finished the puzzle.', prompt: 'Which word best joins these ideas?', choices: ['The team was tired, but they finished the puzzle.', 'The team was tired because they finished the puzzle.', 'The team was tired and they finished the puzzle.'], answer: 'The team was tired, but they finished the puzzle.', speechText: 'The team was tired. They finished the puzzle. Which sentence joins these ideas best? The team was tired, but they finished the puzzle. The team was tired because they finished the puzzle. The team was tired and they finished the puzzle.' },
+    ],
+  },
+];
+const adventureIslandActivityIds = adventureIslandLevels.map((level) => level.id);
+const finalChallengeLevels = [
+  {
+    id: '9c8e0001-2026-4a00-9000-000000000001', name: 'Level 1: Sound & Spelling Sprint', skill: 'Mix phonics and spelling', icon: '⚡', unlockHint: 'Start here!', instructions: 'Use your sound and spelling skills to race through each question.',
+    questions: [
+      { display: 'thunder', prompt: 'Which two letters spell the first sound in thunder?', choices: ['TH', 'SH', 'CH'], answer: 'TH', speechText: 'Thunder. Which two letters spell the first sound in thunder? T H, S H, or C H?' },
+      { display: 'bright', prompt: 'Which word rhymes with bright?', choices: ['night', 'bring', 'brick'], answer: 'night', speechText: 'Bright. Which word rhymes with bright? Night, bring, or brick?' },
+      { display: 'crab', prompt: 'Which word begins with the same blend as crab?', choices: ['crane', 'grab', 'train'], answer: 'crane', speechText: 'Crab. Which word begins with the same blend as crab? Crane, grab, or train?' },
+      { display: 'A ___ grew by the garden gate.', prompt: 'Which spelling completes the sentence?', choices: ['bloom', 'blume', 'broom'], answer: 'bloom', speechText: 'A bloom grew by the garden gate. Which spelling completes the sentence? Bloom, blume, or broom?' },
+      { display: 'lunch', prompt: 'What sound do you hear at the end of lunch?', choices: ['CH', 'SH', 'TH'], answer: 'CH', speechText: 'Lunch. What sound do you hear at the end of lunch? C H, S H, or T H?' },
+    ],
+  },
+  {
+    id: '9c8e0002-2026-4a00-9000-000000000002', name: 'Level 2: Meaning Mission', skill: 'Use vocabulary and sentence clues', icon: '🧭', unlockHint: 'Finish Level 1 to open', instructions: 'Read carefully. Use what happens to figure out the words.',
+    questions: [
+      { display: 'Ava ran up the hill to catch her friends. At the top, she paused and took a few deep breaths.', prompt: 'What does paused mean here?', choices: ['stopped for a short time', 'started to run faster', 'looked for a lost item'], answer: 'stopped for a short time', speechText: 'Ava ran up the hill to catch her friends. At the top, she paused and took a few deep breaths. What does paused mean here? Stopped for a short time, started to run faster, or looked for a lost item?' },
+      { display: 'The path was slippery after the rain. Ben held the rail as he walked down the hill.', prompt: 'What does slippery mean?', choices: ['easy to slide on', 'hard to see', 'rough to touch'], answer: 'easy to slide on', speechText: 'The path was slippery after the rain. Ben held the rail as he walked down the hill. What does slippery mean? Easy to slide on, hard to see, or rough to touch?' },
+      { display: 'Milo put his library book ___ the shelf beside the window.', prompt: 'Choose the word that completes the sentence.', choices: ['on', 'at', 'from'], answer: 'on', speechText: 'Milo put his library book on the shelf beside the window. Choose the word that completes the sentence: on, at, or from.' },
+      { display: 'The puppy nudged its empty bowl toward Dad. Dad filled it with food.', prompt: 'What does nudged mean?', choices: ['pushed gently', 'hid carefully', 'carried quickly'], answer: 'pushed gently', speechText: 'The puppy nudged its empty bowl toward Dad. Dad filled it with food. What does nudged mean? Pushed gently, hid carefully, or carried quickly?' },
+      { display: 'Rae checked every pocket for her bus card. When she found it, she smiled and relaxed her shoulders.', prompt: 'How did Rae probably feel when she found the card?', choices: ['relieved', 'curious', 'impatient'], answer: 'relieved', speechText: 'Rae checked every pocket for her bus card. When she found it, she smiled and relaxed her shoulders. How did Rae probably feel? Relieved, curious, or impatient?' },
+    ],
+  },
+  {
+    id: '9c8e0003-2026-4a00-9000-000000000003', name: 'Level 3: Story-Clue Expedition', skill: 'Connect story details and clues', icon: '🗺️', unlockHint: 'Finish Level 2 to open', instructions: 'Put story clues together to figure out what happened and why.',
+    questions: [
+      { display: 'The class heard a rumble outside. Dark clouds covered the playground, so Ms. Chen moved the art supplies away from the open windows.', prompt: 'Why did Ms. Chen move the supplies?', choices: ['a storm might bring rain inside', 'the class was ready for art', 'the playground was too sunny'], answer: 'a storm might bring rain inside', speechText: 'The class heard a rumble outside. Dark clouds covered the playground, so Ms. Chen moved the art supplies away from the open windows. Why did she move the supplies? A storm might bring rain inside, the class was ready for art, or the playground was too sunny.' },
+      { display: 'First, Jo sorted the buttons by color. Next, she sewed two on the loose pocket. Then she tried on her coat and checked the mirror.', prompt: 'What did Jo do right after sorting the buttons?', choices: ['sewed two onto the pocket', 'tried on her coat', 'looked in the mirror'], answer: 'sewed two onto the pocket', speechText: 'First, Jo sorted the buttons by color. Next, she sewed two on the loose pocket. Then she tried on her coat and checked the mirror. What did she do right after sorting? Sewed two onto the pocket, tried on the coat, or looked in the mirror?' },
+      { display: 'A rabbit’s tracks stopped beside a patch of clover. A few leaves were missing, and the soft dirt showed a small paw print.', prompt: 'Which detail is the strongest clue that a rabbit ate there?', choices: ['a few clover leaves were missing', 'the tracks stopped nearby', 'the dirt was soft'], answer: 'a few clover leaves were missing', speechText: 'A rabbit’s tracks stopped beside a patch of clover. A few leaves were missing, and the soft dirt showed a small paw print. Which detail is the strongest clue that a rabbit ate there? A few clover leaves were missing, the tracks stopped nearby, or the dirt was soft.' },
+      { display: 'When the lights went out, the room became quiet. Leo found a flashlight in the drawer and read the map by its beam.', prompt: 'Where is Leo most likely?', choices: ['inside a dark room', 'outside in bright sun', 'underwater in a cave'], answer: 'inside a dark room', speechText: 'When the lights went out, the room became quiet. Leo found a flashlight in the drawer and read the map by its beam. Where is Leo most likely? Inside a dark room, outside in bright sun, or underwater in a cave?' },
+      { display: 'Nina’s paper airplane landed behind the bookcase. She asked her partner to hold the books aside while she reached for it. They cheered when it flew again.', prompt: 'How did Nina probably feel when the plane flew again?', choices: ['pleased', 'confused', 'sleepy'], answer: 'pleased', speechText: 'Nina’s paper airplane landed behind the bookcase. She asked her partner to hold the books aside while she reached for it. They cheered when it flew again. How did Nina probably feel? Pleased, confused, or sleepy?' },
+    ],
+  },
+  {
+    id: '9c8e0004-2026-4a00-9000-000000000004', name: 'Level 4: Grand Reader Quest', skill: 'Bring every reading skill together', icon: '🏆', unlockHint: 'Finish Level 3 to open', instructions: 'This is your biggest quest. Read, listen, and use all your skills!',
+    questions: [
+      { display: 'Luca saw puddles on the path. He pulled on his boots before going outside.', prompt: 'Which sentence best joins the ideas?', choices: ['Luca put on his boots because puddles covered the path.', 'Luca put on his boots, but puddles covered the path.', 'Luca put on his boots and puddles covered the path.'], answer: 'Luca put on his boots because puddles covered the path.', speechText: 'Luca saw puddles on the path. He pulled on his boots before going outside. Which sentence best joins the ideas? Luca put on his boots because puddles covered the path. Luca put on his boots, but puddles covered the path. Luca put on his boots and puddles covered the path.' },
+      { display: 'The team will ___ the trail sign before the hike.', prompt: 'Which spelling completes the sentence?', choices: ['paint', 'painte', 'pint'], answer: 'paint', speechText: 'The team will paint the trail sign before the hike. Which spelling completes the sentence? Paint, painte, or pint?' },
+      { display: 'Mina read the directions twice. She gathered paper, scissors, and glue. Soon, she had a paper kite ready to fly.', prompt: 'What is the story mostly about?', choices: ['Mina follows steps to make a kite', 'Mina learns how to fly a plane', 'Mina cleans up her art supplies'], answer: 'Mina follows steps to make a kite', speechText: 'Mina read the directions twice. She gathered paper, scissors, and glue. Soon, she had a paper kite ready to fly. What is the story mostly about? Mina follows steps to make a kite, learns how to fly a plane, or cleans up her art supplies?' },
+      { display: 'The kitten crept toward the bowl, moving slowly so the sleeping dog would not wake.', prompt: 'What does crept mean here?', choices: ['moved quietly and carefully', 'jumped high and fast', 'called loudly for help'], answer: 'moved quietly and carefully', speechText: 'The kitten crept toward the bowl, moving slowly so the sleeping dog would not wake. What does crept mean here? Moved quietly and carefully, jumped high and fast, or called loudly for help?' },
+      { display: '“I found the shell!” said Omar. He brushed off the sand and placed it beside the note in his bag.', prompt: 'Which sentence is written correctly?', choices: ['“I found the shell!” said Omar.', '“i found the shell!” said Omar.', '“I found the shell!” said omar'], answer: '“I found the shell!” said Omar.', speechText: 'I found the shell! said Omar. He brushed off the sand and placed it beside the note in his bag. Which sentence is written correctly? I found the shell! said Omar. I found the shell! said Omar. I found the shell! said Omar.' },
+    ],
+  },
+];
+const finalChallengeActivityIds = finalChallengeLevels.map((level) => level.id);
 const readingQuestActivityIds = [...whisperingForestActivityIds, ...wordOceanActivityIds];
-const studentQuestActivityIds = [...readingQuestActivityIds, ...spaceSpellingActivityIds];
-const allReadingQuestLevels = [...whisperingForestLevels, ...wordOceanLevels, ...spaceSpellingLevels];
+const studentQuestActivityIds = [...readingQuestActivityIds, ...spaceSpellingActivityIds, ...storyCastleActivityIds, ...adventureIslandActivityIds, ...finalChallengeActivityIds];
+const allReadingQuestLevels = [...whisperingForestLevels, ...wordOceanLevels, ...spaceSpellingLevels, ...storyCastleLevels, ...adventureIslandLevels, ...finalChallengeLevels];
 function createQuestAttemptId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
@@ -329,17 +458,24 @@ function questProgressFromAttempts(attempts) {
   const forestComplete = completedLevelIds.includes(whisperingForestLevels[3].id);
   const oceanComplete = completedLevelIds.includes(wordOceanLevels[3].id);
   const spaceSpellingComplete = completedLevelIds.includes(spaceSpellingLevels[3].id);
+  const storyCastleComplete = completedLevelIds.includes(storyCastleLevels[3].id);
+  const adventureIslandComplete = completedLevelIds.includes(adventureIslandLevels[3].id);
+  const finalChallengeComplete = completedLevelIds.includes(finalChallengeLevels[3].id);
   const hasForestAttempts = attempts.some((attempt) => whisperingForestActivityIds.includes(attempt.activity_id));
   return {
     completedWorldIds: [
       ...(forestComplete ? ['whispering-forest'] : []),
       ...(oceanComplete ? ['word-ocean'] : []),
       ...(spaceSpellingComplete ? ['space-spelling-station'] : []),
+      ...(storyCastleComplete ? ['story-castle'] : []),
+      ...(adventureIslandComplete ? ['adventure-island'] : []),
+      ...(finalChallengeComplete ? ['final-challenge'] : []),
     ],
     totalStars: attempts.reduce((total, attempt) => total + attempt.correct_count, 0),
-    badges: hasForestAttempts
-      ? [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }]
-      : [],
+    badges: [
+      ...(hasForestAttempts ? [{ id: 'forest-sound-scout', name: 'Forest Sound Scout', icon: '🌿' }] : []),
+      ...(finalChallengeComplete ? [{ id: 'reading-quest-champion', name: 'Reading Quest Champion', icon: '🏆' }] : []),
+    ],
     attemptIds: attempts.map((attempt) => attempt.id),
     completedLevelIds,
   };
@@ -381,6 +517,7 @@ function QuestWorldHub({ world, levels, completedLevelIds, onBack, onSelectLevel
 
 function ReadingQuestRound({ world, levels, level, onBack, onSaveAttempt }) {
   const questions = level.questions;
+  const isFinalCompletionRound = world.id === 'final-challenge' && level.id === levels[levels.length - 1].id;
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState(() => Array(questions.length).fill(null));
   const [selectedChoice, setSelectedChoice] = useState('');
@@ -407,7 +544,7 @@ function ReadingQuestRound({ world, levels, level, onBack, onSaveAttempt }) {
     setSelectedChoice(choice);
     setAnswers((current) => current.map((answer, index) => index === questionIndex ? choice : answer));
     setFeedback(choice === question.answer
-      ? world.theme === 'ocean' ? 'Great thinking! You got it! ⭐' : world.theme === 'space' ? 'Great spelling! You got it! ⭐' : 'Great listening! You got it! ⭐'
+      ? world.theme === 'ocean' ? 'Great thinking! You got it! ⭐' : world.theme === 'space' ? 'Great spelling! You got it! ⭐' : world.theme === 'castle' ? 'Great reading! You got it! ⭐' : world.theme === 'island' ? 'Great sentence building! You got it! ⭐' : world.theme === 'final' ? 'Amazing questing! You got it! ⭐' : 'Great listening! You got it! ⭐'
       : `Good try! The answer is ${question.answer}. You can keep going!`);
   }
 
@@ -454,12 +591,12 @@ function ReadingQuestRound({ world, levels, level, onBack, onSaveAttempt }) {
       <section className={`forest-level forest-results quest-theme-${world.theme}`} aria-labelledby="quest-round-results-heading">
         <button className="quest-back-button" type="button" onClick={onBack}>← Back to {world.name} trails</button>
         <span className="forest-result-art" aria-hidden="true">{result.correctCount === questions.length ? '🏆' : '🌟'}</span>
-        <p className="eyebrow">TRAIL COMPLETE</p>
-        <h2 id="quest-round-results-heading">You did it, reader!</h2>
+        <p className="eyebrow">{isFinalCompletionRound && result.saved ? 'READING QUEST COMPLETE' : 'TRAIL COMPLETE'}</p>
+        <h2 id="quest-round-results-heading">{isFinalCompletionRound && result.saved ? 'You are a Reading Quest Champion!' : 'You did it, reader!'}</h2>
         <p className="forest-results-score">{result.correctCount} out of {questions.length} correct</p>
         <p className="forest-results-stars">⭐ {result.starsEarned} {result.starsEarned === 1 ? 'star' : 'stars'} earned</p>
         {result.saved ? (
-          <p className="forest-save-status" role="status">Your {level.name} adventure is saved! {level.id === levels[levels.length - 1].id ? `${world.name} is complete!` : 'A new trail is ready when you are!'}</p>
+          <p className="forest-save-status" role="status">{world.id === 'final-challenge' && level.id === levels[levels.length - 1].id ? 'You finished the whole Reading Quest! Your Reading Quest Champion badge is waiting on the map.' : `Your ${level.name} adventure is saved! ${level.id === levels[levels.length - 1].id ? `${world.name} is complete!` : 'A new trail is ready when you are!'}`}</p>
         ) : (
           <div className="forest-save-error" role="alert">
             <p>{saveError || 'Your score could not be saved yet.'}</p>
@@ -521,7 +658,10 @@ function ReadingQuestHome({ profile, student, className, questAttempts, onSaveAt
   const selectedWorldLevels = selectedWorldId === 'whispering-forest'
     ? whisperingForestLevels
     : selectedWorldId === 'word-ocean' ? wordOceanLevels
-      : selectedWorldId === 'space-spelling-station' ? spaceSpellingLevels : [];
+    : selectedWorldId === 'space-spelling-station' ? spaceSpellingLevels
+      : selectedWorldId === 'story-castle' ? storyCastleLevels
+        : selectedWorldId === 'adventure-island' ? adventureIslandLevels
+          : selectedWorldId === 'final-challenge' ? finalChallengeLevels : [];
   const selectedLevel = allReadingQuestLevels.find((level) => level.id === selectedLevelId) ?? null;
 
   async function saveQuestAttempt(payload) {
@@ -612,6 +752,7 @@ function ReadingQuestHome({ profile, student, className, questAttempts, onSaveAt
                 <div className="quest-empty-rewards"><span aria-hidden="true">🏅</span><p>Your first badge is waiting at the end of an adventure!</p></div>
               )}
             </section>
+            {progress.completedWorldIds.includes('final-challenge') && <p className="quest-completion-banner" role="status">🎉 You completed every Reading Quest world. You are a Reading Quest Champion! 🏆</p>}
           </>
         )}
         <footer className="footer-note"><span aria-hidden="true">🌱</span> Every adventure starts with one word.</footer>
