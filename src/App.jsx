@@ -270,8 +270,52 @@ const wordOceanLevels = [
   },
 ];
 const wordOceanActivityIds = wordOceanLevels.map((level) => level.id);
+const spaceSpellingLevels = [
+  {
+    id: '6f8e0001-2026-4a00-9000-000000000001', name: 'Level 1: CVC Control Room', skill: 'Spell short-vowel words', icon: '🛰️', unlockHint: 'Start here!', instructions: 'Listen to each sentence. Choose the spelling that makes sense.',
+    questions: [
+      { display: 'I filled the ___ with warm water.', prompt: 'Which spelling completes the sentence?', choices: ['tub', 'tab', 'tan'], answer: 'tub', speechText: 'I filled the tub with warm water. Which spelling completes the sentence? Tub, tab, or tan?' },
+      { display: 'A ___ can bark.', prompt: 'Which spelling completes the sentence?', choices: ['dog', 'dig', 'dug'], answer: 'dog', speechText: 'A dog can bark. Which spelling completes the sentence? Dog, dig, or dug?' },
+      { display: 'The ___ laid an egg.', prompt: 'Which spelling completes the sentence?', choices: ['hen', 'han', 'hun'], answer: 'hen', speechText: 'The hen laid an egg. Which spelling completes the sentence? Hen, han, or hun?' },
+      { display: 'The ___ says meow.', prompt: 'Which spelling completes the sentence?', choices: ['cat', 'cot', 'cut'], answer: 'cat', speechText: 'The cat says meow. Which spelling completes the sentence? Cat, cot, or cut?' },
+      { display: 'The ___ rolled in the mud.', prompt: 'Which spelling completes the sentence?', choices: ['pig', 'pag', 'pug'], answer: 'pig', speechText: 'The pig rolled in the mud. Which spelling completes the sentence? Pig, pag, or pug?' },
+    ],
+  },
+  {
+    id: '6f8e0002-2026-4a00-9000-000000000002', name: 'Level 2: Blend & Digraph Dock', skill: 'Spell blends and digraphs', icon: '🛸', unlockHint: 'Finish Level 1 to open', instructions: 'Listen for the beginning and ending sounds. Find their letters!',
+    questions: [
+      { display: 'The ___ sailed across the pond.', prompt: 'Which spelling completes the sentence?', choices: ['ship', 'shup', 'sip'], answer: 'ship', speechText: 'The ship sailed across the pond. Which spelling completes the sentence? Ship, shup, or sip?' },
+      { display: 'A ___ grew beside the path.', prompt: 'Which spelling completes the sentence?', choices: ['blume', 'bloom', 'broom'], answer: 'bloom', speechText: 'A bloom grew beside the path. Which spelling completes the sentence? Blume, bloom, or broom?' },
+      { display: 'We saw a ___ by the rocks.', prompt: 'Which spelling completes the sentence?', choices: ['crab', 'crabb', 'crabbe'], answer: 'crab', speechText: 'We saw a crab by the rocks. Which spelling completes the sentence? Crab, crabb, or crabbe?' },
+      { display: 'I have ___ crayons in my desk.', prompt: 'Which spelling completes the sentence?', choices: ['three', 'thre', 'there'], answer: 'three', speechText: 'I have three crayons in my desk. Which spelling completes the sentence? Three, thre, or there?' },
+      { display: 'Please ___ before you reach for the stars.', prompt: 'Which spelling completes the sentence?', choices: ['stretch', 'strech', 'stretsh'], answer: 'stretch', speechText: 'Please stretch before you reach for the stars. Which spelling completes the sentence? Stretch, strech, or stretsh?' },
+    ],
+  },
+  {
+    id: '6f8e0003-2026-4a00-9000-000000000003', name: 'Level 3: Long-Vowel Launchpad', skill: 'Spell silent-e words and vowel teams', icon: '🌙', unlockHint: 'Finish Level 2 to open', instructions: 'Listen for long vowels. Look for silent e and vowel teams.',
+    questions: [
+      { display: 'Please ride your ___ on the path.', prompt: 'Which spelling completes the sentence?', choices: ['bick', 'bike', 'biik'], answer: 'bike', speechText: 'Please ride your bike on the path. Which spelling completes the sentence? Bick, bike, or biik?' },
+      { display: 'A ___ crawled across the leaf.', prompt: 'Which spelling completes the sentence?', choices: ['snale', 'snail', 'snael'], answer: 'snail', speechText: 'A snail crawled across the leaf. Which spelling completes the sentence? Snale, snail, or snael?' },
+      { display: 'I will ___ my friend at the school gate.', prompt: 'Which spelling completes the sentence?', choices: ['meet', 'meat', 'mete'], answer: 'meet', speechText: 'I will meet my friend at the school gate. Which spelling completes the sentence? Meet, meat, or mete?' },
+      { display: 'A ___ fell from the tree.', prompt: 'Which spelling completes the sentence?', choices: ['leef', 'leaf', 'leafe'], answer: 'leaf', speechText: 'A leaf fell from the tree. Which spelling completes the sentence? Leef, leaf, or leafe?' },
+      { display: 'We rowed the ___ across the lake.', prompt: 'Which spelling completes the sentence?', choices: ['bote', 'boat', 'boot'], answer: 'boat', speechText: 'We rowed the boat across the lake. Which spelling completes the sentence? Bote, boat, or boot?' },
+    ],
+  },
+  {
+    id: '6f8e0004-2026-4a00-9000-000000000004', name: 'Level 4: Spelling Mission', skill: 'Use spelling skills in sentences', icon: '👩‍🚀', unlockHint: 'Finish Level 3 to open', instructions: 'Read each sentence. Choose the correctly spelled word that fits.',
+    questions: [
+      { display: 'I can ___ the music from my room.', prompt: 'Choose the correctly spelled word.', choices: ['here', 'hear', 'heer'], answer: 'hear', speechText: 'I can hear the music from my room. Choose the correctly spelled word: here, hear, or heer.' },
+      { display: 'Please ___ your name on the line.', prompt: 'Choose the correctly spelled word.', choices: ['write', 'right', 'rite'], answer: 'write', speechText: 'Please write your name on the line. Choose the correctly spelled word: write, right, or rite.' },
+      { display: 'The ___ has a blowhole.', prompt: 'Choose the correctly spelled word.', choices: ['whale', 'wail', 'wale'], answer: 'whale', speechText: 'The whale has a blowhole. Choose the correctly spelled word: whale, wail, or wale.' },
+      { display: 'A ___ is on the pond.', prompt: 'Choose the correctly spelled word.', choices: ['boet', 'boat', 'bote'], answer: 'boat', speechText: 'A boat is on the pond. Choose the correctly spelled word: boet, boat, or bote.' },
+      { display: 'We put the ___ on the table.', prompt: 'Choose the correctly spelled word.', choices: ['bred', 'bread', 'bredd'], answer: 'bread', speechText: 'We put the bread on the table. Choose the correctly spelled word: bred, bread, or bredd.' },
+    ],
+  },
+];
+const spaceSpellingActivityIds = spaceSpellingLevels.map((level) => level.id);
 const readingQuestActivityIds = [...whisperingForestActivityIds, ...wordOceanActivityIds];
-const allReadingQuestLevels = [...whisperingForestLevels, ...wordOceanLevels];
+const studentQuestActivityIds = [...readingQuestActivityIds, ...spaceSpellingActivityIds];
+const allReadingQuestLevels = [...whisperingForestLevels, ...wordOceanLevels, ...spaceSpellingLevels];
 function createQuestAttemptId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
@@ -284,11 +328,13 @@ function questProgressFromAttempts(attempts) {
   const completedLevelIds = [...new Set(attempts.map((attempt) => attempt.activity_id))];
   const forestComplete = completedLevelIds.includes(whisperingForestLevels[3].id);
   const oceanComplete = completedLevelIds.includes(wordOceanLevels[3].id);
+  const spaceSpellingComplete = completedLevelIds.includes(spaceSpellingLevels[3].id);
   const hasForestAttempts = attempts.some((attempt) => whisperingForestActivityIds.includes(attempt.activity_id));
   return {
     completedWorldIds: [
       ...(forestComplete ? ['whispering-forest'] : []),
       ...(oceanComplete ? ['word-ocean'] : []),
+      ...(spaceSpellingComplete ? ['space-spelling-station'] : []),
     ],
     totalStars: attempts.reduce((total, attempt) => total + attempt.correct_count, 0),
     badges: hasForestAttempts
@@ -361,7 +407,7 @@ function ReadingQuestRound({ world, levels, level, onBack, onSaveAttempt }) {
     setSelectedChoice(choice);
     setAnswers((current) => current.map((answer, index) => index === questionIndex ? choice : answer));
     setFeedback(choice === question.answer
-      ? world.theme === 'ocean' ? 'Great thinking! You got it! ⭐' : 'Great listening! You got it! ⭐'
+      ? world.theme === 'ocean' ? 'Great thinking! You got it! ⭐' : world.theme === 'space' ? 'Great spelling! You got it! ⭐' : 'Great listening! You got it! ⭐'
       : `Good try! The answer is ${question.answer}. You can keep going!`);
   }
 
@@ -474,7 +520,8 @@ function ReadingQuestHome({ profile, student, className, questAttempts, onSaveAt
   const selectedWorld = readingQuestWorlds.find((world) => world.id === selectedWorldId) ?? null;
   const selectedWorldLevels = selectedWorldId === 'whispering-forest'
     ? whisperingForestLevels
-    : selectedWorldId === 'word-ocean' ? wordOceanLevels : [];
+    : selectedWorldId === 'word-ocean' ? wordOceanLevels
+      : selectedWorldId === 'space-spelling-station' ? spaceSpellingLevels : [];
   const selectedLevel = allReadingQuestLevels.find((level) => level.id === selectedLevelId) ?? null;
 
   async function saveQuestAttempt(payload) {
@@ -1436,7 +1483,7 @@ function App() {
             .select('id, activity_id, correct_count, question_count, completed_at')
             .eq('student_id', student.id)
             .eq('school_id', student.school_id)
-            .in('activity_id', readingQuestActivityIds)
+            .in('activity_id', studentQuestActivityIds)
             .order('completed_at', { ascending: false });
           if (!active) return;
           nextStudentHome = {

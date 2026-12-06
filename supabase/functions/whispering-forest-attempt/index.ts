@@ -43,6 +43,22 @@ const activities: Record<string, { answerChoices: string[][]; correctAnswers: st
     answerChoices: [["their", "there", "they’re"], ["careful", "silly", "sleepy"], ["strong", "tiny", "wet"], ["because", "unless", "before"], ["to protect the plants from cold", "to help them get more sunlight", "to make the soil wetter"]],
     correctAnswers: ["their", "careful", "strong", "because", "to protect the plants from cold"],
   },
+  "6f8e0001-2026-4a00-9000-000000000001": {
+    answerChoices: [["tub", "tab", "tan"], ["dog", "dig", "dug"], ["hen", "han", "hun"], ["cat", "cot", "cut"], ["pig", "pag", "pug"]],
+    correctAnswers: ["tub", "dog", "hen", "cat", "pig"],
+  },
+  "6f8e0002-2026-4a00-9000-000000000002": {
+    answerChoices: [["ship", "shup", "sip"], ["blume", "bloom", "broom"], ["crab", "crabb", "crabbe"], ["three", "thre", "there"], ["stretch", "strech", "stretsh"]],
+    correctAnswers: ["ship", "bloom", "crab", "three", "stretch"],
+  },
+  "6f8e0003-2026-4a00-9000-000000000003": {
+    answerChoices: [["bick", "bike", "biik"], ["snale", "snail", "snael"], ["meet", "meat", "mete"], ["leef", "leaf", "leafe"], ["bote", "boat", "boot"]],
+    correctAnswers: ["bike", "snail", "meet", "leaf", "boat"],
+  },
+  "6f8e0004-2026-4a00-9000-000000000004": {
+    answerChoices: [["here", "hear", "heer"], ["write", "right", "rite"], ["whale", "wail", "wale"], ["boet", "boat", "bote"], ["bred", "bread", "bredd"]],
+    correctAnswers: ["hear", "write", "whale", "boat", "bread"],
+  },
 };
 
 function isAllowedOrigin(origin: string): boolean {
