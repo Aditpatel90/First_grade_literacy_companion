@@ -12,36 +12,36 @@ const allowedOrigins = new Set([
 
 const activities: Record<string, { answerChoices: string[][]; correctAnswers: string[] }> = {
   "a2073b55-2a0c-4d45-a385-b3af21ca3015": {
-    answerChoices: [["B", "T", "S"], ["M", "S", "R"], ["T", "D", "C"], ["P", "F", "B"], ["G", "M", "D"]],
-    correctAnswers: ["B", "S", "C", "F", "D"],
+    answerChoices: [["flame", "fish", "glad"], ["SH", "CH", "TH"], ["tree", "dream", "chair"], ["CH", "SH", "TH"], ["glad", "blanket", "crab"]],
+    correctAnswers: ["flame", "SH", "tree", "CH", "blanket"],
   },
   "b3c93096-48a1-44f5-835a-afe98af23f12": {
-    answerChoices: [["Dog", "Sun", "Bed"], ["Cup", "Lake", "King"], ["Pen", "Hat", "Pig"], ["Bus", "Rug", "Bat"], ["Goat", "Book", "Bell"]],
-    correctAnswers: ["Dog", "Lake", "Pen", "Rug", "Goat"],
+    answerChoices: [["gate", "height", "eat"], ["kite", "late", "lift"], ["shoe", "blow", "bug"], ["chain", "thin", "trail"], ["leap", "slip", "slow"]],
+    correctAnswers: ["gate", "kite", "shoe", "chain", "leap"],
   },
   "ce47e582-b114-442d-81db-872e3b20a66f": {
-    answerChoices: [["M", "P", "T"], ["N", "S", "M"], ["B", "T", "D"], ["K", "P", "B"], ["F", "T", "SH"]],
-    correctAnswers: ["P", "N", "D", "P", "SH"],
+    answerChoices: [["SH", "CH", "TH"], ["CH", "SH", "T"], ["TH", "F", "CH"], ["ND", "NT", "MD"], ["ST", "SK", "SP"]],
+    correctAnswers: ["SH", "CH", "TH", "ND", "ST"],
   },
   "d0521028-3098-4f9f-bdf3-09b81eac03a7": {
-    answerChoices: [["B", "D", "S"], ["Lake", "Cat", "Cup"], ["SH", "F", "T"], ["Car", "Dog", "Fish"], ["F", "M", "P"]],
-    correctAnswers: ["B", "Lake", "SH", "Car", "F"],
+    answerChoices: [["TH", "SH", "CH"], ["short A", "short I", "long A"], ["night", "bring", "brick"], ["SH", "CH", "TH"], ["sled", "star", "skip"]],
+    correctAnswers: ["TH", "short A", "night", "SH", "star"],
   },
   "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41801": {
-    answerChoices: [["like", "swim", "yellow"], ["in", "jump", "blue"], ["under", "run", "funny"], ["has", "small", "ate"], ["the", "jump", "soft"]],
-    correctAnswers: ["like", "in", "under", "has", "the"],
+    answerChoices: [["Where", "When", "Which"], ["were", "where", "wear"], ["so", "but", "if"], ["already", "almost", "never"], ["their", "there", "they’re"]],
+    correctAnswers: ["Where", "were", "so", "already", "their"],
   },
   "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41802": {
-    answerChoices: [["Happy", "Angry", "Sleepy"], ["Scared", "Proud", "Thirsty"], ["Heavy", "Noisy", "Sweet"], ["Slippery", "Sunny", "Loud"], ["Kind", "Late", "Noisy"]],
-    correctAnswers: ["Happy", "Scared", "Heavy", "Slippery", "Kind"],
+    answerChoices: [["patient", "careless", "noisy"], ["prepared", "puzzled", "sleepy"], ["curious", "bored", "careless"], ["proud", "confused", "impatient"], ["relieved", "careless", "lonely"]],
+    correctAnswers: ["patient", "prepared", "curious", "proud", "relieved"],
   },
   "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41803": {
-    answerChoices: [["Small", "Fast", "Loud"], ["Easy to break", "Very cold", "Full of water"], ["A little cold", "Very bright", "Wet"], ["Moved quickly", "Ate lunch", "Went to sleep"], ["Very tired", "Very happy", "Very hungry"]],
-    correctAnswers: ["Small", "Easy to break", "A little cold", "Moved quickly", "Very tired"],
+    answerChoices: [["became less wide", "became brighter", "grew softer"], ["a sudden strong wind", "a quiet rain", "a patch of sunlight"], ["looked quickly", "listened closely", "walked slowly"], ["moved slowly with the air", "dropped straight down", "spun in one place"], ["slightly wet", "very dry", "frozen solid"]],
+    correctAnswers: ["became less wide", "a sudden strong wind", "looked quickly", "moved slowly with the air", "slightly wet"],
   },
   "4b0aa1d2-91c3-4e76-8a2d-0c7e92c41804": {
-    answerChoices: [["are", "is", "was"], ["Kind", "Sleepy", "Noisy"], ["Very hot", "Very cold", "Very salty"], ["in", "on", "under"], ["Very big", "Very quiet", "Very soft"]],
-    correctAnswers: ["are", "Kind", "Very hot", "in", "Very big"],
+    answerChoices: [["their", "there", "they’re"], ["careful", "silly", "sleepy"], ["strong", "tiny", "wet"], ["because", "unless", "before"], ["to protect the plants from cold", "to help them get more sunlight", "to make the soil wetter"]],
+    correctAnswers: ["their", "careful", "strong", "because", "to protect the plants from cold"],
   },
 };
 
