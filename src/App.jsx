@@ -26,6 +26,15 @@ function AppHeader({ session, role, onSignOut, signingOut }) {
   );
 }
 
+function AppFooter({ message = 'Small steps make strong readers.' }) {
+  return (
+    <footer className="app-footer">
+      <p className="footer-note"><span aria-hidden="true">🌱</span> {message}</p>
+      <p className="footer-attribution">This project was created in the course I400-Vibe and AI Programming, Fall 2026 at Luddy school of Computer Science, Engineering and Informatics at Indiana University Bloomington</p>
+    </footer>
+  );
+}
+
 function PortalPicker({ onSelect, error }) {
   return (
     <section className="portal-layout skip-target" id="main-content" tabIndex={-1} aria-labelledby="portal-heading">
@@ -755,7 +764,7 @@ function ReadingQuestHome({ profile, student, className, questAttempts, onSaveAt
             {progress.completedWorldIds.includes('final-challenge') && <p className="quest-completion-banner" role="status">🎉 You completed every Reading Quest world. You are a Reading Quest Champion! 🏆</p>}
           </>
         )}
-        <footer className="footer-note"><span aria-hidden="true">🌱</span> Every adventure starts with one word.</footer>
+        <AppFooter message="Every adventure starts with one word." />
       </div>
     </main>
   );
@@ -1540,6 +1549,7 @@ function StudentPracticeMode({ student, onExit, onSaveAttempt }) {
           </div>
         )}
       </section>
+      <AppFooter />
     </main>
   );
 }
@@ -2070,7 +2080,7 @@ function App() {
             notice={authNotice}
           />
         )}
-        <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
+        <AppFooter />
       </main>
     );
   }
@@ -2225,7 +2235,7 @@ function App() {
         </div>
       )}
 
-      <footer className="footer-note"><span aria-hidden="true">🌱</span> Small steps make strong readers.</footer>
+      <AppFooter />
       <SiteAssistant />
     </main>
   );
