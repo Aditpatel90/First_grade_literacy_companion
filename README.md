@@ -1,50 +1,50 @@
-# First Grade Literacy Companion
+# Little Book Club — First Grade Literacy Companion
 
-A college full-stack project concept for helping first-grade students practice reading and vocabulary, while giving teachers and school administrators useful progress views.
+Little Book Club is a literacy practice website made for the I400-Vibe and AI Programming course at Indiana University. It is designed for first-grade students, their teachers, and school principals. Students use Reading Quest to practice reading skills through short, game-like activities. Teachers can manage classes and students and review saved progress. Principals can view teachers, classes, students, and progress for their school.
 
-## Planned features
+**Live site:** [Open Little Book Club](https://pages.github.iu.edu/i400VibeFa26/aditpate_first-grade-literacy-vibe/)
 
-- Reading and vocabulary activities with audio support for difficult words
-- Simple points and sticker rewards
-- Teacher tools for managing classes, students, and assigned activities
-- Progress tracking based on practice time and activity results
-- A school administrator dashboard for viewing teachers, classes, and school-wide comparisons
+**Accessibility report:** [WCAG.md](WCAG.md)
 
-## Planned technology
+## What people can do
 
-- React and Vite for the frontend
-- Supabase Auth for teacher and administrator sign-in
-- Supabase Postgres with Row Level Security (RLS) for application data and access control
-- GitHub Pages for frontend hosting
+- **Students:** Sign in with a teacher-created username and PIN. Play six Reading Quest worlds: Whispering Forest (phonics), Word Ocean (vocabulary and sight words), Space Spelling Station, Story Castle (comprehension), Adventure Island (sentence building), and the mixed-skill Final Challenge. Students can hear questions with browser text-to-speech and earn stars as they play.
+- **Teachers:** Sign in with email and password, create classes and student accounts, and view student activity and saved Reading Quest progress. The AI Student Progress Coach can suggest practice based on available saved results.
+- **Principals:** Sign in with a school-admin account provisioned by the project administrator. View school-scoped information by moving from teachers to classes, students, and their progress.
 
-## Roles and data
+## Trying the app
 
-Teachers manage only their own classes and students. School administrators can view classes and progress within their school. The first version will use fictional demo student records and will not create student login accounts.
+- **Teacher:** Choose Teacher on the sign-in page. Use Create Account to register a teacher account, or sign in with an existing one.
+- **Student:** A teacher creates the student's account from the teacher dashboard by entering a fictional display name, class, username, and PIN. Then choose Student and sign in with that username and PIN. Students cannot create their own accounts.
+- **Principal:** Use a principal account provisioned by the project administrator. There is no public principal sign-up option.
 
-See [PLAN.md](PLAN.md) for the proposed architecture, data tables, permission boundaries, and development phases.
+Use fictional student information for demonstrations. No shared passwords or student PINs are published in this repository.
 
-See [WCAG.md](WCAG.md) for an AI-assisted source-code review of potential WCAG Level A accessibility issues.
+For local development, run `npm install`, create an untracked `.env.local` using the variable names in `.env.example`, and set up the Supabase project. Then run `npm run dev`. The repository's Supabase setup SQL, migrations, and Edge Functions are in the `supabase/` folder.
 
-## Local setup
+## How it is built
 
-Install dependencies with `npm install` and start the app with `npm run dev`. The Supabase client reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from `.env.local`, which must not be committed. `.env.example` contains placeholder variable names only.
+- **React and Vite** power the website and its production build.
+- **Supabase Auth and Postgres** handle sign-in and application data. Row Level Security (RLS) policies help limit data access by role, class, and school.
+- **Supabase Edge Functions** run protected server-side work, including student username/PIN sign-in, student account creation, activity scoring, and AI requests.
+- **AI features:** The Site Assistant explains how to use the website. The Student Progress Coach uses retrieved saved activity results to help a teacher think about practice. AI provider credentials stay in server-side secrets; the browser uses only the public Supabase client configuration.
+- **GitHub Pages** hosts the frontend from the repository's `main` branch and `docs/` folder.
+- **Vitest** runs the project's unit tests with `npm test`.
 
-Do not put passwords, API secrets, or Supabase service-role keys in source files or Git. Frontend code must use only values intended to be public; access to data must be enforced with Supabase RLS policies.
+## Security and accessibility work
 
-## Demo account and database setup
+The project uses database RLS policies for role and school/class access, and server-side functions check authorization for sensitive actions such as student account creation and activity scoring. The app also includes a keyboard skip link and an AI-assisted source-code review of potential WCAG Level A issues. These are project safeguards and review work, not a security audit or accessibility certification.
 
-Run [supabase/setup.sql](supabase/setup.sql) in the Supabase SQL Editor. Teacher accounts can then be created through **Create account** on the sign-in screen; a database trigger assigns each new account to Demo School with the teacher role. The app never accepts a role choice. Create school-admin accounts only in **Authentication → Users**, then follow the trusted profile-provisioning SQL example at the bottom of the setup file.
+## Known Issues / Limitations
 
-The teacher dashboard can create demo classes and students and record literacy scores. The admin dashboard is read-only and shows students and scores in the admin's school. Use fictional student names only.
+- AI responses can be wrong, incomplete, or miss the teacher's intent. Please review suggestions before using them.
+- The Progress Coach uses saved Reading Quest results available to it (currently the Whispering Forest and Word Ocean activities). It does not know a student's full real-world context and should not replace teacher judgment.
+- Student-login rate limiting is held in memory by an Edge Function instance. It is not a durable shared limit across all instances, so it may not consistently stop repeated attempts if requests reach different instances.
+- Read-aloud uses browser/device text-to-speech. Available voices and behavior vary by browser and device.
+- The app was tested mainly on the development browser/device setup. Other browsers, devices, and screen sizes may have edge cases.
+- The Vite production build reports a bundle-size warning. The build still completes successfully.
+- The detailed Teacher progress report currently focuses on Whispering Forest and Word Ocean, even though the other Reading Quest worlds also save activity attempts.
 
-## Project status
+## GitHub Pages build
 
-The React/Vite foundation and Supabase client configuration are in place. GitHub Pages build output is prepared; publishing remains pending the repository Pages setting.
-
-## GitHub Pages deployment
-
-This project is configured for branch-based GitHub Pages publishing without GitHub Actions. Vite builds the site into `docs/` and uses the repository path `/i400VibeFa26/aditpate_first-grade-literacy-vibe/` for generated asset URLs.
-
-To publish an update, run `npm run build`, commit the generated `docs/` files to `main`, and push `main`. In the repository, open **Settings → Pages** and choose **Deploy from a branch**, branch **main**, folder **/docs**, then save.
-
-GitHub Enterprise Server's default Pages hostname depends on the instance's Pages configuration. Check the site address shown under **Settings → Pages** after publishing.
+The Vite base path is `/i400VibeFa26/aditpate_first-grade-literacy-vibe/`. Run `npm run build` to update `docs/`, then publish that folder from `main` using the repository's **Settings → Pages** configuration.
