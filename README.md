@@ -2,7 +2,11 @@
 
 Little Book Club is a literacy practice website made for the I400-Vibe and AI Programming course at Indiana University. It is designed for first-grade students, their teachers, and school principals. Students use Reading Quest to practice reading skills through short, game-like activities. Teachers can manage classes and students and review saved progress. Principals can view teachers, classes, students, and progress for their school.
 
-**Live site:** [Open Little Book Club](https://pages.github.iu.edu/i400VibeFa26/aditpate_first-grade-literacy-vibe/)
+**Repository:**
+https://github.com/Aditpatel90/First_grade_literacy_companion
+
+**Live Website:**
+https://Aditpatel90.github.io/First_grade_literacy_companion/ 
 
 **Accessibility report:** [WCAG.md](WCAG.md)
 
